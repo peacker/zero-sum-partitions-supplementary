@@ -1,0 +1,46 @@
+=== test_realsum: Keccak-f[1600], 8 rounds = 2 inverse | free chi_2^-1 | weighted round 3 | 4 rounds; cells at the chi_2 output; 3 claim sets, 3 controls (7 draws)
+claim set: full rows [(0, 1), (2, 0), (3, 1)], singles = column x0=4, z0=60, rows y=[0, 1, 2, 3, 4]: dim Bb = 20 > 9, W*(Bb) = 17.0 > 16 (plain bounds: backward 27, forward 32, count D/2 = 10.0)
+  claim cell 0: input weight 0, output weight 0  <-- both ZERO
+  claim cell 1: input weight 0, output weight 0  <-- both ZERO
+control: same rows, 5 scattered singles, dim 20, W* = 14.0 <= 16 (no claim)
+  control cell 0: input weight 0, output weight 811
+claim set: full rows [(3, 0), (4, 0), (4, 1)], singles = column x0=2, z0=31, rows y=[0, 1, 2, 3, 4]: dim Bb = 20 > 9, W*(Bb) = 17.0 > 16 (plain bounds: backward 27, forward 32, count D/2 = 10.0)
+  claim cell 0: input weight 0, output weight 0  <-- both ZERO
+  claim cell 1: input weight 0, output weight 0  <-- both ZERO
+control: same rows, 5 scattered singles, dim 20, W* = 15.0 <= 16 (no claim)
+  control cell 0: input weight 0, output weight 831
+claim set: full rows [(1, 1), (2, 1), (3, 1)], singles = column x0=1, z0=7, rows y=[0, 1, 2, 3, 4]: dim Bb = 20 > 9, W*(Bb) = 19.0 > 16 (plain bounds: backward 27, forward 32, count D/2 = 10.0)
+  claim cell 0: input weight 0, output weight 0  <-- both ZERO
+  claim cell 1: input weight 0, output weight 0  <-- both ZERO
+control: same rows, 5 scattered singles, dim 20, W* = 14.0 <= 16 (no claim)
+  control cell 0: input weight 0, output weight 770
+=== test_realsum: Keccak-f[1600], 8 rounds = 2 inverse | free chi_2^-1 | weighted round 3 | 4 rounds; cells at the chi_2 output; 3 claim sets, 3 controls (5471 draws)
+claim set: full rows [(0, 1), (0, 2), (1, 2), (4, 0)], singles = column x0=3, z0=8, rows y=[0, 1, 2]: dim Bb = 23 > 9, W*(Bb) = 16.5 > 16 (plain bounds: backward 27, forward 32, count D/2 = 11.5)
+  claim cell 0: input weight 0, output weight 0  <-- both ZERO
+=== test_realsum: Keccak-f[1600], 8 rounds = 2 inverse | free chi_2^-1 | weighted round 3 | 4 rounds; cells at the chi_2 output; 3 claim sets, 3 controls (3334 draws)
+claim set: full rows [(1, 0), (2, 1), (3, 2), (4, 0)], singles = column x0=0, z0=6, rows y=[2, 3]: dim Bb = 22 > 9, W*(Bb) = 16.5 > 16 (plain bounds: backward 27, forward 32, count D/2 = 11.0)
+  claim cell 0: input weight 0, output weight 0  <-- both ZERO
+  claim cell 1: input weight 0, output weight 0  <-- both ZERO
+  claim cell 2: input weight 0, output weight 0  <-- both ZERO
+control: same rows, 2 scattered singles, dim 22, W* = 16.0 <= 16 (no claim)
+  control cell 0: input weight 0, output weight 805
+  control cell 1: input weight 0, output weight 752
+claim set: full rows [(0, 1), (2, 0), (2, 1), (4, 2)], singles = column x0=3, z0=30, rows y=[0, 2]: dim Bb = 22 > 9, W*(Bb) = 16.5 > 16 (plain bounds: backward 27, forward 32, count D/2 = 11.0)
+  claim cell 0: input weight 0, output weight 0  <-- both ZERO
+  claim cell 1: input weight 0, output weight 0  <-- both ZERO
+  claim cell 2: input weight 0, output weight 0  <-- both ZERO
+control: same rows, 2 scattered singles, dim 22, W* = 16.0 <= 16 (no claim)
+  control cell 0: input weight 0, output weight 813
+  control cell 1: input weight 0, output weight 774
+claim set: full rows [(0, 1), (1, 0), (4, 1), (4, 2)], singles = column x0=0, z0=7, rows y=[0, 2]: dim Bb = 22 > 9, W*(Bb) = 16.5 > 16 (plain bounds: backward 27, forward 32, count D/2 = 11.0)
+  claim cell 0: input weight 0, output weight 0  <-- both ZERO
+  claim cell 1: input weight 0, output weight 0  <-- both ZERO
+  claim cell 2: input weight 0, output weight 0  <-- both ZERO
+control: same rows, 2 scattered singles, dim 22, W* = 16.0 <= 16 (no claim)
+  control cell 0: input weight 0, output weight 789
+  control cell 1: input weight 0, output weight 832
+=== test_realsum9: Keccak-f[1600], 9 rounds = 3 inverse | free chi_3^-1 | weighted round 4 | 4 rounds; cells at the chi_3 output; Bb = 4 full rows [(2, 1), (0, 1), (4, 0), (1, 0)] + column (0, 13) as 5 singles + 3 singles; dim 28 > 27 = 3^3 (tight), W* = 23.0 > 16 (plain bounds: backward 81, forward 32)
+  claim cell 0: input weight 0, output weight 0  <-- both ZERO
+  claim cell 1: input weight 0, output weight 0  <-- both ZERO
+control B (backward): dim 28 with two adjacent varying bits in row (4,61) and only 27 = 5*4 + 7 rows with one bit or full (Bb part = 27, not > 27): no backward claim
+  control B cell: input weight 809, output weight 0

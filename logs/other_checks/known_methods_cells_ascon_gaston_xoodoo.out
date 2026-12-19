@@ -1,0 +1,19 @@
+VALID Proposition 3, 10R, 4+4 columns extended: Gaston R = 10, m = 4; D = 45/45/45 (claimed 45); overlap 0; further bits 5; count W_b = 28.333 > 27; W_f = 32.500 > 32
+VALID Proposition 3, 10R, 4+4 columns extended: Ascon-p R = 10, m = 4; D = 45/45/45 (claimed 45); overlap 0; further bits 5; count W_b = 28.333 > 27; W_f = 32.500 > 32
+VALID known methods, no overlap: Gaston R = 7, m = 3; D = 15/15/15 (claimed 15); overlap 0; further bits 0; plain dim B_b = 10 (full 0, single 10) > 9; W_f = 10.000 > 8
+VALID known methods, no overlap: Gaston R = 8, m = 3; D = 23/23/23 (claimed 23); overlap 0; further bits 3; plain dim B_b = 10 (full 0, single 10) > 9; W_f = 16.500 > 16
+VALID known methods, no overlap: Gaston R = 9, m = 4; D = 33/33/33 (claimed 33); overlap 0; further bits 5; plain dim B_b = 28 (full 0, single 28) > 27; W_f = 16.500 > 16
+VALID known methods, no overlap: Gaston R = 10, m = 4; D = 48/48/48 (claimed 48); overlap 0; further bits 0; plain dim B_b = 28 (full 0, single 28) > 27; W_f = 34.000 > 32
+VALID known methods, no overlap: Gaston R = 11, m = 4; D = 79/79/79 (claimed 79); overlap 0; further bits 1; plain dim B_b = 28 (full 0, single 28) > 27; W_f = 64.500 > 64
+VALID known methods, no overlap: Gaston R = 12, m = 5; D = 107/107/107 (claimed 107); overlap 0; further bits 0; plain dim B_b = 82 (full 5, single 57) > 81; W_f = 66.000 > 64
+VALID known methods, no overlap: Gaston R = 13, m = 5; D = 172/172/172 (claimed 172); overlap 0; further bits 5; plain dim B_b = 82 (full 5, single 57) > 81; W_f = 128.500 > 128
+VALID known methods, no overlap: Ascon-p R = 7, m = 3; D = 15/15/15 (claimed 15); overlap 0; further bits 0; plain dim B_b = 10 (full 0, single 10) > 9; W_f = 10.000 > 8
+VALID known methods, no overlap: Ascon-p R = 8, m = 3; D = 23/23/23 (claimed 23); overlap 0; further bits 3; plain dim B_b = 10 (full 0, single 10) > 9; W_f = 16.500 > 16
+VALID known methods, no overlap: Ascon-p R = 9, m = 4; D = 33/33/33 (claimed 33); overlap 0; further bits 5; plain dim B_b = 28 (full 0, single 28) > 27; W_f = 16.500 > 16
+VALID known methods, no overlap: Ascon-p R = 10, m = 4; D = 48/48/48 (claimed 48); overlap 0; further bits 0; plain dim B_b = 28 (full 0, single 28) > 27; W_f = 34.000 > 32
+VALID known methods, no overlap: Ascon-p R = 11, m = 4; D = 79/79/79 (claimed 79); overlap 1; further bits 2; plain dim B_b = 28 (full 0, single 28) > 27; W_f = 64.500 > 64
+VALID known methods, no overlap: Ascon-p R = 12, m = 5; D = 107/107/107 (claimed 107); overlap 0; further bits 0; plain dim B_b = 82 (full 5, single 57) > 81; W_f = 66.000 > 64
+VALID known methods, no overlap: Ascon-p R = 13, m = 5; D = 172/172/172 (claimed 172); overlap 2; further bits 7; plain dim B_b = 82 (full 5, single 57) > 81; W_f = 128.500 > 128
+VALID known methods, no overlap: Xoodoo R = 14, m = 7; D = 98/98/98 (claimed 98); overlap 0; further bits 0; plain dim B_b = 65 (full 0, single 65) > 64; W_f = 65.500 > 64
+VALID known methods, no overlap: Xoodoo R = 16, m = 8; D = 194/194/194 (claimed 194); overlap 1; further bits 3; plain dim B_b = 129 (full 1, single 126) > 128; W_f = 128.500 > 128
+ALL CELLS VALID

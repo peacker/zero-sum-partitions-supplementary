@@ -1,0 +1,101 @@
+verify.py: every check of the supplementary data (outputs in out/)
+
+PASS  check.py                        5.0 s   cell files: 98 PASS, 0 FAIL
+PASS  check.py --negative             1.8 s   PASS  negative tests: 21 of 21 mutations detected
+PASS  weighted_round.py               4.2 s   PASS weighted_round.py: 15 of 15 cells
+PASS  algorithm1.py --sums            0.9 s   PASS algorithm1.py
+PASS  realsums.py --small            22.2 s   SUMMARY: 62 of 62 experiments as predicted (claims: all predicted sums
+PASS  masks_check.py                  4.1 s   ALL OK
+PASS  realsums.py --medium          159.2 s   SUMMARY: 12 of 12 experiments as predicted (claims: all predicted sums
+PASS  realsums.py --large           373.0 s   SUMMARY: 4 of 4 experiments as predicted (claims: all predicted sums 0
+
+Values of the paper, each checked by check.py from its cell file (W*: also recomputed by weighted_round.py)
+
+  Keccak-f[1600]
+    PASS     2^75  K1600-12R-P-75                  Table 1 (this work); Table 2  [W*]
+    PASS    2^124  K1600-13R-P-124                 Table 1 (this work); Table 2  [W*]
+    PASS    2^175  K1600-14R-P-175                 Table 1 (this work); Table 2  [W*]
+    PASS    2^250  K1600-14R-P-250-noweights       Table 2, column 'no weights, found'
+    PASS    2^257  K1600-15R-P-257-gls             Section 5 (the 2^257 of Guo, Liu and Song at 15 rounds) and Section 5.2
+    PASS    2^420  K1600-16R-P-420                 Table 1 (this work); Table 2 and Appendix E (worked example)  [W*]
+    PASS    2^540  K1600-16R-P-540-noweights       Table 2, column 'no weights, found'
+    PASS    2^635  K1600-16R-P-635-knownmethods    Table 1 (after the slash); Section 5.3
+    PASS    2^730  K1600-17R-P-730                 Theorem 10; Table 1 (this work); Table 2; Abstract  [W*]
+    PASS    2^768  K1600-17R-P-768-noweights       Table 2, column 'no weights, found'; Section 5.3 (142 rows, 52 rows)
+    PASS    2^779  K1600-17R-P-779-knownmethods    Table 1 (after the slash); Abstract; Sections 1.1 and 5.3
+    PASS   2^1027  K1600-18R-P-1027                Table 1 (this work); Table 2  [W*]
+    PASS   2^1064  K1600-18R-P-1064-noweights      Table 2, column 'no weights, found'
+    PASS   2^1258  K1600-19R-P-1258                Table 1 (this work, marked *); Table 2 (cell and 'no weights, found')
+    PASS   2^1394  K1600-20R-P-1394                Table 1 (this work, marked *); Table 2 (cell and 'no weights, found')
+    PASS   2^1531  K1600-21R-P-1531-limit          Appendix F (best cell at 21 rounds, above the generic split 1492)
+
+  Keccak-f[800]
+    PASS    2^184  K800-14R-P-184                  Table 1 (this work); Table 2  [W*]
+    PASS    2^250  K800-14R-P-250-noweights        Table 2, column 'no weights, found'
+    PASS    2^252  K800-14R-P-252-knownmethods     Table 1 (after the slash); Section 5.3
+    PASS    2^318  K800-15R-P-318                  Table 1 (this work); Table 2 (cell and 'no weights, found')
+    PASS    2^379  K800-15R-P-379-knownmethods     Table 1 (after the slash); Section 5.3
+    PASS    2^450  K800-16R-P-450                  Table 1 (this work); Table 2  [W*]
+    PASS    2^522  K800-16R-P-522-noweights        Table 2, column 'no weights, found'
+    PASS    2^620  K800-17R-P-620                  Table 1 (this work, marked *); Table 2 (cell and 'no weights, found')
+    PASS    2^686  K800-18R-P-686                  Table 1 (this work, marked *); Table 2 (cell and 'no weights, found')
+    PASS    2^767  K800-19R-P-767-limit            Appendix F (best cell at 19 rounds, above the generic split 731)
+
+  Ascon-p
+    PASS     2^13  ASCON-7R-F-13                   Corollary 18(ii); Table 1 (this work, F 7 rounds)
+    PASS     2^17  ASCON-7R-F-17-X64               Table 1 (column 'generic split / known techniques', Ascon-p F 7 rounds: 17 (X)); ...
+    PASS     2^25  ASCON-8R-F-25                   Corollary 18(ii); Table 1 (this work, F 8 rounds)
+    PASS     2^33  ASCON-8R-F-33-X64               Table 1 (column 'generic split / known techniques', Ascon-p F 8 rounds: 33 (X)); ...
+    PASS     2^48  ASCON-9R-F-48                   Corollary 18(ii); Table 1 (this work, F 9 rounds)
+    PASS     2^45  ASCON-10R-P-45-prop4            Section 8.1 ('whatever the linear layer'): the same cell for Ascon-p
+    PASS     2^57  ASCON-11R-P-57                  Proposition 12; Table 1 (this work)
+    PASS     2^61  ASCON-11R-P-61-knownmethods     Table 1 (after the slash, Ascon-p 11 rounds); Section 6.1 after Proposition 12
+    PASS     2^65  ASCON-11R-P-65-structurecells   Section 6.1 and Appendix C ('11 rounds with cells of 2^65'), improved to 2^57
+    PASS     2^69  ASCON-11R-P-69-prop4            Section 6.2 ('At 11 rounds, with m = 4, the same count gives 2^69')
+    PASS     2^28  ASCON-11R-S-28-a                Corollary 18(i), first set; Table 1 (this work)
+    PASS     2^28  ASCON-11R-S-28-b                Corollary 18(i), second set
+    PASS     2^33  ASCON-11R-S-33-X64              Table 1 (column 'generic split / known techniques', Ascon-p S 11 rounds: 33 (X)) ...
+    PASS    2^100  ASCON-12R-P-100                 the 12-round cell of Section 6.2; Section 3 (example and 'Finding a cell'); Appe ...
+    PASS    2^107  ASCON-12R-P-107-knownmethods    Section 6.2 'Known methods' (for Ascon-p and Gaston alike)
+    PASS     2^82  ASCON-12R-P-82                  Table 1 (this work, marked dagger); Section 1.1; Section 6.2 'The weighted round ...  [W*]
+    PASS     2^88  ASCON-12R-P-88-knownmethods     Table 1 (column 'generic split / known techniques', after the slash); Section 6. ...
+    PASS     2^48  ASCON-12R-S-48                  Proposition 17; Table 1 (this work)
+    PASS    2^139  ASCON-13R-P-139-knownmethods    Table 1 (this work, marked *); Section 6.2 'Known methods'; Appendix C (Table 4)
+    PASS    2^142  ASCON-13R-P-142-prop4           Section 6.2 ('at 13 rounds, with m = 5, it gives 2^142')
+    PASS    2^172  ASCON-13R-P-172-knownmethods    Section 6.2 'Known methods' (for Ascon-p and Gaston alike)
+
+  Xoodoo
+    PASS     2^65  XOODOO-14R-P-65                 Proposition 19; Table 1 (this work)
+    PASS     2^98  XOODOO-14R-P-98-knownmethods    Table 1 (after the slash, 14 rounds); Section 7.1
+    PASS    2^160  XOODOO-16R-P-160                the 16-round cell of Section 7.1; Table 1 (this work)
+    PASS    2^164  XOODOO-16R-P-164-knownmethods   Table 1 (after the slash, 16 rounds); Section 7.1 'Known methods'; Section 9
+    PASS  64 bits  XOODOO-St-64                    Table 1 (St 64); Section 7.2; Table 3
+    PASS  78 bits  XOODOO-St-78                    Table 1 (St 78); Section 7.2; Table 3
+
+  Gaston
+    PASS     2^10  GASTON-7R-P-10-linecells        Table 1 (this work, Gaston 7 rounds); Proposition 20 (7 rounds)
+    PASS     2^15  GASTON-7R-P-15-knownmethods     Table 1 (after the slash, Gaston 7 rounds); Section 8.1 (third paragraph)
+    PASS     2^15  GASTON-7R-P-15-prop4            Section 8.1 ('columns that do not overlap give 2^15, 2^20 and 2^32 at 7, 8 and 9 ...
+    PASS     2^17  GASTON-8R-P-17-linecells        Table 1 (this work, Gaston 8 rounds); Proposition 20 (8 rounds)
+    PASS     2^20  GASTON-8R-P-20-prop4            Section 8.1 ('columns that do not overlap give 2^15, 2^20 and 2^32 at 7, 8 and 9 ...
+    PASS     2^23  GASTON-8R-P-23-knownmethods     Table 1 (after the slash, Gaston 8 rounds); Section 8.1 (third paragraph)
+    PASS     2^32  GASTON-9R-P-32-prop4            Section 8.1 ('columns that do not overlap give 2^15, 2^20 and 2^32 at 7, 8 and 9 ...
+    PASS     2^32  GASTON-9R-P-32-weightedlines    Table 1 (this work, Gaston 9 rounds); Proposition 20 (9 rounds)
+    PASS     2^33  GASTON-9R-P-33-knownmethods     Section 8.1 (third paragraph; equal to the generic split, so not in Table 1)
+    PASS     2^45  GASTON-10R-P-45                 Table 1 (this work, Gaston 10 rounds); Section 8.1 (any 4 + 4 columns, whatever  ...
+    PASS     2^48  GASTON-10R-P-48-knownmethods    Table 1 (after the slash, Gaston 10 rounds); Section 8.1 (third paragraph)
+    PASS     2^65  GASTON-11R-P-65-structurecells  Table 1 (this work, Gaston 11 rounds); Proposition 20 (11 rounds)
+    PASS     2^70  GASTON-11R-P-70-prop4           Section 8.1 ('at 11 rounds 2^70, above the 2^65')
+    PASS     2^79  GASTON-11R-P-79-knownmethods    Table 1 (after the slash, Gaston 11 rounds); Section 8.1 (third paragraph)
+    PASS    2^104  GASTON-12R-P-104                the 12-round cell of Section 8.1; Table 1 (this work); Appendix E (backward coun ...
+    PASS    2^106  GASTON-12R-P-106-knownmethods   Table 1 (after the slash, Gaston 12 rounds); Section 1.1; Section 8.1 'Known met ...
+    PASS    2^107  GASTON-12R-P-107-knownmethods   Section 6.2 'Known methods' (for Ascon-p and Gaston alike, counting no overlap); ...
+    PASS    2^152  GASTON-13R-P-152                Table 1 (this work); Section 8.1
+    PASS    2^172  GASTON-13R-P-172-knownmethods   Table 1 (after the slash, Gaston 13 rounds); Section 6.2 'Known methods' (for As ...
+    PASS  65 bits  GASTON-St-65                    Table 1 (St 65); Section 8.2; Table 3
+    PASS  66 bits  GASTON-St-66                    Table 1 (St 66); Section 8.2; Table 3
+    PASS  67 bits  GASTON-St-67                    Table 1 (St 67); Section 8.2; Table 3
+
+  75 values of the paper: 75 PASS, 0 not PASS. The other 23 files are tests of the mechanisms (also checked).
+
+PASS  verify.py: all checks passed

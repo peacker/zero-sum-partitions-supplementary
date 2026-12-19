@@ -1,0 +1,16 @@
+$ python3 search_1b1f.py 5 0      (5 seconds, seed 0, start: the 64-bit pairs structure)
+=== search_1b1f.py (5 s, seed 0, tau-symmetric masks: False)
+  masks of the 64-bit structure: dim 64 (56 ms per evaluation)
+  seed 0: start 64-bit pairs optimum, dim 64
+  seed 0: 12290 moves, best dim 64 (explicit basis 64, exact 1B+1F check True); masks used: T 128, X 128; multi-bit masks: T 0, X 0
+
+$ python3 search_1b1f.py 5 1      (5 seconds, seed 1, start: random single-bit masks)
+=== search_1b1f.py (5 s, seed 1, tau-symmetric masks: False)
+  masks of the 64-bit structure: dim 64 (42 ms per evaluation)
+  seed 1: start random single-bit masks, dim 9
+    it 16 (0 s): new best 10
+  seed 1: 12038 moves, best dim 10 (explicit basis 10, exact 1B+1F check True); masks used: T 127, X 126; multi-bit masks: T 5, X 3
+
+$ python3 search_tabu.py 5 7       (5 seconds, seed 7, start: the 64-bit pairs structure)
+=== search_tabu.py (5 s, seed 7, tau-symmetric False), start 64-bit pairs optimum: dim 64
+  seed 7: 13 steps, best dim 64 (final dim 61; exact check of the final basis True)

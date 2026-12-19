@@ -1,0 +1,62 @@
+{
+ "file_format": 1,
+ "id": "GASTON-7R-P-15-prop4",
+ "permutation": "Gaston",
+ "rounds": 7,
+ "kind": "P",
+ "paper": {
+  "value": 15,
+  "where": "Section 8.1 ('columns that do not overlap give 2^15, 2^20 and 2^32 at 7, 8 and 9 rounds')",
+  "role": "Proposition 3 without overlap (matched or improved by Proposition 20)",
+  "statement": "Proposition 3 with m = 3, 2 + 1 columns, U extended by further bits"
+ },
+ "mechanism": "spn_cross",
+ "position": {
+  "m": 3,
+  "cell": "cosets c + U at T_3 = S-box output of round 2; G at T_3, F at X_3 = S-box input of round 3"
+ },
+ "space": {
+  "state": "S-box output of round 2",
+  "dim": 15,
+  "basis_hex": [
+   "00000000000000000000000000000000000000000000000000000000000000000000000000000001",
+   "00000000000000000000000000000000000000000000000000000000000000010000000000000000",
+   "00000000000000000000000000000000000000000000000100000000000000000000000000000000",
+   "00000000000000000000000000000001000000000000000000000000000000000000000000000000",
+   "00000000000000010000000000000000000000000000000000000000000000000000000000000000",
+   "00000000000000000000000000000000000000000000000000000000000000000000000000000002",
+   "00000000000000000000000000000000000000000000000000000000000000020000000000000000",
+   "00000000000000000000000000000000000000000000000200000000000000000000000000000000",
+   "00000000000000000000000000000002000000000000000000000000000000000000000000000000",
+   "00000000000000020000000000000000000000000000000000000000000000000000000000000000",
+   "5e10fa4e849493da2927b4bc21f49d0924f697843e93a12510fa4e849493da5ee10fa4e849493da1",
+   "95e84c0c6c0d40b01a81612bd09818d8502c257a13031b03e84c0c6c0d40f0955e84c0c6c0d40b09",
+   "d9f6aa7710939b19273633b3ed54ee21e6c6767daa9de424f6aa7710939b19d99f6aa7710939b19d",
+   "7730a8c1e853790ba4f216ee615183d0de42ddcc2a307a1430a8c1e853790b77730a8c1e853790b7",
+   "7a98494acda031d05063a0f53092959b0c741ea61252b36a98494acda831d07aa98494acda831d07"
+  ],
+  "basis_rule": "the generators (unit vectors of G, the single bits, L^-1 of the unit vectors of F, the further bits) that are independent of the previous ones"
+ },
+ "structure": {
+  "G": [
+   0,
+   1
+  ],
+  "F": [
+   2
+  ],
+  "singles": [],
+  "further_bits": [],
+  "backward": "count",
+  "forward": "count",
+  "boxes": "column z = bit z of the five rows (S-box input bit i = row i)"
+ },
+ "claimed": {
+  "D": 15,
+  "G": 2,
+  "F": 1,
+  "bound_b": 9,
+  "bound_f": 8
+ },
+ "claimed_not_in_paper": []
+}

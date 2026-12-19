@@ -1,0 +1,17 @@
+self-test: 4 rounds then own inverse rounds = identity: True | theta^-1 terms: 171
+
+1. free chi_2^-1 with single bits, input sum after 3 inverse chi layers (plain bound 27)
+   row + 5 singles, dim 10 (claim 0): input-sum weights [0, 0, 0, 0]
+   control: 2 bits in one row, dim 10: input-sum weights [0, 811, 0, 826]
+   control: row + 4 singles, dim 9: input-sum weights [816, 827, 757, 778]
+
+2. mechanism 2: K at the chi_2 output, R = 8 (2 inv + free chi^-1 + weighted + 4); need score > 16
+   K good: dim 22, score 19.0 (loss 3.0, cert True), Bb inside K True, cuts 28 [9s]
+   K control: dim 22, score 17.0, Bb inside True
+   K good (score 19.0, dim 22): (input, output) sum weights [(0, 0), (0, 0)]; predicted (0, 0) [49s]
+   K control (score 17.0, dim 22): (input, output) sum weights [(0, 0), (0, 0)]; predicted (0, 0) [50s]
+
+3. mechanism 1: R = 7 = 1 inv + free chi_1^-1 + free chi_2 + weighted chi_3 + 3 rounds; need score(Rf) > 8
+   candidate Rf scores: [(9.0, [(0, 0), (1, 0)]), (9.0, [(0, 0), (2, 0)]), (14.0, [(0, 0), (1, 0), (2, 0)]), (7.0, [(0, 0), (0, 1)]), (7.0, [(0, 3), (2, 17)])]
+   good: Rf [(0, 0), (1, 0), (2, 0)] (dim Bf 15, score 14.0), cell dim 19: (input, output) sums [(0, 0), (0, 0), (0, 0)]; predicted (0, 0) [7s]
+   control: Rf [(0, 0), (0, 1)] (dim Bf 10, score 7.0), cell dim 14: (input, output) sums [(0, 785), (0, 734), (0, 748)]; predicted (0, ?) [0s]

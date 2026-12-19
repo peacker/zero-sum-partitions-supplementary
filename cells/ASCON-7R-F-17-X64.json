@@ -1,0 +1,61 @@
+{
+ "file_format": 1,
+ "id": "ASCON-7R-F-17-X64",
+ "permutation": "Ascon-p",
+ "rounds": 7,
+ "kind": "F",
+ "paper": {
+  "value": 17,
+  "where": "Table 1 (column 'generic split / known techniques', Ascon-p F 7 rounds: 17 (X)); the generic split on the set X_64 of Section 6.3 and of Appendix C ('A full-round single set')",
+  "role": "known techniques (the set X_64, baseline)",
+  "statement": "D directions of X_64; three affine rounds, then degree at most 2^r"
+ },
+ "mechanism": "ascon_v0",
+ "constants": [
+  "a5",
+  "96",
+  "87",
+  "78",
+  "69",
+  "5a",
+  "4b"
+ ],
+ "position": {
+  "k": 0,
+  "set": "x0 + span(directions) at the input of round 0 (the input of the permutation)"
+ },
+ "space": {
+  "state": "input of round 0",
+  "dim": 17,
+  "base_hex": "a4e2f28c20fd595d5b1d0d73df02a6a200000000000000a5ffffffffffffffff5b1d0d73df02a6a2",
+  "basis_hex": [
+   "566ed2717946107f566ed2717946107ff12d2bbc223b2e99f12d2bbc223b2e99a743f9cd5b7d3ee6",
+   "acdda4e2f28c20feacdda4e2f28c20fee25a577844765d33e25a577844765d334e87f39ab6fa7dcd",
+   "59bb49c5e51841fd59bb49c5e51841fdc4b4aef088ecba67c4b4aef088ecba679d0fe7356df4fb9a",
+   "b376938bca3083fab376938bca3083fa89695de111d974cf89695de111d974cf3a1fce6adbe9f735",
+   "66ed2717946107f566ed2717946107f512d2bbc223b2e99f12d2bbc223b2e99f743f9cd5b7d3ee6a",
+   "cdda4e2f28c20feacdda4e2f28c20fea25a577844765d33e25a577844765d33ee87f39ab6fa7dcd4",
+   "9bb49c5e51841fd59bb49c5e51841fd54b4aef088ecba67c4b4aef088ecba67cd0fe7356df4fb9a9",
+   "376938bca3083fab376938bca3083fab9695de111d974cf89695de111d974cf8a1fce6adbe9f7353",
+   "6ed2717946107f566ed2717946107f562d2bbc223b2e99f12d2bbc223b2e99f143f9cd5b7d3ee6a7",
+   "dda4e2f28c20feacdda4e2f28c20feac5a577844765d33e25a577844765d33e287f39ab6fa7dcd4e",
+   "bb49c5e51841fd59bb49c5e51841fd59b4aef088ecba67c4b4aef088ecba67c40fe7356df4fb9a9d",
+   "76938bca3083fab376938bca3083fab3695de111d974cf89695de111d974cf891fce6adbe9f7353a",
+   "ed2717946107f566ed2717946107f566d2bbc223b2e99f12d2bbc223b2e99f123f9cd5b7d3ee6a74",
+   "da4e2f28c20feacdda4e2f28c20feacda577844765d33e25a577844765d33e257f39ab6fa7dcd4e8",
+   "b49c5e51841fd59bb49c5e51841fd59b4aef088ecba67c4b4aef088ecba67c4bfe7356df4fb9a9d0",
+   "6938bca3083fab376938bca3083fab3795de111d974cf89695de111d974cf896fce6adbe9f7353a1",
+   "d2717946107f566ed2717946107f566e2bbc223b2e99f12d2bbc223b2e99f12df9cd5b7d3ee6a743"
+  ]
+ },
+ "structure": {
+  "degree_rule": "plain",
+  "X64": "Dbar = 01100 (words 1, 2), Xbar = 00001 (word 4)",
+  "note": ""
+ },
+ "claimed": {
+  "D": 17,
+  "bound_f": 16
+ },
+ "claimed_not_in_paper": []
+}

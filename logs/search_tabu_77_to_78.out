@@ -1,0 +1,4 @@
+$ python3 search_tabu.py 200 9 state-77.json      (200 seconds, seed 9, start: the state of dimension 77)
+=== search_tabu.py (200 s, seed 9, tau-symmetric False), start state-77.json: dim 77
+    step 366 (174 s): new best 78
+  seed 9: 422 steps, best dim 78 (final dim 78; exact check of the final basis True)

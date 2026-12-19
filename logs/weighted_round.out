@@ -1,0 +1,121 @@
+PASS ASCON-12R-P-82: forward space of dimension 82, 79 edges of Gamma [0.0 s]
+      ok   30 oriented edges with independent tails and independent heads: nu = 30
+      ok   dim X + dim Y = 15 + 15 = nu
+      ok   edge condition: each of the 79 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 82 - 15 - (15 - 15)/2 = 67 = D - nu/2, the best score W*
+      ok   W* = 67 > 2^6 = 64
+      ok   nu equals the value 30 claimed in the file
+      ok   W* equals the value 67 of the paper
+PASS K1600-12R-P-75: forward space of dimension 70, 5 edges of Gamma [0.4 s]
+      ok   8 oriented edges with independent tails and independent heads: nu = 8
+      ok   dim X + dim Y = 7 + 1 = nu
+      ok   edge condition: each of the 5 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 70 - 1 - (7 - 1)/2 = 66 = D - nu/2, the best score W*
+      ok   W* = 66 > 2^6 = 64
+      ok   nu equals the value 8 claimed in the file
+      ok   W* equals the value 66 of the paper
+PASS K1600-13R-P-124: forward space of dimension 70, 5 edges of Gamma [0.0 s]
+      ok   8 oriented edges with independent tails and independent heads: nu = 8
+      ok   dim X + dim Y = 7 + 1 = nu
+      ok   edge condition: each of the 5 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 70 - 1 - (7 - 1)/2 = 66 = D - nu/2, the best score W*
+      ok   W* = 66 > 2^6 = 64
+      ok   nu equals the value 8 claimed in the file
+      ok   W* equals the value 66 of the paper
+PASS K1600-14R-P-175: forward space of dimension 145, 19 edges of Gamma [0.0 s]
+      ok   28 oriented edges with independent tails and independent heads: nu = 28
+      ok   dim X + dim Y = 23 + 5 = nu
+      ok   edge condition: each of the 19 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 145 - 5 - (23 - 5)/2 = 131 = D - nu/2, the best score W*
+      ok   W* = 131 > 2^7 = 128
+      ok   nu equals the value 28 claimed in the file
+      ok   W* equals the value 131 of the paper
+PASS K1600-15R-P-324-weighted: forward space of dimension 145, 22 edges of Gamma  (not a value of the paper) [0.0 s]
+      ok   32 oriented edges with independent tails and independent heads: nu = 32
+      ok   dim X + dim Y = 27 + 5 = nu
+      ok   edge condition: each of the 22 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 145 - 5 - (27 - 5)/2 = 129 = D - nu/2, the best score W*
+      ok   W* = 129 > 2^7 = 128
+      ok   nu equals the value 32 claimed in the file
+      ok   W* equals the value 129 claimed in the file
+PASS K1600-16R-P-420: forward space of dimension 300, 68 edges of Gamma [0.0 s]
+      ok   84 oriented edges with independent tails and independent heads: nu = 84
+      ok   dim X + dim Y = 67 + 17 = nu
+      ok   edge condition: each of the 68 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 300 - 17 - (67 - 17)/2 = 258 = D - nu/2, the best score W*
+      ok   W* = 258 > 2^8 = 256
+      ok   nu equals the value 84 claimed in the file
+      ok   W* equals the value 258 of the paper
+PASS K1600-17R-P-730: forward space of dimension 730, 378 edges of Gamma [0.4 s]
+      ok   435 oriented edges with independent tails and independent heads: nu = 435
+      ok   dim X + dim Y = 342 + 93 = nu
+      ok   edge condition: each of the 378 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 730 - 93 - (342 - 93)/2 = 512 1/2 = D - nu/2, the best score W*
+      ok   W* = 512 1/2 > 2^9 = 512
+      ok   nu equals the value 435 claimed in the file
+      ok   W* equals the value 512 1/2 of the paper
+PASS K1600-18R-P-1027: forward space of dimension 750, 408 edges of Gamma [0.5 s]
+      ok   475 oriented edges with independent tails and independent heads: nu = 475
+      ok   dim X + dim Y = 387 + 88 = nu
+      ok   edge condition: each of the 408 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 750 - 88 - (387 - 88)/2 = 512 1/2 = D - nu/2, the best score W*
+      ok   W* = 512 1/2 > 2^9 = 512
+      ok   nu equals the value 475 claimed in the file
+      ok   W* equals the value 512 1/2 of the paper
+PASS K1600-19R-P-1325-weighted: forward space of dimension 750, 404 edges of Gamma  (not a value of the paper) [0.5 s]
+      ok   473 oriented edges with independent tails and independent heads: nu = 473
+      ok   dim X + dim Y = 383 + 90 = nu
+      ok   edge condition: each of the 404 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 750 - 90 - (383 - 90)/2 = 513 1/2 = D - nu/2, the best score W*
+      ok   W* = 513 1/2 > 2^9 = 512
+      ok   nu equals the value 473 claimed in the file
+      ok   W* equals the value 513 1/2 claimed in the file
+PASS K1600-20R-P-1465-weighted: forward space of dimension 810, 924 edges of Gamma  (not a value of the paper) [1.5 s]
+      ok   595 oriented edges with independent tails and independent heads: nu = 595
+      ok   dim X + dim Y = 441 + 154 = nu
+      ok   edge condition: each of the 924 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 810 - 154 - (441 - 154)/2 = 512 1/2 = D - nu/2, the best score W*
+      ok   W* = 512 1/2 > 2^9 = 512
+      ok   nu equals the value 595 claimed in the file
+      ok   W* equals the value 512 1/2 claimed in the file
+PASS K800-14R-P-184: forward space of dimension 160, 52 edges of Gamma [0.1 s]
+      ok   58 oriented edges with independent tails and independent heads: nu = 58
+      ok   dim X + dim Y = 45 + 13 = nu
+      ok   edge condition: each of the 52 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 160 - 13 - (45 - 13)/2 = 131 = D - nu/2, the best score W*
+      ok   W* = 131 > 2^7 = 128
+      ok   nu equals the value 58 claimed in the file
+      ok   W* equals the value 131 of the paper
+PASS K800-15R-P-320-weighted: forward space of dimension 160, 49 edges of Gamma  (not a value of the paper) [0.0 s]
+      ok   62 oriented edges with independent tails and independent heads: nu = 62
+      ok   dim X + dim Y = 51 + 11 = nu
+      ok   edge condition: each of the 49 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 160 - 11 - (51 - 11)/2 = 129 = D - nu/2, the best score W*
+      ok   W* = 129 > 2^7 = 128
+      ok   nu equals the value 62 claimed in the file
+      ok   W* equals the value 129 claimed in the file
+PASS K800-16R-P-450: forward space of dimension 375, 213 edges of Gamma [0.1 s]
+      ok   234 oriented edges with independent tails and independent heads: nu = 234
+      ok   dim X + dim Y = 184 + 50 = nu
+      ok   edge condition: each of the 213 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 375 - 50 - (184 - 50)/2 = 258 = D - nu/2, the best score W*
+      ok   W* = 258 > 2^8 = 256
+      ok   nu equals the value 234 claimed in the file
+      ok   W* equals the value 258 of the paper
+PASS K800-17R-P-631-weighted: forward space of dimension 385, 207 edges of Gamma  (not a value of the paper) [0.1 s]
+      ok   256 oriented edges with independent tails and independent heads: nu = 256
+      ok   dim X + dim Y = 213 + 43 = nu
+      ok   edge condition: each of the 207 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 385 - 43 - (213 - 43)/2 = 257 = D - nu/2, the best score W*
+      ok   W* = 257 > 2^8 = 256
+      ok   nu equals the value 256 claimed in the file
+      ok   W* equals the value 257 claimed in the file
+PASS K800-18R-P-711-weighted: forward space of dimension 390, 207 edges of Gamma  (not a value of the paper) [0.1 s]
+      ok   266 oriented edges with independent tails and independent heads: nu = 266
+      ok   dim X + dim Y = 227 + 39 = nu
+      ok   edge condition: each of the 207 edges has an end in S_0 or both ends in S_0 + S_1/2
+      ok   W = 390 - 39 - (227 - 39)/2 = 257 = D - nu/2, the best score W*
+      ok   W* = 257 > 2^8 = 256
+      ok   nu equals the value 266 claimed in the file
+      ok   W* equals the value 257 claimed in the file
+PASS weighted_round.py: 15 of 15 cells

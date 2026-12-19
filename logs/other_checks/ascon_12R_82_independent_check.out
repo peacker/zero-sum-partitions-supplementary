@@ -1,0 +1,17 @@
+ok    own Ascon-p code: spec S-box table, 15 official Ascon-p[12] vectors, inverses
+ok    quadratic pairs of the S-box ANF = [(0, 1), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (3, 4)] (no x0x2, no x2x4)
+ok    S has degree 2
+ok    S^-1 has degree 3
+ok    S = A_out o chi o A_in with A_in = (x0+x4, x1, x1+x2, x3, x3+x4)
+ok    D = 82: 5 full columns G=[0, 1, 10, 30, 54] and 57 single word-0 columns
+ok    weights 1 on words 0 and 2, 0 on words 1, 3, 4: W = 67, 15 coordinates of weight 0
+ok    backward: for every column and every one of 32 offsets, S^-1 maps the column coset onto an affine space of the same dimension
+ok    backward: D = 82 > 3^4 = 81 (4 inverse rounds of degree <= 81 after the free inverse layer of round 4)
+ok    forms at X agree with the real p_L on every basis vector
+ok    forward: every monomial of the S-box outputs of round 5 has weighted degree <= 1 (max 1; 236 quadratic monomials checked)
+ok    forward: W = 67 > 2^6 = 64 (rounds 6..11 at most double the weighted degree)
+ok    edge condition of Prop. 4 (chi after A_in): each of 57 edges has an end in S_0 = span(words 1,3,4), dim S_0 = 15, S_1/2 = 0, W = D - 15 = 67
+ok    rank of L(U) = 82
+info  paper's counts on this cell: Prop. 3 with F empty gives W_f = D/2 = 41.0; Remark 1 gives s = 5, W_f = 43.5 (both <= 64)
+ok    so neither Prop. 3 nor Remark 1 proves the output sum; the 0/1 word weights are needed
+ALL OK

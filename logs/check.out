@@ -1,0 +1,1880 @@
+====================================================================================================
+check.py: validation of the permutations
+====================================================================================================
+PASS  validation Keccak-f[1600]: SHA3-256, SHA3-512 and SHAKE128 (200 output bytes, two blocks) equal hashlib on 3 messages (one of 200 bytes, two blocks)
+PASS  validation Keccak-f[800]: round constants, rho offsets and the 2 input/output pairs of the official KeccakF-800-IntermediateValues.txt
+PASS  validation Ascon-p: S-box equals the table of the specification; 15 official Ascon-p[12] pairs (SP 800-232 Table 12, Ascon v1.2 Section 2.5.1, NIST intermediate values)
+PASS  validation Gaston: 3 official 12-round vectors (ePrint 2023/799, Table 7)
+PASS  validation Xoodoo: 3 official Xoodyak-Hash KAT digests (Xoodoo[12]); 4 third-party vectors of Xoodoo[12] and Xoodoo[6]
+PASS  validation Keccak-f[1600] (inverse, L, degrees): inverse round, L and L^-1 on random states; degree of the S-box 2, of its inverse 3
+PASS  validation Keccak-f[800] (inverse, L, degrees): inverse round, L and L^-1 on random states; degree of the S-box 2, of its inverse 3
+PASS  validation Ascon-p (inverse, L, degrees): inverse round, L and L^-1 on random states; degree of the S-box 2, of its inverse 3
+PASS  validation Gaston (inverse, L, degrees): inverse round, L and L^-1 on random states; degree of the S-box 2, of its inverse 3
+PASS  validation Xoodoo (inverse, L, degrees): inverse round, L and L^-1 on random states; degree of the S-box 2, of its inverse 2
+====================================================================================================
+checks that belong to no single file
+====================================================================================================
+PASS lemmas
+      ok   bwd(6), bwd(7), bwd(8) for b = 1600 = 729 1164 1382 (claimed 729 1164 1382)
+      ok   fwd(9), fwd(10), fwd(11) for b = 1600 = 512 1024 1408 (claimed 512 1024 1408)
+      ok   bwd(5), bwd(6), bwd(7) for b = 800 = 243 521 660 (claimed 243 521 660)
+      ok   fwd(9), fwd(10) for b = 800 = 512 704 (claimed 512 704)
+      ok   bwd(5) for b = 320 = 200 (claimed 200)
+      ok   for b = 320 only 3^t and 2^r matter up to 12 rounds (t <= 4, r <= 8)
+      ok   generic split for b = 1600 at 12..20 rounds = 129 244 257 513 730 1025 1165 1383 1409 (claimed 129 244 257 513 730 1025 1165 1383 1409)
+      ok   generic split for b = 1600 at 21..24 rounds = 1492 1546 1573 (claimed 1492 1546 1573)
+      ok   generic split for b = 800 at 14..19 rounds = 257 513 522 661 705 731 (claimed 257 513 522 661 705 731)
+      ok   generic split for b = 320 at 7..14 rounds = 17 28 33 65 82 129 201 257 (claimed 17 28 33 65 82 129 201 257)
+      ok   generic split for b = 384 at 13..17 rounds = 65 129 129 257 257 (claimed 65 129 129 257 257)
+      ok   Proposition 11(i) for b = 1600 at 12, 13, 14, 16 rounds = 82 129 244 513 (claimed 82 129 244 513)
+      ok   Proposition 11(i) for b = 800 at 14, 16 rounds = 244 513 (claimed 244 513)
+      ok   Table 2, column 'bound', Keccak-f[1600] at 12, 13, 14, 16, 18, 19, 20 rounds = 82 129 244 513 1025 1165 1383 (claimed 82 129 244 513 1025 1165 1383)
+      ok   Table 2, column 'bound', Keccak-f[800] at 14 to 18 rounds = 244 257 513 522 661 (claimed 244 257 513 522 661)
+      ok   Proposition 11(i) at 17 rounds of Keccak-f[1600] (before part (ii)) = 730 (claimed 730)
+      ok   weight of L^-1(e_p) for all 1600 bits of Keccak-f[1600] (proof of Proposition 11(ii)) = 851 (claimed 851)
+      ok   every L^-1(e_p) has more non-zero bits than the 730 bits that span V
+      ok   the Ascon S-box has no product x0 x2 (Section 6.2 and Appendix C) and none x2 x4
+      ok   the inverse Ascon S-box has no monomial x0 x1 x4 (proof of Proposition 12)
+      ok   the inverse Ascon S-box is affine on none of the 620 affine subspaces of dimension 3 of F_2^5 (a supporting fact, not stated in the paper)
+      ok   Proposition 16: word degrees after r = 1..6 rounds from (0,0,1,1,0) = (1,2,1,1,1) (3,3,2,2,3) (6,5,5,6,6) (11,11,12,12,11) (23,24,23,23,22) (47,47,45,46,47) (claimed (1,2,1,1,1) (3,3,2,2,3) (6,5,5,6,6) (11,11,12,12,11) (23,24,23,23,22) (47,47,45,46,47))
+      ok   Gaston: dim of the space of rows (0, 2) (theta adds nothing), Proposition 20 and Section 8.2 = 65 (claimed 65)
+      ok   Gaston: dim of the space of rows (1, 3) (theta adds nothing), Proposition 20 and Section 8.2 = 65 (claimed 65)
+      ok   Gaston: dim of the space of rows (2, 4) (theta adds nothing), Proposition 20 and Section 8.2 = 65 (claimed 65)
+      ok   Gaston: dim of the space of rows (3, 0) (theta adds nothing), Proposition 20 and Section 8.2 = 65 (claimed 65)
+      ok   Gaston: dim of the space of rows (4, 1) (theta adds nothing), Proposition 20 and Section 8.2 = 65 (claimed 65)
+      ok   Gaston: dim of the space of the line cells (one bit per column in row 4 or 1, theta adds nothing), Proposition 20 and Table 5 = 22 (claimed 22)
+====================================================================================================
+cells: 98 files
+====================================================================================================
+PASS ASCON-10R-P-33-linecells: Ascon-p, 10 rounds, kind P, paper value 33 (not a value of the paper; a test of line cells (Proposition 20, Table 5) on Ascon-p) [0.0 s]
+      ok   the 33 basis vectors are linearly independent (rank 33)
+      ok   D = dim U = 33 (claimed 33)
+      ok   the inverse S-box layer of round m-1 is affine on every coset (every S-box at T)
+      ok   the S-box layer of round m is affine on every coset of L(U) (every S-box at X)
+      ok   D = 33 > backward bound 27 and > forward bound 2^(R-m-1) = 32
+      ok   backward bound = 27 (claimed 27)
+      ok   forward bound = 32 (claimed 32)
+          generic split = 65
+      ok   the paper value 33 is the recomputed dimension (a line 'D ... = 33 (claimed 33)' above)
+PASS ASCON-10R-P-45-prop4: Ascon-p, 10 rounds, kind P, paper value 45 (Section 8.1 ('whatever the linear layer'): the same cell for Ascon-p) [0.0 s]
+      ok   the 45 basis vectors are linearly independent (rank 45)
+      ok   D = dim U = 45 (claimed 45)
+      ok   S-boxes listed once
+      ok   span G is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 5 further bits are in U
+      ok   U = span G + L^-1(span F) + further bits: dimension 45 (at T), 45 (at X), 45 (= n|F| + rank off F)
+      ok   the further bits are independent
+          overlap dim(span G' and L^-1(span F)) = 0
+      ok   |G| = 4 (claimed 4)
+      ok   |F| = 4 (claimed 4)
+      ok   backward bound d_b^(m-1) = 27 (claimed 27)
+      ok   forward bound 2^(R-m-1) = 32 (claimed 32)
+      ok   backward count: no single bits are needed
+      ok   backward count W_b = 5*4 + (45 - 20)/3 = 28 1/3 > 27
+      ok   W_b = 28 1/3 (claimed 28 1/3)
+          known backward conditions: largest free layer of full S-boxes and single bits inside U: 5 full + 0 single = 25 (needs > 27); conventional division property of the whole cell: 15 (needs > 27)
+          plain backward value = 25
+          conventional backward value = 15
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*4 + (45 - 20)/2 = 32 1/2 > 32
+      ok   W_f = 32 1/2 (claimed 32 1/2)
+      ok   generic split = 65 (claimed 65)
+      ok   the paper value 45 is the recomputed dimension (a line 'D ... = 45 (claimed 45)' above)
+PASS ASCON-11R-P-57: Ascon-p, 11 rounds, kind P, paper value 57 (Proposition 12; Table 1 (this work)) [0.0 s]
+      ok   the 57 vectors of V (one coordinate per column) are independent
+      ok   D = dim V = 57 (claimed 57)
+      ok   no direction moves words 2 and 3, so all states of a cell select the same directions: the cells partition the state
+      ok   set of S(z) + S(z + a) over the 32 column values = 00001 00011 10000 10001 10010 10011 (claimed 00001 00011 10000 10001 10010 10011)
+      ok   word degrees after the S-box layer of round m = (1, 0, 0, 1, 1) (claimed (1, 0, 0, 1, 1))
+      ok   forward bounds after 1.. S-box layers = 2 4 7 14 28 56 (claimed 2 4 7 14 28 56)
+          variables in the words [0, 1, 4]; the inverse S-box has degree 2 in them, so the inverse rounds have degree at most 2*3^3 = 54
+      ok   backward bound = 54 (claimed 54)
+      ok   forward bound = 56 (claimed 56)
+      ok   D = 57 > 54 and > 56
+      ok   the paper value 57 is the recomputed dimension (a line 'D ... = 57 (claimed 57)' above)
+PASS ASCON-11R-P-61-knownmethods: Ascon-p, 11 rounds, kind P, paper value 61 (Table 1 (after the slash, Ascon-p 11 rounds); Section 6.1 after Proposition 12) [0.0 s]
+      ok   the 61 vectors of V (one coordinate per column) are independent
+      ok   D = dim V = 61 (claimed 61)
+          one direction for every column value: the cells are the cosets of one linear space
+          set of S(z) + S(z + a) over the 32 column values = 00001 01000 10000 11001
+      ok   word degrees after the S-box layer of round m = (1, 1, 0, 0, 1) (claimed (1, 1, 0, 0, 1))
+      ok   forward bounds after 1.. S-box layers = 2 4 8 15 30 60 (claimed 2 4 8 15 30 60)
+          variables in the words [1, 2]; the inverse S-box has degree 2 in them, so the inverse rounds have degree at most 2*3^3 = 54
+      ok   backward bound = 54 (claimed 54)
+      ok   forward bound = 60 (claimed 60)
+      ok   D = 61 > 54 and > 60
+      ok   the paper value 61 is the recomputed dimension (a line 'D ... = 61 (claimed 61)' above)
+PASS ASCON-11R-P-65-structurecells: Ascon-p, 11 rounds, kind P, paper value 65 (Section 6.1 and Appendix C ('11 rounds with cells of 2^65'), improved to 2^57) [0.0 s]
+      ok   the 65 basis vectors are linearly independent (rank 65)
+      ok   D = dim U = 65 (claimed 65)
+      ok   every S-box at T carries at most 2 dimensions of U (max 2), so the inverse S-box layer has degree at most 2 on every coset
+      ok   the S-box layer of round m is affine on every coset of L(U) (every S-box at X)
+      ok   D = 65 > backward bound 54 and > forward bound 2^(R-m-1) = 64
+      ok   backward bound = 54 (claimed 54)
+      ok   forward bound = 64 (claimed 64)
+      ok   generic split = 82 (claimed 82)
+      ok   the paper value 65 is the recomputed dimension (a line 'D ... = 65 (claimed 65)' above)
+PASS ASCON-11R-P-69-prop4: Ascon-p, 11 rounds, kind P, paper value 69 (Section 6.2 ('At 11 rounds, with m = 4, the same count gives 2^69')) [0.0 s]
+      ok   the 69 basis vectors are linearly independent (rank 69)
+      ok   D = dim U = 69 (claimed 69)
+      ok   S-boxes listed once
+      ok   span G is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + L^-1(span F): dimension 69 (at T), 69 (at X), 69 (= n|F| + rank off F)
+          overlap dim(span G' and L^-1(span F)) = 1
+          |G| = 2
+          |F| = 12
+      ok   backward bound d_b^(m-1) = 27 (claimed 27)
+      ok   forward bound 2^(R-m-1) = 64 (claimed 64)
+      ok   backward count: no single bits are needed
+      ok   backward count W_b = 5*2 + (69 - 10)/3 = 29 2/3 > 27
+          W_b = 29 2/3
+      ok   neither holds: known backward conditions: largest free layer of full S-boxes and single bits inside U: 2 full + 1 single = 11 (needs > 27); conventional division property of the whole cell: 23 (needs > 27)
+          plain backward value = 11
+          conventional backward value = 23
+          s of Remark 1 = 1
+      ok   forward count W_f = 5*12 + (69 - 60)/2 = 64 1/2 > 64
+          W_f = 64 1/2
+          generic split = 82
+      ok   the paper value 69 is the recomputed dimension (a line 'D ... = 69 (claimed 69)' above)
+PASS ASCON-11R-S-28-a: Ascon-p, 11 rounds, kind S, paper value 28 (Corollary 18(i), first set; Table 1 (this work)) [0.0 s]
+      ok   11 round constants given
+      ok   the 28 directions are independent
+      ok   D = 28 (claimed 28)
+      ok   at the S-box input of round k+1 every column is Xbar + x_j Dbar with Xbar = 00001, Dbar = 01100 (the set lies in X_64)
+      ok   rounds 3, 4, 5 are affine on the set (exact symbolic computation)
+          after round 5: rank of the linear parts of the words: [0, 0, 28, 28, 0]
+      ok   after round 5 only words 2 and 3 vary (constant words [0, 1, 4]): the set lies in V_0
+          Proposition 16 list (r = 1..6) = (1,2,1,1,1) (3,3,2,2,3) (6,5,5,6,6) (11,11,12,12,11) (23,24,23,23,22) (47,47,45,46,47)
+      ok   forward: 5 rounds after the affine ones, degree at most 24 < D = 28
+      ok   forward degree bound = 24 (claimed 24)
+      ok   backward: 3 inverse rounds of degree at most 3^3 = 27 < D = 28
+      ok   backward degree bound = 27 (claimed 27)
+      ok   the paper value 28 is the recomputed dimension (a line 'D ... = 28 (claimed 28)' above)
+PASS ASCON-11R-S-28-b: Ascon-p, 11 rounds, kind S, paper value 28 (Corollary 18(i), second set) [0.0 s]
+      ok   11 round constants given
+      ok   the 28 directions are independent
+      ok   D = 28 (claimed 28)
+      ok   at the S-box input of round k+1 every column is Xbar + x_j Dbar with Xbar = 00001, Dbar = 01100 (the set lies in X_64)
+      ok   rounds 3, 4, 5 are affine on the set (exact symbolic computation)
+          after round 5: rank of the linear parts of the words: [0, 0, 28, 28, 0]
+      ok   after round 5 only words 2 and 3 vary (constant words [0, 1, 4]): the set lies in V_0
+          Proposition 16 list (r = 1..6) = (1,2,1,1,1) (3,3,2,2,3) (6,5,5,6,6) (11,11,12,12,11) (23,24,23,23,22) (47,47,45,46,47)
+      ok   forward: 5 rounds after the affine ones, degree at most 24 < D = 28
+      ok   forward degree bound = 24 (claimed 24)
+      ok   backward: 3 inverse rounds of degree at most 3^3 = 27 < D = 28
+      ok   backward degree bound = 27 (claimed 27)
+      ok   the paper value 28 is the recomputed dimension (a line 'D ... = 28 (claimed 28)' above)
+PASS ASCON-11R-S-33-X64: Ascon-p, 11 rounds, kind S, paper value 33 (Table 1 (column 'generic split / known techniques', Ascon-p S 11 rounds: 33 (X)); the generic split on the set X_64 of Section 6.3 and of Appendix C ('A full-round single set')) [0.0 s]
+      ok   11 round constants given
+      ok   the 33 directions are independent
+      ok   D = 33 (claimed 33)
+      ok   at the S-box input of round k+1 every column is Xbar + x_j Dbar with Xbar = 00001, Dbar = 01100 (the set lies in X_64)
+      ok   rounds 3, 4, 5 are affine on the set (exact symbolic computation)
+          after round 5: rank of the linear parts of the words: [4, 4, 33, 33, 0]
+          degree rule on X_64: degree 1 after the three affine rounds, then at most 2^r
+      ok   forward: 5 rounds after the affine ones, degree at most 32 < D = 33
+      ok   forward degree bound = 32 (claimed 32)
+      ok   backward: 3 inverse rounds of degree at most 3^3 = 27 < D = 33
+      ok   backward degree bound = 27 (claimed 27)
+      ok   the paper value 33 is the recomputed dimension (a line 'D ... = 33 (claimed 33)' above)
+PASS ASCON-12R-P-100: Ascon-p, 12 rounds, kind P, paper value 100 (the 12-round cell of Section 6.2; Section 3 (example and 'Finding a cell'); Appendix C (Table 4)) [0.0 s]
+      ok   the 100 basis vectors are linearly independent (rank 100)
+      ok   D = dim U = 100 (claimed 100)
+      ok   S-boxes listed once
+      ok   span G is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + L^-1(span F): dimension 100 (at T), 100 (at X), 100 (= n|F| + rank off F)
+      ok   overlap dim(span G' and L^-1(span F)) = 5 (claimed 5)
+      ok   |G| = 15 (claimed 15)
+      ok   |F| = 6 (claimed 6)
+      ok   backward bound d_b^(m-1) = 81 (claimed 81)
+      ok   forward bound 2^(R-m-1) = 64 (claimed 64)
+      ok   backward count: no single bits are needed
+      ok   backward count W_b = 5*15 + (100 - 75)/3 = 83 1/3 > 81
+      ok   W_b = 83 1/3 (claimed 83 1/3)
+      ok   neither holds: known backward conditions: largest free layer of full S-boxes and single bits inside U: 15 full + 0 single = 75 (needs > 81); conventional division property of the whole cell: 34 (needs > 81)
+      ok   plain backward value = 75 (claimed 75)
+      ok   conventional backward value = 34 (claimed 34)
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*6 + (100 - 30)/2 = 65 > 64
+      ok   W_f = 65 (claimed 65)
+      ok   generic split = 129 (claimed 129)
+      ok   the paper value 100 is the recomputed dimension (a line 'D ... = 100 (claimed 100)' above)
+PASS ASCON-12R-P-107-knownmethods: Ascon-p, 12 rounds, kind P, paper value 107 (Section 6.2 'Known methods' (for Ascon-p and Gaston alike)) [0.0 s]
+      ok   the 107 basis vectors are linearly independent (rank 107)
+      ok   D = dim U = 107 (claimed 107)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + singles + L^-1(span F): dimension 107 (at T), 107 (at X), 107 (= n|F| + rank off F)
+          overlap dim(span G' and L^-1(span F)) = 0
+          |G| = 5
+      ok   |F| = 5 (claimed 5)
+      ok   backward bound d_b^(m-1) = 81 (claimed 81)
+      ok   forward bound 2^(R-m-1) = 64 (claimed 64)
+      ok   free layer B_b: 5 full S-boxes and 57 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 82 > 81
+      ok   dim B_b = 82 (claimed 82)
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*5 + (107 - 25)/2 = 66 > 64
+          W_f = 66
+      ok   generic split = 129 (claimed 129)
+      ok   the paper value 107 is the recomputed dimension (a line 'D ... = 107 (claimed 107)' above)
+PASS ASCON-12R-P-128-symsum: Ascon-p, 12 rounds, kind P, paper value 128 (not a value of the paper; a test of symmetric sums after affine rounds (not in this paper) with one free middle layer) [0.0 s]
+      ok   the 128 basis vectors are linearly independent (rank 128)
+      ok   D = dim U = 128 (claimed 128)
+      ok   U = span of 24 full S-boxes + 8 directions on other S-boxes
+      ok   backward: 5*24 = 120 > d_b^(m-1) = 81
+      ok   U is tau-closed
+      ok   forward: R - m = 7 rounds of degree <= 2^7 = 128 = D, so by a SymSum statement not in this paper, every cell has a symmetric output sum (SymSum)
+      ok   number of full S-boxes = 24 (claimed 24)
+      ok   the paper value 128 is the recomputed dimension (a line 'D ... = 128 (claimed 128)' above)
+PASS ASCON-12R-P-82: Ascon-p, 12 rounds, kind P, paper value 82 (Table 1 (this work, marked dagger); Section 1.1; Section 6.2 'The weighted round'; Appendix C (Table 4); Appendix F) [0.0 s]
+      ok   R = 12 = t + 2 + r with t = 4, r = 6
+      ok   the S-box has degree 2
+      ok   the same pairs from the S-box table of the specification
+      ok   pairs of input bits (words) that the S-box multiplies = 01 03 04 12 13 14 23 34 (claimed 01 03 04 12 13 14 23 34)
+      ok   the 82 basis vectors are linearly independent (rank 82)
+      ok   D = dim U = 82 (claimed 82)
+      ok   K = B_b = span(5 full S-boxes, 57 single bits, one in each other S-box), dimension 82
+      ok   free inverse layer (exhaustive): on each of the 64 S-boxes and for each of its 32 offsets, S^-1 maps the coset onto an affine space of the same dimension
+      ok   dim B_b = 82 > bwd(4) = 81 (Proposition 6)
+      ok   dim B_b = 82 (claimed 82)
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 79 edges has an end in S0 or both ends in S0 + S1/2
+      ok   rank S0 = 15 (claimed 15)
+      ok   rank(S0 + S1/2) = 15 (claimed 15)
+      ok   number of edges = 79 (claimed 79)
+      ok   score W = 82 - 15 - (15 - 15)/2 = 67 > 2^6 = 64
+      ok   score W = 67 (claimed 67)
+      ok   upper certificate: 30 oriented edges (bits that the S-box multiplies) with independent tails and heads
+      ok   W = D - nu/2 = 82 - 30/2: the score is the best one, W* (Proposition 5)
+      ok   nu = 30 (claimed 30)
+      ok   weights 0 on the 15 coordinates of S0 and 1 on the 67 others: every monomial of degree 2 after the S-box layer of round 5 has weighted degree <= 1 (largest 1)
+      ok   round 5 is affine on a coset of the 67 directions of weight 1 (exact symbolic computation, 3 random base points and constants)
+      ok   without the weighted round: Proposition 3 gives W_f = 41 and Remark 1 (s = 5) W_f = 43 1/2, both <= 2^6
+      ok   s of Remark 1 = 5 (claimed 5)
+      ok   smallest cell of Proposition 8 for these rounds = 82 (claimed 82)
+      ok   generic split G_b(R) = 129 (claimed 129)
+      ok   the paper value 82 is the recomputed dimension (a line 'D ... = 82 (claimed 82)' above)
+PASS ASCON-12R-P-88-knownmethods: Ascon-p, 12 rounds, kind P, paper value 88 (Table 1 (column 'generic split / known techniques', after the slash); Section 6.2 'Known methods'; Appendix C (Table 4)) [0.0 s]
+      ok   the 88 basis vectors are linearly independent (rank 88)
+      ok   D = dim U = 88 (claimed 88)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + singles + L^-1(span F): dimension 88 (at T), 88 (at X), 88 (= n|F| + rank off F)
+          overlap dim(span G' and L^-1(span F)) = 1
+          |G| = 5
+      ok   |F| = 1 (claimed 1)
+      ok   backward bound d_b^(m-1) = 81 (claimed 81)
+      ok   forward bound 2^(R-m-1) = 64 (claimed 64)
+      ok   free layer B_b: 5 full S-boxes and 59 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 84 > 81
+      ok   dim B_b = 84 (claimed 84)
+      ok   s of Remark 1 = 36 (claimed 36)
+      ok   forward count with Remark 1: W_f = 5*1 + 36 + (88 - 5 - 36)/2 = 64 1/2 > 64
+      ok   W_f = 64 1/2 (claimed 64 1/2)
+          closed form of Proposition 3 alone: W_f = 46 1/2
+      ok   generic split = 129 (claimed 129)
+      ok   the paper value 88 is the recomputed dimension (a line 'D ... = 88 (claimed 88)' above)
+PASS ASCON-12R-S-48: Ascon-p, 12 rounds, kind S, paper value 48 (Proposition 17; Table 1 (this work)) [0.0 s]
+      ok   12 round constants given
+      ok   the 48 directions are independent
+      ok   D = 48 (claimed 48)
+      ok   at the S-box input of round k+1 every column is Xbar + x_j Dbar with Xbar = 00001, Dbar = 01100 (the set lies in X_64)
+      ok   rounds 3, 4, 5 are affine on the set (exact symbolic computation)
+          after round 5: rank of the linear parts of the words: [0, 0, 48, 48, 0]
+      ok   after round 5 only words 2 and 3 vary (constant words [0, 1, 4]): the set lies in V_0
+      ok   Proposition 16 list (r = 1..6) = (1,2,1,1,1) (3,3,2,2,3) (6,5,5,6,6) (11,11,12,12,11) (23,24,23,23,22) (47,47,45,46,47) (claimed (1,2,1,1,1) (3,3,2,2,3) (6,5,5,6,6) (11,11,12,12,11) (23,24,23,23,22) (47,47,45,46,47))
+      ok   forward: 6 rounds after the affine ones, degree at most 47 < D = 48
+      ok   forward degree bound = 47 (claimed 47)
+      ok   backward: 3 inverse rounds of degree at most 3^3 = 27 < D = 48
+      ok   backward degree bound = 27 (claimed 27)
+      ok   the paper value 48 is the recomputed dimension (a line 'D ... = 48 (claimed 48)' above)
+PASS ASCON-13R-P-139-knownmethods: Ascon-p, 13 rounds, kind P, paper value 139 (Table 1 (this work, marked *); Section 6.2 'Known methods'; Appendix C (Table 4)) [0.0 s]
+      ok   the 139 basis vectors are linearly independent (rank 139)
+      ok   D = dim U = 139 (claimed 139)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + singles + L^-1(span F): dimension 139 (at T), 139 (at X), 139 (= n|F| + rank off F)
+          overlap dim(span G' and L^-1(span F)) = 25
+          |G| = 5
+      ok   |F| = 16 (claimed 16)
+      ok   backward bound d_b^(m-1) = 81 (claimed 81)
+      ok   forward bound 2^(R-m-1) = 128 (claimed 128)
+      ok   free layer B_b: 5 full S-boxes and 59 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 84 > 81
+      ok   dim B_b = 84 (claimed 84)
+      ok   s of Remark 1 = 39 (claimed 39)
+      ok   forward count with Remark 1: W_f = 5*16 + 39 + (139 - 80 - 39)/2 = 129 > 128
+      ok   W_f = 129 (claimed 129)
+          closed form of Proposition 3 alone: W_f = 109 1/2
+      ok   generic split = 201 (claimed 201)
+      ok   the paper value 139 is the recomputed dimension (a line 'D ... = 139 (claimed 139)' above)
+PASS ASCON-13R-P-142-prop4: Ascon-p, 13 rounds, kind P, paper value 142 (Section 6.2 ('at 13 rounds, with m = 5, it gives 2^142')) [0.0 s]
+      ok   the 142 basis vectors are linearly independent (rank 142)
+      ok   D = dim U = 142 (claimed 142)
+      ok   S-boxes listed once
+      ok   span G is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + L^-1(span F): dimension 142 (at T), 142 (at X), 142 (= n|F| + rank off F)
+          overlap dim(span G' and L^-1(span F)) = 28
+          |G| = 11
+          |F| = 23
+      ok   backward bound d_b^(m-1) = 81 (claimed 81)
+      ok   forward bound 2^(R-m-1) = 128 (claimed 128)
+      ok   backward count: no single bits are needed
+      ok   backward count W_b = 5*11 + (142 - 55)/3 = 84 > 81
+          W_b = 84
+      ok   neither holds: known backward conditions: largest free layer of full S-boxes and single bits inside U: 11 full + 3 single = 58 (needs > 81); conventional division property of the whole cell: 48 (needs > 81)
+          plain backward value = 58
+          conventional backward value = 48
+          s of Remark 1 = 3
+      ok   forward count W_f = 5*23 + (142 - 115)/2 = 128 1/2 > 128
+          W_f = 128 1/2
+      ok   generic split = 201 (claimed 201)
+      ok   the paper value 142 is the recomputed dimension (a line 'D ... = 142 (claimed 142)' above)
+PASS ASCON-13R-P-172-knownmethods: Ascon-p, 13 rounds, kind P, paper value 172 (Section 6.2 'Known methods' (for Ascon-p and Gaston alike)) [0.0 s]
+      ok   the 172 basis vectors are linearly independent (rank 172)
+      ok   D = dim U = 172 (claimed 172)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 7 further bits are in U
+      ok   U = span G + singles + L^-1(span F) + further bits: dimension 172 (at T), 172 (at X), 172 (= n|F| + rank off F)
+      ok   the further bits are independent
+          overlap dim(span G' and L^-1(span F)) = 2
+          |G| = 5
+      ok   |F| = 17 (claimed 17)
+      ok   backward bound d_b^(m-1) = 81 (claimed 81)
+      ok   forward bound 2^(R-m-1) = 128 (claimed 128)
+      ok   free layer B_b: 5 full S-boxes and 57 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 82 > 81
+      ok   dim B_b = 82 (claimed 82)
+          s of Remark 1 = 1
+      ok   forward count W_f = 5*17 + (172 - 85)/2 = 128 1/2 > 128
+          W_f = 128 1/2
+      ok   generic split = 201 (claimed 201)
+      ok   the paper value 172 is the recomputed dimension (a line 'D ... = 172 (claimed 172)' above)
+PASS ASCON-7R-F-13: Ascon-p, 7 rounds, kind F, paper value 13 (Corollary 18(ii); Table 1 (this work, F 7 rounds)) [0.0 s]
+      ok   7 round constants given
+      ok   the 13 directions are independent
+      ok   D = 13 (claimed 13)
+      ok   at the S-box input of round k+1 every column is Xbar + x_j Dbar with Xbar = 00001, Dbar = 01100 (the set lies in X_64)
+      ok   rounds 0, 1, 2 are affine on the set (exact symbolic computation)
+          after round 2: rank of the linear parts of the words: [0, 0, 13, 13, 0]
+      ok   after round 2 only words 2 and 3 vary (constant words [0, 1, 4]): the set lies in V_0
+          Proposition 16 list (r = 1..6) = (1,2,1,1,1) (3,3,2,2,3) (6,5,5,6,6) (11,11,12,12,11) (23,24,23,23,22) (47,47,45,46,47)
+      ok   forward: 4 rounds after the affine ones, degree at most 12 < D = 13
+      ok   forward degree bound = 12 (claimed 12)
+          forward-only set at the input (k = 0): the inputs are an affine space and sum to 0 as D >= 2
+      ok   the paper value 13 is the recomputed dimension (a line 'D ... = 13 (claimed 13)' above)
+PASS ASCON-7R-F-17-X64: Ascon-p, 7 rounds, kind F, paper value 17 (Table 1 (column 'generic split / known techniques', Ascon-p F 7 rounds: 17 (X)); the generic split on the set X_64 of Section 6.3 and of Appendix C ('A full-round single set')) [0.0 s]
+      ok   7 round constants given
+      ok   the 17 directions are independent
+      ok   D = 17 (claimed 17)
+      ok   at the S-box input of round k+1 every column is Xbar + x_j Dbar with Xbar = 00001, Dbar = 01100 (the set lies in X_64)
+      ok   rounds 0, 1, 2 are affine on the set (exact symbolic computation)
+          after round 2: rank of the linear parts of the words: [4, 4, 17, 17, 0]
+          degree rule on X_64: degree 1 after the three affine rounds, then at most 2^r
+      ok   forward: 4 rounds after the affine ones, degree at most 16 < D = 17
+      ok   forward degree bound = 16 (claimed 16)
+          forward-only set at the input (k = 0): the inputs are an affine space and sum to 0 as D >= 2
+      ok   the paper value 17 is the recomputed dimension (a line 'D ... = 17 (claimed 17)' above)
+PASS ASCON-7R-P-10-linecells: Ascon-p, 7 rounds, kind P, paper value 10 (not a value of the paper; a test of line cells (Proposition 20, Table 5) on Ascon-p) [0.0 s]
+      ok   the 10 basis vectors are linearly independent (rank 10)
+      ok   D = dim U = 10 (claimed 10)
+      ok   the inverse S-box layer of round m-1 is affine on every coset (every S-box at T)
+      ok   the S-box layer of round m is affine on every coset of L(U) (every S-box at X)
+      ok   D = 10 > backward bound 9 and > forward bound 2^(R-m-1) = 8
+      ok   backward bound = 9 (claimed 9)
+      ok   forward bound = 8 (claimed 8)
+          generic split = 17
+      ok   the paper value 10 is the recomputed dimension (a line 'D ... = 10 (claimed 10)' above)
+PASS ASCON-8R-F-25: Ascon-p, 8 rounds, kind F, paper value 25 (Corollary 18(ii); Table 1 (this work, F 8 rounds)) [0.0 s]
+      ok   8 round constants given
+      ok   the 25 directions are independent
+      ok   D = 25 (claimed 25)
+      ok   at the S-box input of round k+1 every column is Xbar + x_j Dbar with Xbar = 00001, Dbar = 01100 (the set lies in X_64)
+      ok   rounds 0, 1, 2 are affine on the set (exact symbolic computation)
+          after round 2: rank of the linear parts of the words: [0, 0, 25, 25, 0]
+      ok   after round 2 only words 2 and 3 vary (constant words [0, 1, 4]): the set lies in V_0
+          Proposition 16 list (r = 1..6) = (1,2,1,1,1) (3,3,2,2,3) (6,5,5,6,6) (11,11,12,12,11) (23,24,23,23,22) (47,47,45,46,47)
+      ok   forward: 5 rounds after the affine ones, degree at most 24 < D = 25
+      ok   forward degree bound = 24 (claimed 24)
+          forward-only set at the input (k = 0): the inputs are an affine space and sum to 0 as D >= 2
+      ok   the paper value 25 is the recomputed dimension (a line 'D ... = 25 (claimed 25)' above)
+PASS ASCON-8R-F-33-X64: Ascon-p, 8 rounds, kind F, paper value 33 (Table 1 (column 'generic split / known techniques', Ascon-p F 8 rounds: 33 (X)); the generic split on the set X_64 of Section 6.3 and of Appendix C ('A full-round single set')) [0.0 s]
+      ok   8 round constants given
+      ok   the 33 directions are independent
+      ok   D = 33 (claimed 33)
+      ok   at the S-box input of round k+1 every column is Xbar + x_j Dbar with Xbar = 00001, Dbar = 01100 (the set lies in X_64)
+      ok   rounds 0, 1, 2 are affine on the set (exact symbolic computation)
+          after round 2: rank of the linear parts of the words: [4, 4, 33, 33, 0]
+          degree rule on X_64: degree 1 after the three affine rounds, then at most 2^r
+      ok   forward: 5 rounds after the affine ones, degree at most 32 < D = 33
+      ok   forward degree bound = 32 (claimed 32)
+          forward-only set at the input (k = 0): the inputs are an affine space and sum to 0 as D >= 2
+      ok   the paper value 33 is the recomputed dimension (a line 'D ... = 33 (claimed 33)' above)
+PASS ASCON-8R-P-17-linecells: Ascon-p, 8 rounds, kind P, paper value 17 (not a value of the paper; a test of line cells (Proposition 20, Table 5) on Ascon-p) [0.0 s]
+      ok   the 17 basis vectors are linearly independent (rank 17)
+      ok   D = dim U = 17 (claimed 17)
+      ok   the inverse S-box layer of round m-1 is affine on every coset (every S-box at T)
+      ok   the S-box layer of round m is affine on every coset of L(U) (every S-box at X)
+      ok   D = 17 > backward bound 9 and > forward bound 2^(R-m-1) = 16
+      ok   backward bound = 9 (claimed 9)
+      ok   forward bound = 16 (claimed 16)
+          generic split = 28
+      ok   the paper value 17 is the recomputed dimension (a line 'D ... = 17 (claimed 17)' above)
+PASS ASCON-9R-F-48: Ascon-p, 9 rounds, kind F, paper value 48 (Corollary 18(ii); Table 1 (this work, F 9 rounds)) [0.0 s]
+      ok   9 round constants given
+      ok   the 48 directions are independent
+      ok   D = 48 (claimed 48)
+      ok   at the S-box input of round k+1 every column is Xbar + x_j Dbar with Xbar = 00001, Dbar = 01100 (the set lies in X_64)
+      ok   rounds 0, 1, 2 are affine on the set (exact symbolic computation)
+          after round 2: rank of the linear parts of the words: [0, 0, 48, 48, 0]
+      ok   after round 2 only words 2 and 3 vary (constant words [0, 1, 4]): the set lies in V_0
+          Proposition 16 list (r = 1..6) = (1,2,1,1,1) (3,3,2,2,3) (6,5,5,6,6) (11,11,12,12,11) (23,24,23,23,22) (47,47,45,46,47)
+      ok   forward: 6 rounds after the affine ones, degree at most 47 < D = 48
+      ok   forward degree bound = 47 (claimed 47)
+          forward-only set at the input (k = 0): the inputs are an affine space and sum to 0 as D >= 2
+      ok   the paper value 48 is the recomputed dimension (a line 'D ... = 48 (claimed 48)' above)
+PASS ASCON-9R-P-28-linecells: Ascon-p, 9 rounds, kind P, paper value 28 (not a value of the paper; a test of line cells (Proposition 20, Table 5) on Ascon-p) [0.0 s]
+      ok   the 28 basis vectors are linearly independent (rank 28)
+      ok   D = dim U = 28 (claimed 28)
+      ok   the inverse S-box layer of round m-1 is affine on every coset (every S-box at T)
+      ok   the S-box layer of round m is affine on every coset of L(U) (every S-box at X)
+      ok   D = 28 > backward bound 27 and > forward bound 2^(R-m-1) = 16
+      ok   backward bound = 27 (claimed 27)
+      ok   forward bound = 16 (claimed 16)
+          generic split = 33
+      ok   the paper value 28 is the recomputed dimension (a line 'D ... = 28 (claimed 28)' above)
+PASS ASCON-St-128: Ascon-p, - rounds, kind St, paper value 128 (not a value of the paper; a test of a linear structure (Appendix B) of Ascon-p) [0.2 s]
+      ok   the 128 basis vectors are linearly independent (rank 128)
+      ok   D = dim U = 128 (claimed 128)
+      ok   backward round: the inverse S-box layer is affine on base + U (exact, every S-box)
+      ok   forward round: the S-box layer of round j is affine on every coset of L(U), for any constants
+      ok   the direction space is tau-closed
+      ok   tau-closed dimension of the image after the forward round (tau-symmetric base point) = 128 (claimed 128)
+      ok   the paper value 128 is the recomputed dimension (a line 'D ... = 128 (claimed 128)' above)
+PASS GASTON-10R-P-45: Gaston, 10 rounds, kind P, paper value 45 (Table 1 (this work, Gaston 10 rounds); Section 8.1 (any 4 + 4 columns, whatever the linear layer)) [0.0 s]
+      ok   the 45 basis vectors are linearly independent (rank 45)
+      ok   D = dim U = 45 (claimed 45)
+      ok   S-boxes listed once
+      ok   span G is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 5 further bits are in U
+      ok   U = span G + L^-1(span F) + further bits: dimension 45 (at T), 45 (at X), 45 (= n|F| + rank off F)
+      ok   the further bits are independent
+          overlap dim(span G' and L^-1(span F)) = 0
+      ok   |G| = 4 (claimed 4)
+      ok   |F| = 4 (claimed 4)
+      ok   backward bound d_b^(m-1) = 27 (claimed 27)
+      ok   forward bound 2^(R-m-1) = 32 (claimed 32)
+      ok   backward count: no single bits are needed
+      ok   backward count W_b = 5*4 + (45 - 20)/3 = 28 1/3 > 27
+      ok   W_b = 28 1/3 (claimed 28 1/3)
+      ok   neither holds: known backward conditions: largest free layer of full S-boxes and single bits inside U: 5 full + 0 single = 25 (needs > 27); conventional division property of the whole cell: 15 (needs > 27)
+          plain backward value = 25
+          conventional backward value = 15
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*4 + (45 - 20)/2 = 32 1/2 > 32
+      ok   W_f = 32 1/2 (claimed 32 1/2)
+      ok   generic split = 65 (claimed 65)
+      ok   the paper value 45 is the recomputed dimension (a line 'D ... = 45 (claimed 45)' above)
+PASS GASTON-10R-P-48-knownmethods: Gaston, 10 rounds, kind P, paper value 48 (Table 1 (after the slash, Gaston 10 rounds); Section 8.1 (third paragraph)) [0.0 s]
+      ok   the 48 basis vectors are linearly independent (rank 48)
+      ok   D = dim U = 48 (claimed 48)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + singles + L^-1(span F): dimension 48 (at T), 48 (at X), 48 (= n|F| + rank off F)
+          overlap dim(span G' and L^-1(span F)) = 0
+          |G| = 0
+      ok   |F| = 4 (claimed 4)
+      ok   backward bound d_b^(m-1) = 27 (claimed 27)
+      ok   forward bound 2^(R-m-1) = 32 (claimed 32)
+      ok   free layer B_b: 0 full S-boxes and 28 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 28 > 27
+      ok   dim B_b = 28 (claimed 28)
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*4 + (48 - 20)/2 = 34 > 32
+          W_f = 34
+      ok   generic split = 65 (claimed 65)
+      ok   the paper value 48 is the recomputed dimension (a line 'D ... = 48 (claimed 48)' above)
+PASS GASTON-10R-P-53-mixed: Gaston, 10 rounds, kind P, paper value 53 (not a value of the paper; a test of the weights of Proposition 2 on structure cells of Gaston) [0.0 s]
+      ok   the 53 basis vectors are linearly independent (rank 53)
+      ok   D = dim U = 53 (claimed 53)
+      ok   every column of U at T has dimension at most 2 (max 2)
+      ok   D_1 (directions of U supported on the line columns only) = 2 (claimed 2)
+      ok   the 2 weight-1 vectors span these directions
+      ok   columns of the weight-1 vectors = 12 (claimed 12)
+          12 line columns, 52 columns with a 2-flat
+      ok   chi of round m is affine on every coset of L(U)
+      ok   U and L(U) lie in the rows [1, 3]
+      ok   input: D + D_1 = 53 + 2 = 55 > 2*3^(m-1) = 54
+      ok   output: D = 53 > 2^(R-m-1) = 32
+      ok   the paper value 53 is the recomputed dimension (a line 'D ... = 53 (claimed 53)' above)
+PASS GASTON-10R-P-55-structurecells: Gaston, 10 rounds, kind P, paper value 55 (not a value of the paper; a test of Proposition 15 (structure cells) on Gaston) [0.0 s]
+      ok   the 55 basis vectors are linearly independent (rank 55)
+      ok   D = dim U = 55 (claimed 55)
+      ok   every S-box at T carries at most 2 dimensions of U (max 2), so the inverse S-box layer has degree at most 2 on every coset
+      ok   the S-box layer of round m is affine on every coset of L(U) (every S-box at X)
+      ok   D = 55 > backward bound 54 and > forward bound 2^(R-m-1) = 32
+      ok   backward bound = 54 (claimed 54)
+      ok   forward bound = 32 (claimed 32)
+      ok   U and L(U) lie in the rows [0, 2]
+          generic split = 65
+      ok   the paper value 55 is the recomputed dimension (a line 'D ... = 55 (claimed 55)' above)
+PASS GASTON-11R-P-65-structurecells: Gaston, 11 rounds, kind P, paper value 65 (Table 1 (this work, Gaston 11 rounds); Proposition 20 (11 rounds)) [0.0 s]
+      ok   the 65 basis vectors are linearly independent (rank 65)
+      ok   D = dim U = 65 (claimed 65)
+      ok   every S-box at T carries at most 2 dimensions of U (max 2), so the inverse S-box layer has degree at most 2 on every coset
+      ok   the S-box layer of round m is affine on every coset of L(U) (every S-box at X)
+      ok   D = 65 > backward bound 54 and > forward bound 2^(R-m-1) = 64
+      ok   backward bound = 54 (claimed 54)
+      ok   forward bound = 64 (claimed 64)
+      ok   U and L(U) lie in the rows [0, 2]
+          generic split = 82
+      ok   the paper value 65 is the recomputed dimension (a line 'D ... = 65 (claimed 65)' above)
+PASS GASTON-11R-P-70-prop4: Gaston, 11 rounds, kind P, paper value 70 (Section 8.1 ('at 11 rounds 2^70, above the 2^65')) [0.0 s]
+      ok   the 70 basis vectors are linearly independent (rank 70)
+      ok   D = dim U = 70 (claimed 70)
+      ok   S-boxes listed once
+      ok   span G is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + L^-1(span F): dimension 70 (at T), 70 (at X), 70 (= n|F| + rank off F)
+          overlap dim(span G' and L^-1(span F)) = 0
+          |G| = 2
+          |F| = 12
+      ok   backward bound d_b^(m-1) = 27 (claimed 27)
+      ok   forward bound 2^(R-m-1) = 64 (claimed 64)
+      ok   backward count: no single bits are needed
+      ok   backward count W_b = 5*2 + (70 - 10)/3 = 30 > 27
+          W_b = 30
+      ok   neither holds: known backward conditions: largest free layer of full S-boxes and single bits inside U: 2 full + 0 single = 10 (needs > 27); conventional division property of the whole cell: 24 (needs > 27)
+          plain backward value = 10
+          conventional backward value = 24
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*12 + (70 - 60)/2 = 65 > 64
+          W_f = 65
+          generic split = 82
+      ok   the paper value 70 is the recomputed dimension (a line 'D ... = 70 (claimed 70)' above)
+PASS GASTON-11R-P-79-knownmethods: Gaston, 11 rounds, kind P, paper value 79 (Table 1 (after the slash, Gaston 11 rounds); Section 8.1 (third paragraph)) [0.0 s]
+      ok   the 79 basis vectors are linearly independent (rank 79)
+      ok   D = dim U = 79 (claimed 79)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 1 further bits are in U
+      ok   U = span G + singles + L^-1(span F) + further bits: dimension 79 (at T), 79 (at X), 79 (= n|F| + rank off F)
+      ok   the further bits are independent
+          overlap dim(span G' and L^-1(span F)) = 0
+          |G| = 0
+      ok   |F| = 10 (claimed 10)
+      ok   backward bound d_b^(m-1) = 27 (claimed 27)
+      ok   forward bound 2^(R-m-1) = 64 (claimed 64)
+      ok   free layer B_b: 0 full S-boxes and 28 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 28 > 27
+      ok   dim B_b = 28 (claimed 28)
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*10 + (79 - 50)/2 = 64 1/2 > 64
+          W_f = 64 1/2
+      ok   generic split = 82 (claimed 82)
+      ok   the paper value 79 is the recomputed dimension (a line 'D ... = 79 (claimed 79)' above)
+PASS GASTON-12R-P-104: Gaston, 12 rounds, kind P, paper value 104 (the 12-round cell of Section 8.1; Table 1 (this work); Appendix E (backward counts)) [0.0 s]
+      ok   the 104 basis vectors are linearly independent (rank 104)
+      ok   D = dim U = 104 (claimed 104)
+      ok   S-boxes listed once
+      ok   span G is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + L^-1(span F): dimension 104 (at T), 104 (at X), 104 (= n|F| + rank off F)
+      ok   overlap dim(span G' and L^-1(span F)) = 1 (claimed 1)
+      ok   |G| = 15 (claimed 15)
+      ok   |F| = 6 (claimed 6)
+      ok   backward bound d_b^(m-1) = 81 (claimed 81)
+      ok   forward bound 2^(R-m-1) = 64 (claimed 64)
+      ok   backward count: no single bits are needed
+      ok   backward count W_b = 5*15 + (104 - 75)/3 = 84 2/3 > 81
+      ok   W_b = 84 2/3 (claimed 84 2/3)
+      ok   neither holds: known backward conditions: largest free layer of full S-boxes and single bits inside U: 15 full + 0 single = 75 (needs > 81); conventional division property of the whole cell: 35 (needs > 81)
+      ok   plain backward value = 75 (claimed 75)
+      ok   conventional backward value = 35 (claimed 35)
+      ok   s of Remark 1 = 0 (claimed 0)
+      ok   forward count W_f = 5*6 + (104 - 30)/2 = 67 > 64
+      ok   W_f = 67 (claimed 67)
+      ok   generic split = 129 (claimed 129)
+      ok   the paper value 104 is the recomputed dimension (a line 'D ... = 104 (claimed 104)' above)
+PASS GASTON-12R-P-106-knownmethods: Gaston, 12 rounds, kind P, paper value 106 (Table 1 (after the slash, Gaston 12 rounds); Section 1.1; Section 8.1 'Known methods'; Section 9) [0.0 s]
+      ok   the 106 basis vectors are linearly independent (rank 106)
+      ok   D = dim U = 106 (claimed 106)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + singles + L^-1(span F): dimension 106 (at T), 106 (at X), 106 (= n|F| + rank off F)
+      ok   overlap dim(span G' and L^-1(span F)) = 1 (claimed 1)
+      ok   |G| = 8 (claimed 8)
+      ok   |F| = 5 (claimed 5)
+      ok   backward bound d_b^(m-1) = 81 (claimed 81)
+      ok   forward bound 2^(R-m-1) = 64 (claimed 64)
+      ok   free layer B_b: 8 full S-boxes and 42 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 82 > 81
+      ok   dim B_b = 82 (claimed 82)
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*5 + (106 - 25)/2 = 65 1/2 > 64
+      ok   W_f = 65 1/2 (claimed 65 1/2)
+          generic split = 129
+      ok   the paper value 106 is the recomputed dimension (a line 'D ... = 106 (claimed 106)' above)
+PASS GASTON-12R-P-107-knownmethods: Gaston, 12 rounds, kind P, paper value 107 (Section 6.2 'Known methods' (for Ascon-p and Gaston alike, counting no overlap); Section 8.1 'Known methods') [0.0 s]
+      ok   the 107 basis vectors are linearly independent (rank 107)
+      ok   D = dim U = 107 (claimed 107)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + singles + L^-1(span F): dimension 107 (at T), 107 (at X), 107 (= n|F| + rank off F)
+          overlap dim(span G' and L^-1(span F)) = 0
+          |G| = 5
+      ok   |F| = 5 (claimed 5)
+      ok   backward bound d_b^(m-1) = 81 (claimed 81)
+      ok   forward bound 2^(R-m-1) = 64 (claimed 64)
+      ok   free layer B_b: 5 full S-boxes and 57 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 82 > 81
+      ok   dim B_b = 82 (claimed 82)
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*5 + (107 - 25)/2 = 66 > 64
+          W_f = 66
+      ok   generic split = 129 (claimed 129)
+      ok   the paper value 107 is the recomputed dimension (a line 'D ... = 107 (claimed 107)' above)
+PASS GASTON-12R-P-128-symsum: Gaston, 12 rounds, kind P, paper value 128 (not a value of the paper; a test of symmetric sums after affine rounds (not in this paper) with one free middle layer) [0.0 s]
+      ok   the 128 basis vectors are linearly independent (rank 128)
+      ok   D = dim U = 128 (claimed 128)
+      ok   U = span of 24 full S-boxes + 8 directions on other S-boxes
+      ok   backward: 5*24 = 120 > d_b^(m-1) = 81
+      ok   U is tau-closed
+      ok   forward: R - m = 7 rounds of degree <= 2^7 = 128 = D, so by a SymSum statement not in this paper, every cell has a symmetric output sum (SymSum)
+      ok   number of full S-boxes = 24 (claimed 24)
+      ok   the paper value 128 is the recomputed dimension (a line 'D ... = 128 (claimed 128)' above)
+PASS GASTON-13R-P-152: Gaston, 13 rounds, kind P, paper value 152 (Table 1 (this work); Section 8.1) [0.0 s]
+      ok   the 152 basis vectors are linearly independent (rank 152)
+      ok   D = dim U = 152 (claimed 152)
+      ok   S-boxes listed once
+      ok   span G is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + L^-1(span F): dimension 152 (at T), 152 (at X), 152 (= n|F| + rank off F)
+          overlap dim(span G' and L^-1(span F)) = 3
+          |G| = 10
+          |F| = 21
+      ok   backward bound d_b^(m-1) = 81 (claimed 81)
+      ok   forward bound 2^(R-m-1) = 128 (claimed 128)
+      ok   backward count: no single bits are needed
+      ok   backward count W_b = 5*10 + (152 - 50)/3 = 84 > 81
+          W_b = 84
+      ok   neither holds: known backward conditions: largest free layer of full S-boxes and single bits inside U: 10 full + 0 single = 50 (needs > 81); conventional division property of the whole cell: 51 (needs > 81)
+          plain backward value = 50
+          conventional backward value = 51
+      ok   s of Remark 1 = 0 (claimed 0)
+      ok   forward count W_f = 5*21 + (152 - 105)/2 = 128 1/2 > 128
+          W_f = 128 1/2
+      ok   generic split = 201 (claimed 201)
+      ok   the paper value 152 is the recomputed dimension (a line 'D ... = 152 (claimed 152)' above)
+PASS GASTON-13R-P-172-knownmethods: Gaston, 13 rounds, kind P, paper value 172 (Table 1 (after the slash, Gaston 13 rounds); Section 6.2 'Known methods' (for Ascon-p and Gaston alike); Section 8.1 (third paragraph)) [0.0 s]
+      ok   the 172 basis vectors are linearly independent (rank 172)
+      ok   D = dim U = 172 (claimed 172)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 5 further bits are in U
+      ok   U = span G + singles + L^-1(span F) + further bits: dimension 172 (at T), 172 (at X), 172 (= n|F| + rank off F)
+      ok   the further bits are independent
+          overlap dim(span G' and L^-1(span F)) = 0
+          |G| = 5
+      ok   |F| = 17 (claimed 17)
+      ok   backward bound d_b^(m-1) = 81 (claimed 81)
+      ok   forward bound 2^(R-m-1) = 128 (claimed 128)
+      ok   free layer B_b: 5 full S-boxes and 57 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 82 > 81
+      ok   dim B_b = 82 (claimed 82)
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*17 + (172 - 85)/2 = 128 1/2 > 128
+          W_f = 128 1/2
+      ok   generic split = 201 (claimed 201)
+      ok   the paper value 172 is the recomputed dimension (a line 'D ... = 172 (claimed 172)' above)
+PASS GASTON-7R-P-10-linecells: Gaston, 7 rounds, kind P, paper value 10 (Table 1 (this work, Gaston 7 rounds); Proposition 20 (7 rounds)) [0.0 s]
+      ok   the 10 basis vectors are linearly independent (rank 10)
+      ok   D = dim U = 10 (claimed 10)
+      ok   the inverse S-box layer of round m-1 is affine on every coset (every S-box at T)
+      ok   the S-box layer of round m is affine on every coset of L(U) (every S-box at X)
+      ok   D = 10 > backward bound 9 and > forward bound 2^(R-m-1) = 8
+      ok   backward bound = 9 (claimed 9)
+      ok   forward bound = 8 (claimed 8)
+      ok   U and L(U) lie in the rows [1, 4]
+      ok   U is a subspace of the stated larger space (dimension 22)
+      ok   dimension of the larger space = 22 (claimed 22)
+          generic split = 17
+      ok   the paper value 10 is the recomputed dimension (a line 'D ... = 10 (claimed 10)' above)
+PASS GASTON-7R-P-15-knownmethods: Gaston, 7 rounds, kind P, paper value 15 (Table 1 (after the slash, Gaston 7 rounds); Section 8.1 (third paragraph)) [0.0 s]
+      ok   the 15 basis vectors are linearly independent (rank 15)
+      ok   D = dim U = 15 (claimed 15)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + singles + L^-1(span F): dimension 15 (at T), 15 (at X), 15 (= n|F| + rank off F)
+          overlap dim(span G' and L^-1(span F)) = 0
+          |G| = 0
+      ok   |F| = 1 (claimed 1)
+      ok   backward bound d_b^(m-1) = 9 (claimed 9)
+      ok   forward bound 2^(R-m-1) = 8 (claimed 8)
+      ok   free layer B_b: 0 full S-boxes and 10 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 10 > 9
+      ok   dim B_b = 10 (claimed 10)
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*1 + (15 - 5)/2 = 10 > 8
+          W_f = 10
+      ok   generic split = 17 (claimed 17)
+      ok   the paper value 15 is the recomputed dimension (a line 'D ... = 15 (claimed 15)' above)
+PASS GASTON-7R-P-15-prop4: Gaston, 7 rounds, kind P, paper value 15 (Section 8.1 ('columns that do not overlap give 2^15, 2^20 and 2^32 at 7, 8 and 9 rounds')) [0.0 s]
+      ok   the 15 basis vectors are linearly independent (rank 15)
+      ok   D = dim U = 15 (claimed 15)
+      ok   S-boxes listed once
+      ok   span G is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + L^-1(span F): dimension 15 (at T), 15 (at X), 15 (= n|F| + rank off F)
+          overlap dim(span G' and L^-1(span F)) = 0
+      ok   |G| = 2 (claimed 2)
+      ok   |F| = 1 (claimed 1)
+      ok   backward bound d_b^(m-1) = 9 (claimed 9)
+      ok   forward bound 2^(R-m-1) = 8 (claimed 8)
+      ok   backward count: no single bits are needed
+      ok   backward count W_b = 5*2 + (15 - 10)/3 = 11 2/3 > 9
+          W_b = 11 2/3
+          known backward conditions: largest free layer of full S-boxes and single bits inside U: 2 full + 0 single = 10 (needs > 9); conventional division property of the whole cell: 5 (needs > 9)
+          plain backward value = 10
+          conventional backward value = 5
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*1 + (15 - 5)/2 = 10 > 8
+          W_f = 10
+          generic split = 17
+      ok   the paper value 15 is the recomputed dimension (a line 'D ... = 15 (claimed 15)' above)
+PASS GASTON-8R-F-St65-placed: Gaston, 8 rounds, kind F, paper value 65 (not a value of the paper; a test of forward-only sets on a placed structure (not in this paper) on Gaston) [0.0 s]
+      ok   the 65 basis vectors are linearly independent (rank 65)
+      ok   D = dim U = 65 (claimed 65)
+      ok   rounds 0..1 are affine on X (exact symbolic computation with the given constants)
+      ok   the image after 2 rounds has dimension 65
+      ok   tau-closed dimension of the image (U_tau) = 65 (claimed 65)
+          a corollary not in this paper: SymSum over 2 + 6 = 8 rounds with 2^64 queries (2^r <= 65); zero-sum with 2^65 queries if 2^r + 1 <= 65
+      ok   SymSum reaches 8 rounds with 2^64 queries
+      ok   the paper value 65 is the recomputed dimension (a line 'D ... = 65 (claimed 65)' above)
+PASS GASTON-8R-P-17-linecells: Gaston, 8 rounds, kind P, paper value 17 (Table 1 (this work, Gaston 8 rounds); Proposition 20 (8 rounds)) [0.0 s]
+      ok   the 17 basis vectors are linearly independent (rank 17)
+      ok   D = dim U = 17 (claimed 17)
+      ok   the inverse S-box layer of round m-1 is affine on every coset (every S-box at T)
+      ok   the S-box layer of round m is affine on every coset of L(U) (every S-box at X)
+      ok   D = 17 > backward bound 9 and > forward bound 2^(R-m-1) = 16
+      ok   backward bound = 9 (claimed 9)
+      ok   forward bound = 16 (claimed 16)
+      ok   U and L(U) lie in the rows [1, 4]
+      ok   U is a subspace of the stated larger space (dimension 22)
+      ok   dimension of the larger space = 22 (claimed 22)
+          generic split = 28
+      ok   the paper value 17 is the recomputed dimension (a line 'D ... = 17 (claimed 17)' above)
+PASS GASTON-8R-P-19-structurecells: Gaston, 8 rounds, kind P, paper value 19 (not a value of the paper; a test of Proposition 15 (structure cells) on Gaston) [0.0 s]
+      ok   the 19 basis vectors are linearly independent (rank 19)
+      ok   D = dim U = 19 (claimed 19)
+      ok   every S-box at T carries at most 2 dimensions of U (max 2), so the inverse S-box layer has degree at most 2 on every coset
+      ok   the S-box layer of round m is affine on every coset of L(U) (every S-box at X)
+      ok   D = 19 > backward bound 18 and > forward bound 2^(R-m-1) = 16
+      ok   backward bound = 18 (claimed 18)
+      ok   forward bound = 16 (claimed 16)
+      ok   U and L(U) lie in the rows [0, 2]
+          generic split = 28
+      ok   the paper value 19 is the recomputed dimension (a line 'D ... = 19 (claimed 19)' above)
+PASS GASTON-8R-P-20-prop4: Gaston, 8 rounds, kind P, paper value 20 (Section 8.1 ('columns that do not overlap give 2^15, 2^20 and 2^32 at 7, 8 and 9 rounds')) [0.0 s]
+      ok   the 20 basis vectors are linearly independent (rank 20)
+      ok   D = dim U = 20 (claimed 20)
+      ok   S-boxes listed once
+      ok   span G is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + L^-1(span F): dimension 20 (at T), 20 (at X), 20 (= n|F| + rank off F)
+          overlap dim(span G' and L^-1(span F)) = 0
+      ok   |G| = 1 (claimed 1)
+      ok   |F| = 3 (claimed 3)
+      ok   backward bound d_b^(m-1) = 9 (claimed 9)
+      ok   forward bound 2^(R-m-1) = 16 (claimed 16)
+      ok   backward count: no single bits are needed
+      ok   backward count W_b = 5*1 + (20 - 5)/3 = 10 > 9
+          W_b = 10
+          known backward conditions: largest free layer of full S-boxes and single bits inside U: 1 full + 0 single = 5 (needs > 9); conventional division property of the whole cell: 7 (needs > 9)
+          plain backward value = 5
+          conventional backward value = 7
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*3 + (20 - 15)/2 = 17 1/2 > 16
+          W_f = 17 1/2
+          generic split = 28
+      ok   the paper value 20 is the recomputed dimension (a line 'D ... = 20 (claimed 20)' above)
+PASS GASTON-8R-P-23-knownmethods: Gaston, 8 rounds, kind P, paper value 23 (Table 1 (after the slash, Gaston 8 rounds); Section 8.1 (third paragraph)) [0.0 s]
+      ok   the 23 basis vectors are linearly independent (rank 23)
+      ok   D = dim U = 23 (claimed 23)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 3 further bits are in U
+      ok   U = span G + singles + L^-1(span F) + further bits: dimension 23 (at T), 23 (at X), 23 (= n|F| + rank off F)
+      ok   the further bits are independent
+          overlap dim(span G' and L^-1(span F)) = 0
+          |G| = 0
+      ok   |F| = 2 (claimed 2)
+      ok   backward bound d_b^(m-1) = 9 (claimed 9)
+      ok   forward bound 2^(R-m-1) = 16 (claimed 16)
+      ok   free layer B_b: 0 full S-boxes and 10 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 10 > 9
+      ok   dim B_b = 10 (claimed 10)
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*2 + (23 - 10)/2 = 16 1/2 > 16
+          W_f = 16 1/2
+      ok   generic split = 28 (claimed 28)
+      ok   the paper value 23 is the recomputed dimension (a line 'D ... = 23 (claimed 23)' above)
+PASS GASTON-9R-P-32-prop4: Gaston, 9 rounds, kind P, paper value 32 (Section 8.1 ('columns that do not overlap give 2^15, 2^20 and 2^32 at 7, 8 and 9 rounds')) [0.0 s]
+      ok   the 32 basis vectors are linearly independent (rank 32)
+      ok   D = dim U = 32 (claimed 32)
+      ok   S-boxes listed once
+      ok   span G is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 2 further bits are in U
+      ok   U = span G + L^-1(span F) + further bits: dimension 32 (at T), 32 (at X), 32 (= n|F| + rank off F)
+      ok   the further bits are independent
+          overlap dim(span G' and L^-1(span F)) = 0
+      ok   |G| = 5 (claimed 5)
+      ok   |F| = 1 (claimed 1)
+      ok   backward bound d_b^(m-1) = 27 (claimed 27)
+      ok   forward bound 2^(R-m-1) = 16 (claimed 16)
+      ok   backward count: no single bits are needed
+      ok   backward count W_b = 5*5 + (32 - 25)/3 = 27 1/3 > 27
+          W_b = 27 1/3
+          known backward conditions: largest free layer of full S-boxes and single bits inside U: 5 full + 1 single = 26 (needs > 27); conventional division property of the whole cell: 11 (needs > 27)
+          plain backward value = 26
+          conventional backward value = 11
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*1 + (32 - 5)/2 = 18 1/2 > 16
+          W_f = 18 1/2
+          generic split = 33
+      ok   the paper value 32 is the recomputed dimension (a line 'D ... = 32 (claimed 32)' above)
+PASS GASTON-9R-P-32-weightedlines: Gaston, 9 rounds, kind P, paper value 32 (Table 1 (this work, Gaston 9 rounds); Proposition 20 (9 rounds)) [0.0 s]
+      ok   the 32 basis vectors are linearly independent (rank 32)
+      ok   D = dim U = 32 (claimed 32)
+      ok   32 lines in distinct columns
+      ok   U = span of the lines
+      ok   one direction per column at the chi output of round j: chi^-1 of round j is affine on every coset
+      ok   dim U_1 (radical of B(L., L.) on U) = 1 (claimed 1)
+      ok   output: D + dim U_1 = 32 + 1 = 33 > 2^(R-j-1) = 32
+      ok   input: D = 32 > 3^j = 27
+      ok   the paper value 32 is the recomputed dimension (a line 'D ... = 32 (claimed 32)' above)
+PASS GASTON-9R-P-33-knownmethods: Gaston, 9 rounds, kind P, paper value 33 (Section 8.1 (third paragraph; equal to the generic split, so not in Table 1)) [0.0 s]
+      ok   the 33 basis vectors are linearly independent (rank 33)
+      ok   D = dim U = 33 (claimed 33)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 5 further bits are in U
+      ok   U = span G + singles + L^-1(span F) + further bits: dimension 33 (at T), 33 (at X), 33 (= n|F| + rank off F)
+      ok   the further bits are independent
+          overlap dim(span G' and L^-1(span F)) = 0
+          |G| = 0
+      ok   |F| = 0 (claimed 0)
+      ok   backward bound d_b^(m-1) = 27 (claimed 27)
+      ok   forward bound 2^(R-m-1) = 16 (claimed 16)
+      ok   free layer B_b: 0 full S-boxes and 28 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 28 > 27
+      ok   dim B_b = 28 (claimed 28)
+          s of Remark 1 = 0
+      ok   forward count W_f = 5*0 + (33 - 0)/2 = 16 1/2 > 16
+          W_f = 16 1/2
+      ok   generic split = 33 (claimed 33)
+      ok   the paper value 33 is the recomputed dimension (a line 'D ... = 33 (claimed 33)' above)
+PASS GASTON-St-65: Gaston, - rounds, kind St, paper value 65 (Table 1 (St 65); Section 8.2; Table 3) [0.0 s]
+      ok   the 65 basis vectors are linearly independent (rank 65)
+      ok   D = dim U = 65 (claimed 65)
+      ok   backward round: the inverse S-box layer is affine on base + U (exact, every S-box)
+      ok   forward round: the S-box layer of round j is affine on every coset of L(U), for any constants
+      ok   tau-closed dimension of the image after the forward round (tau-symmetric base point) = 65 (claimed 65)
+      ok   the paper value 65 is the recomputed dimension (a line 'D ... = 65 (claimed 65)' above)
+PASS GASTON-St-66: Gaston, - rounds, kind St, paper value 66 (Table 1 (St 66); Section 8.2; Table 3) [0.0 s]
+      ok   the 66 basis vectors are linearly independent (rank 66)
+      ok   D = dim U = 66 (claimed 66)
+      ok   backward round: the inverse S-box layer is affine on base + U (exact, every S-box)
+      ok   forward round: the S-box layer of round j is affine on every coset of L(U), for any constants
+      ok   the paper value 66 is the recomputed dimension (a line 'D ... = 66 (claimed 66)' above)
+PASS GASTON-St-67: Gaston, - rounds, kind St, paper value 67 (Table 1 (St 67); Section 8.2; Table 3) [0.0 s]
+      ok   the 67 basis vectors are linearly independent (rank 67)
+      ok   D = dim U = 67 (claimed 67)
+      ok   backward round: the inverse S-box layer is affine on base + U (exact, every S-box)
+      ok   forward round: the S-box layer of round j is affine on every coset of L(U), for any constants
+      ok   the paper value 67 is the recomputed dimension (a line 'D ... = 67 (claimed 67)' above)
+PASS K1600-12R-P-75: Keccak-f[1600], 12 rounds, kind P, paper value 75 (Table 1 (this work); Table 2) [0.0 s]
+      ok   R = 12 = t + 3 + r with t = 3, r = 6
+      ok   the 75 basis vectors are linearly independent (rank 75)
+      ok   D = dim U = 75 (claimed 75)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (1 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (14 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 75 (at the chi_t output), 75 (at the chi_(t+1) input), 75 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*1 + (75 - 5)/3 = 28 1/3 > 3^3 = 27
+      ok   W_b = 28 1/3 (claimed 28 1/3)
+          conventional division property of the whole cell after the inverse chi layer: 25 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^3 = 27: not enough
+      ok   neither known backward condition holds: plain condition (dim B_b = 5, one bit per row: True, bwd(3) = 27): False; conventional division property 25 > 3^3: False
+          |R_b| = 1
+          |S_b| = 0
+      ok   5|R_f| = 70 (claimed 70)
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 5 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+          rank S0 = 1
+          rank(S0 + S1/2) = 7
+          number of edges of Gamma = 5
+      ok   score W = 70 - 1 - (7 - 1)/2 = 66 > 2^6 = 64
+      ok   score W = 66 (claimed 66)
+      ok   upper certificate: 8 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 70 - 8/2 = 66: the score is the best one, W* (Proposition 5)
+      ok   nu = 8 (claimed 8)
+      ok   cover certificate (Remark 2): every edge covered; rank S0 = 1, rank(S0 + S1/2) = 7, W = 66
+      ok   score of the cover of Remark 2 = 66 (claimed 66)
+      ok   generic split G_b(R) = 129 (claimed 129)
+          cell 2^75 below the generic split 2^129
+      ok   the paper value 75 is the recomputed dimension (a line 'D ... = 75 (claimed 75)' above)
+PASS K1600-13R-P-124: Keccak-f[1600], 13 rounds, kind P, paper value 124 (Table 1 (this work); Table 2) [0.0 s]
+      ok   R = 13 = t + 3 + r with t = 4, r = 6
+      ok   the 124 basis vectors are linearly independent (rank 124)
+      ok   D = dim U = 124 (claimed 124)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (12 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (14 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 124 (at the chi_t output), 124 (at the chi_(t+1) input), 124 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*12 + (124 - 60)/3 = 81 1/3 > 3^4 = 81
+      ok   W_b = 81 1/3 (claimed 81 1/3)
+          conventional division property of the whole cell after the inverse chi layer: 42 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^4 = 81: not enough
+      ok   neither known backward condition holds: plain condition (dim B_b = 60, one bit per row: True, bwd(4) = 81): False; conventional division property 42 > 3^4: False
+          |R_b| = 12
+          |S_b| = 0
+      ok   5|R_f| = 70 (claimed 70)
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 5 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+          rank S0 = 1
+          rank(S0 + S1/2) = 7
+          number of edges of Gamma = 5
+      ok   score W = 70 - 1 - (7 - 1)/2 = 66 > 2^6 = 64
+      ok   score W = 66 (claimed 66)
+      ok   upper certificate: 8 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 70 - 8/2 = 66: the score is the best one, W* (Proposition 5)
+      ok   nu = 8 (claimed 8)
+      ok   cover certificate (Remark 2): every edge covered; rank S0 = 1, rank(S0 + S1/2) = 7, W = 66
+      ok   score of the cover of Remark 2 = 66 (claimed 66)
+      ok   generic split G_b(R) = 244 (claimed 244)
+          cell 2^124 below the generic split 2^244
+      ok   the paper value 124 is the recomputed dimension (a line 'D ... = 124 (claimed 124)' above)
+PASS K1600-14R-P-175: Keccak-f[1600], 14 rounds, kind P, paper value 175 (Table 1 (this work); Table 2) [0.1 s]
+      ok   R = 14 = t + 3 + r with t = 4, r = 7
+      ok   the 175 basis vectors are linearly independent (rank 175)
+      ok   D = dim U = 175 (claimed 175)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (7 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (29 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 175 (at the chi_t output), 175 (at the chi_(t+1) input), 175 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*7 + (175 - 35)/3 = 81 2/3 > 3^4 = 81
+      ok   W_b = 81 2/3 (claimed 81 2/3)
+          conventional division property of the whole cell after the inverse chi layer: 59 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^4 = 81: not enough
+      ok   neither known backward condition holds: plain condition (dim B_b = 35, one bit per row: True, bwd(4) = 81): False; conventional division property 59 > 3^4: False
+          |R_b| = 7
+          |S_b| = 0
+      ok   5|R_f| = 145 (claimed 145)
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 19 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+          rank S0 = 5
+          rank(S0 + S1/2) = 23
+          number of edges of Gamma = 19
+      ok   score W = 145 - 5 - (23 - 5)/2 = 131 > 2^7 = 128
+      ok   score W = 131 (claimed 131)
+      ok   upper certificate: 28 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 145 - 28/2 = 131: the score is the best one, W* (Proposition 5)
+      ok   nu = 28 (claimed 28)
+      ok   cover certificate (Remark 2): every edge covered; rank S0 = 5, rank(S0 + S1/2) = 23, W = 131
+      ok   score of the cover of Remark 2 = 131 (claimed 131)
+      ok   generic split G_b(R) = 257 (claimed 257)
+          cell 2^175 below the generic split 2^257
+      ok   the paper value 175 is the recomputed dimension (a line 'D ... = 175 (claimed 175)' above)
+PASS K1600-14R-P-250-noweights: Keccak-f[1600], 14 rounds, kind P, paper value 250 (Table 2, column 'no weights, found') [0.1 s]
+      ok   R = 14 = t + 2 + r with t = 5, r = 7
+      ok   the 250 basis vectors are linearly independent (rank 250)
+      ok   D = dim U = 250 (claimed 250)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (48 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (2 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 250 (at the chi_t output), 250 (at the chi_(t+1) input), 250 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*48 + (250 - 240)/3 = 243 1/3 > 3^5 = 243
+          W_b = 243 1/3
+          conventional division property of the whole cell after the inverse chi layer: 84 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^5 = 243: not enough
+      ok   neither known backward condition holds: plain condition (dim B_b = 240, one bit per row: True, bwd(5) = 243): False; conventional division property 84 > 3^5: False
+          |R_b| = 48
+          |S_b| = 0
+          5|R_f| = 10
+      ok   forward count (Proposition 3): W_f = 10 + (250 - 10)/2 = 130 > 2^7 = 128
+          W_f = 130
+          generic split G_b(R) = 257
+          cell 2^250 below the generic split 2^257
+      ok   the paper value 250 is the recomputed dimension (a line 'D ... = 250 (claimed 250)' above)
+PASS K1600-15R-P-257-gls: Keccak-f[1600], 15 rounds, kind P, paper value 257 (Section 5 (the 2^257 of Guo, Liu and Song at 15 rounds) and Section 5.2) [0.1 s]
+      ok   the 257 basis vectors are linearly independent (rank 257)
+      ok   D = dim U = 257 (claimed 257)
+      ok   U = S0 + <s>, dim S0 = 256
+      ok   S0 on the lanes x = 0, s on the lanes x = 2
+      ok   every column parity is 0 on U, so theta adds nothing
+      ok   chi of the next round is affine on every coset of L(U)
+      ok   S0 has at most one varying bit per row (chi^-1 affine on every coset of S0)
+      ok   bwd(5) = 243 < 256 and fwd(8) = 256 < 257; rounds: 5 + 1 + 1 + 8 = 15 = 15
+      ok   round count
+      ok   the paper value 257 is the recomputed dimension (a line 'D ... = 257 (claimed 257)' above)
+PASS K1600-15R-P-324-weighted: Keccak-f[1600], 15 rounds, kind P, paper value 324 (not a value of the paper; the best 15-round cell of our searches, above the 2^257 of Guo, Liu and Song (Section 5.2: our searches find no smaller cell at 15 rounds)) [0.1 s]
+      ok   R = 15 = t + 3 + r with t = 5, r = 7
+      ok   the 324 basis vectors are linearly independent (rank 324)
+      ok   D = dim U = 324 (claimed 324)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (41 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (29 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 324 (at the chi_t output), 324 (at the chi_(t+1) input), 324 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*41 + (324 - 205)/3 = 244 2/3 > 3^5 = 243
+          W_b = 244 2/3
+          conventional division property of the whole cell after the inverse chi layer: 108 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^5 = 243: not enough
+          neither known backward condition holds: plain condition (dim B_b = 205, one bit per row: True, bwd(5) = 243): False; conventional division property 108 > 3^5: False
+          |R_b| = 41
+          |S_b| = 0
+          5|R_f| = 145
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 22 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+          rank S0 = 5
+          rank(S0 + S1/2) = 27
+          number of edges of Gamma = 22
+      ok   score W = 145 - 5 - (27 - 5)/2 = 129 > 2^7 = 128
+      ok   score W = 129 (claimed 129)
+      ok   upper certificate: 32 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 145 - 32/2 = 129: the score is the best one, W* (Proposition 5)
+      ok   nu = 32 (claimed 32)
+      ok   cover certificate (Remark 2): every edge covered; rank S0 = 5, rank(S0 + S1/2) = 27, W = 129
+          score of the cover of Remark 2 = 129
+          generic split G_b(R) = 513
+          cell 2^324 below the generic split 2^513
+      ok   the paper value 324 is the recomputed dimension (a line 'D ... = 324 (claimed 324)' above)
+PASS K1600-16R-P-420: Keccak-f[1600], 16 rounds, kind P, paper value 420 (Table 1 (this work); Table 2 and Appendix E (worked example)) [0.1 s]
+      ok   R = 16 = t + 3 + r with t = 5, r = 8
+      ok   the 420 basis vectors are linearly independent (rank 420)
+      ok   D = dim U = 420 (claimed 420)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (31 rows, 2 single bits)
+      ok   L^-1(span R_f) is contained in U (60 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 420 (at the chi_t output), 420 (at the chi_(t+1) input), 420 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*31 + (420 - 155)/3 = 243 1/3 > 3^5 = 243
+      ok   W_b = 243 1/3 (claimed 243 1/3)
+          conventional division property of the whole cell after the inverse chi layer: 140 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^5 = 243: not enough
+      ok   neither known backward condition holds: plain condition (dim B_b = 157, one bit per row: True, bwd(5) = 243): False; conventional division property 140 > 3^5: False
+          |R_b| = 31
+          |S_b| = 2
+      ok   5|R_f| = 300 (claimed 300)
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 68 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+          rank S0 = 17
+          rank(S0 + S1/2) = 67
+          number of edges of Gamma = 68
+      ok   score W = 300 - 17 - (67 - 17)/2 = 258 > 2^8 = 256
+      ok   score W = 258 (claimed 258)
+      ok   upper certificate: 84 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 300 - 84/2 = 258: the score is the best one, W* (Proposition 5)
+      ok   nu = 84 (claimed 84)
+      ok   cover certificate (Remark 2): every edge covered; rank S0 = 17, rank(S0 + S1/2) = 67, W = 258
+      ok   score of the cover of Remark 2 = 258 (claimed 258)
+      ok   generic split G_b(R) = 730 (claimed 730)
+          cell 2^420 below the generic split 2^730
+      ok   the paper value 420 is the recomputed dimension (a line 'D ... = 420 (claimed 420)' above)
+PASS K1600-16R-P-540-noweights: Keccak-f[1600], 16 rounds, kind P, paper value 540 (Table 2, column 'no weights, found') [0.1 s]
+      ok   R = 16 = t + 2 + r with t = 5, r = 9
+      ok   the 540 basis vectors are linearly independent (rank 540)
+      ok   D = dim U = 540 (claimed 540)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (19 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (97 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 540 (at the chi_t output), 540 (at the chi_(t+1) input), 540 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*19 + (540 - 95)/3 = 243 1/3 > 3^5 = 243
+          W_b = 243 1/3
+          conventional division property of the whole cell after the inverse chi layer: 180 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^5 = 243: not enough
+      ok   neither known backward condition holds: plain condition (dim B_b = 95, one bit per row: True, bwd(5) = 243): False; conventional division property 180 > 3^5: False
+          |R_b| = 19
+          |S_b| = 0
+          5|R_f| = 485
+      ok   forward count (Proposition 3): W_f = 485 + (540 - 485)/2 = 512 1/2 > 2^9 = 512
+          W_f = 512 1/2
+          generic split G_b(R) = 730
+          cell 2^540 below the generic split 2^730
+      ok   the paper value 540 is the recomputed dimension (a line 'D ... = 540 (claimed 540)' above)
+PASS K1600-16R-P-635-knownmethods: Keccak-f[1600], 16 rounds, kind P, paper value 635 (Table 1 (after the slash); Section 5.3) [0.0 s]
+      ok   R = 16 = t + 2 + r with t = 5, r = 9
+      ok   the 635 basis vectors are linearly independent (rank 635)
+      ok   D = dim U = 635 (claimed 635)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (49 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (78 rows)
+      ok   the 58 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f) + further bits: dimension 635 (at the chi_t output), 635 (at the chi_(t+1) input), 635 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   the further bits are independent of span(B_b) + L^-1(span R_f)
+          overlap of span(B_b) and L^-1(span R_f): 58
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 245 > bwd(5) = 243
+      ok   dim B_b = 245 (claimed 245)
+      ok   |R_b| = 49 (claimed 49)
+      ok   |S_b| = 0 (claimed 0)
+      ok   5|R_f| = 390 (claimed 390)
+      ok   forward count (Proposition 3): W_f = 390 + (635 - 390)/2 = 512 1/2 > 2^9 = 512
+      ok   W_f = 512 1/2 (claimed 512 1/2)
+          generic split G_b(R) = 730
+          cell 2^635 below the generic split 2^730
+      ok   the paper value 635 is the recomputed dimension (a line 'D ... = 635 (claimed 635)' above)
+PASS K1600-17R-P-730: Keccak-f[1600], 17 rounds, kind P, paper value 730 (Theorem 10; Table 1 (this work); Table 2; Abstract) [0.0 s]
+      ok   R = 17 = t + 2 + r with t = 6, r = 9
+      ok   the 730 basis vectors are linearly independent (rank 730)
+      ok   D = dim U = 730 (claimed 730)
+      ok   rows distinct; single bits: one in each row outside the rows
+      ok   K = B_b = span(145 full rows, 5 single bits), dimension 730
+      ok   dim B_b = 730 > bwd(6) = 729 (Proposition 6)
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 378 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+      ok   rank S0 = 93 (claimed 93)
+      ok   rank(S0 + S1/2) = 342 (claimed 342)
+      ok   number of edges of Gamma = 378 (claimed 378)
+      ok   score W = 730 - 93 - (342 - 93)/2 = 512 1/2 > 2^9 = 512
+      ok   score W = 512 1/2 (claimed 512 1/2)
+      ok   upper certificate: 435 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 730 - 435/2 = 512 1/2: the score is the best one, W* (Proposition 5)
+      ok   nu = 435 (claimed 435)
+      ok   smallest cell of Proposition 8 for these rounds (proof of Theorem 10) = 730 (claimed 730)
+      ok   generic split G_b(R) = 1025 (claimed 1025)
+      ok   the paper value 730 is the recomputed dimension (a line 'D ... = 730 (claimed 730)' above)
+PASS K1600-17R-P-768-noweights: Keccak-f[1600], 17 rounds, kind P, paper value 768 (Table 2, column 'no weights, found'; Section 5.3 (142 rows, 52 rows)) [0.2 s]
+      ok   R = 17 = t + 2 + r with t = 6, r = 9
+      ok   the 768 basis vectors are linearly independent (rank 768)
+      ok   D = dim U = 768 (claimed 768)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (142 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (52 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 768 (at the chi_t output), 768 (at the chi_(t+1) input), 768 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*142 + (768 - 710)/3 = 729 1/3 > 3^6 = 729
+      ok   W_b = 729 1/3 (claimed 729 1/3)
+          conventional division property of the whole cell after the inverse chi layer: 256 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^6 = 729: not enough
+      ok   neither known backward condition holds: plain condition (dim B_b = 710, one bit per row: True, bwd(6) = 729): False; conventional division property 256 > 3^6: False
+      ok   |R_b| = 142 (claimed 142)
+          |S_b| = 0
+      ok   5|R_f| = 260 (claimed 260)
+      ok   forward count (Proposition 3): W_f = 260 + (768 - 260)/2 = 514 > 2^9 = 512
+      ok   W_f = 514 (claimed 514)
+          generic split G_b(R) = 1025
+          cell 2^768 below the generic split 2^1025
+      ok   the paper value 768 is the recomputed dimension (a line 'D ... = 768 (claimed 768)' above)
+PASS K1600-17R-P-779-knownmethods: Keccak-f[1600], 17 rounds, kind P, paper value 779 (Table 1 (after the slash); Abstract; Sections 1.1 and 5.3) [0.0 s]
+      ok   R = 17 = t + 2 + r with t = 6, r = 9
+      ok   the 779 basis vectors are linearly independent (rank 779)
+      ok   D = dim U = 779 (claimed 779)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (145 rows, 5 single bits)
+      ok   L^-1(span R_f) is contained in U (50 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 779 (at the chi_t output), 779 (at the chi_(t+1) input), 779 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 730 > bwd(6) = 729
+      ok   dim B_b = 730 (claimed 730)
+      ok   |R_b| = 145 (claimed 145)
+      ok   |S_b| = 5 (claimed 5)
+      ok   5|R_f| = 250 (claimed 250)
+      ok   forward count (Proposition 3): W_f = 250 + (779 - 250)/2 = 514 1/2 > 2^9 = 512
+      ok   W_f = 514 1/2 (claimed 514 1/2)
+          generic split G_b(R) = 1025
+          cell 2^779 below the generic split 2^1025
+      ok   the paper value 779 is the recomputed dimension (a line 'D ... = 779 (claimed 779)' above)
+PASS K1600-18R-P-1027: Keccak-f[1600], 18 rounds, kind P, paper value 1027 (Table 1 (this work); Table 2) [0.3 s]
+      ok   R = 18 = t + 3 + r with t = 6, r = 9
+      ok   the 1027 basis vectors are linearly independent (rank 1027)
+      ok   D = dim U = 1027 (claimed 1027)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (117 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (150 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 1027 (at the chi_t output), 1027 (at the chi_(t+1) input), 1027 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*117 + (1027 - 585)/3 = 732 1/3 > 3^6 = 729
+      ok   W_b = 732 1/3 (claimed 732 1/3)
+          conventional division property of the whole cell after the inverse chi layer: 454 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^6 = 729: not enough
+      ok   neither known backward condition holds: plain condition (dim B_b = 585, one bit per row: True, bwd(6) = 729): False; conventional division property 454 > 3^6: False
+          |R_b| = 117
+          |S_b| = 0
+      ok   5|R_f| = 750 (claimed 750)
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 408 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+          rank S0 = 88
+          rank(S0 + S1/2) = 387
+          number of edges of Gamma = 408
+      ok   score W = 750 - 88 - (387 - 88)/2 = 512 1/2 > 2^9 = 512
+      ok   score W = 512 1/2 (claimed 512 1/2)
+      ok   upper certificate: 475 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 750 - 475/2 = 512 1/2: the score is the best one, W* (Proposition 5)
+      ok   nu = 475 (claimed 475)
+      ok   cover certificate (Remark 2): every edge covered; rank S0 = 88, rank(S0 + S1/2) = 387, W = 512 1/2
+      ok   score of the cover of Remark 2 = 512 1/2 (claimed 512 1/2)
+      ok   generic split G_b(R) = 1165 (claimed 1165)
+          cell 2^1027 below the generic split 2^1165
+      ok   the paper value 1027 is the recomputed dimension (a line 'D ... = 1027 (claimed 1027)' above)
+PASS K1600-18R-P-1064-noweights: Keccak-f[1600], 18 rounds, kind P, paper value 1064 (Table 2, column 'no weights, found') [0.3 s]
+      ok   R = 18 = t + 2 + r with t = 6, r = 10
+      ok   the 1064 basis vectors are linearly independent (rank 1064)
+      ok   D = dim U = 1064 (claimed 1064)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (113 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (197 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 1064 (at the chi_t output), 1064 (at the chi_(t+1) input), 1064 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*113 + (1064 - 565)/3 = 731 1/3 > 3^6 = 729
+          W_b = 731 1/3
+          conventional division property of the whole cell after the inverse chi layer: 528 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^6 = 729: not enough
+      ok   neither known backward condition holds: plain condition (dim B_b = 565, one bit per row: True, bwd(6) = 729): False; conventional division property 528 > 3^6: False
+          |R_b| = 113
+          |S_b| = 0
+          5|R_f| = 985
+      ok   forward count (Proposition 3): W_f = 985 + (1064 - 985)/2 = 1024 1/2 > 2^10 = 1024
+          W_f = 1024 1/2
+          generic split G_b(R) = 1165
+          cell 2^1064 below the generic split 2^1165
+      ok   the paper value 1064 is the recomputed dimension (a line 'D ... = 1064 (claimed 1064)' above)
+PASS K1600-19R-P-1258: Keccak-f[1600], 19 rounds, kind P, paper value 1258 (Table 1 (this work, marked *); Table 2 (cell and 'no weights, found')) [0.0 s]
+      ok   R = 19 = t + 2 + r with t = 7, r = 10
+      ok   the 1258 basis vectors are linearly independent (rank 1258)
+      ok   D = dim U = 1258 (claimed 1258)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (230 rows, 15 single bits)
+      ok   L^-1(span R_f) is contained in U (159 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 1258 (at the chi_t output), 1258 (at the chi_(t+1) input), 1258 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 1165 > bwd(7) = 1164
+      ok   dim B_b = 1165 (claimed 1165)
+          |R_b| = 230
+          |S_b| = 15
+      ok   5|R_f| = 795 (claimed 795)
+      ok   forward count (Proposition 3): W_f = 795 + (1258 - 795)/2 = 1026 1/2 > 2^10 = 1024
+      ok   W_f = 1026 1/2 (claimed 1026 1/2)
+      ok   generic split G_b(R) = 1383 (claimed 1383)
+          cell 2^1258 below the generic split 2^1383
+      ok   the paper value 1258 is the recomputed dimension (a line 'D ... = 1258 (claimed 1258)' above)
+PASS K1600-19R-P-1325-weighted: Keccak-f[1600], 19 rounds, kind P, paper value 1325 (not a value of the paper; the same searches with the weighted round at the rounds of a line of Table 2 marked c give this cell, larger than the cell of that line) [0.0 s]
+      ok   R = 19 = t + 3 + r with t = 7, r = 9
+      ok   the 1325 basis vectors are linearly independent (rank 1325)
+      ok   D = dim U = 1325 (claimed 1325)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (218 rows, 76 single bits)
+      ok   L^-1(span R_f) is contained in U (150 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 1325 (at the chi_t output), 1325 (at the chi_(t+1) input), 1325 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 1166 > bwd(7) = 1164
+          dim B_b = 1166
+          |R_b| = 218
+          |S_b| = 76
+          5|R_f| = 750
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 404 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+          rank S0 = 90
+          rank(S0 + S1/2) = 383
+          number of edges of Gamma = 404
+      ok   score W = 750 - 90 - (383 - 90)/2 = 513 1/2 > 2^9 = 512
+      ok   score W = 513 1/2 (claimed 513 1/2)
+      ok   upper certificate: 473 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 750 - 473/2 = 513 1/2: the score is the best one, W* (Proposition 5)
+      ok   nu = 473 (claimed 473)
+      ok   cover certificate (Remark 2): every edge covered; rank S0 = 90, rank(S0 + S1/2) = 383, W = 513 1/2
+          score of the cover of Remark 2 = 513 1/2
+          generic split G_b(R) = 1383
+          cell 2^1325 below the generic split 2^1383
+      ok   the paper value 1325 is the recomputed dimension (a line 'D ... = 1325 (claimed 1325)' above)
+PASS K1600-20R-P-1394: Keccak-f[1600], 20 rounds, kind P, paper value 1394 (Table 1 (this work, marked *); Table 2 (cell and 'no weights, found')) [0.0 s]
+      ok   R = 20 = t + 2 + r with t = 8, r = 10
+      ok   the 1394 basis vectors are linearly independent (rank 1394)
+      ok   D = dim U = 1394 (claimed 1394)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (270 rows, 33 single bits)
+      ok   L^-1(span R_f) is contained in U (155 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 1394 (at the chi_t output), 1394 (at the chi_(t+1) input), 1394 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 1383 > bwd(8) = 1382
+      ok   dim B_b = 1383 (claimed 1383)
+          |R_b| = 270
+          |S_b| = 33
+      ok   5|R_f| = 775 (claimed 775)
+      ok   forward count (Proposition 3): W_f = 775 + (1394 - 775)/2 = 1084 1/2 > 2^10 = 1024
+      ok   W_f = 1084 1/2 (claimed 1084 1/2)
+      ok   generic split G_b(R) = 1409 (claimed 1409)
+          cell 2^1394 below the generic split 2^1409
+      ok   the paper value 1394 is the recomputed dimension (a line 'D ... = 1394 (claimed 1394)' above)
+PASS K1600-20R-P-1465-weighted: Keccak-f[1600], 20 rounds, kind P, paper value 1465 (not a value of the paper; the same searches with the weighted round at the rounds of a line of Table 2 marked c give this cell, larger than the cell of that line) [0.0 s]
+      ok   R = 20 = t + 3 + r with t = 8, r = 9
+      ok   the 1465 basis vectors are linearly independent (rank 1465)
+      ok   D = dim U = 1465 (claimed 1465)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (270 rows, 33 single bits)
+      ok   L^-1(span R_f) is contained in U (162 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 1465 (at the chi_t output), 1465 (at the chi_(t+1) input), 1465 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 1383 > bwd(8) = 1382
+          dim B_b = 1383
+          |R_b| = 270
+          |S_b| = 33
+          5|R_f| = 810
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 924 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+          rank S0 = 154
+          rank(S0 + S1/2) = 441
+          number of edges of Gamma = 924
+      ok   score W = 810 - 154 - (441 - 154)/2 = 512 1/2 > 2^9 = 512
+      ok   score W = 512 1/2 (claimed 512 1/2)
+      ok   upper certificate: 595 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 810 - 595/2 = 512 1/2: the score is the best one, W* (Proposition 5)
+      ok   nu = 595 (claimed 595)
+      ok   cover certificate (Remark 2): every edge covered; rank S0 = 136, rank(S0 + S1/2) = 480, W = 502
+          score of the cover of Remark 2 = 502
+          generic split G_b(R) = 1409
+          cell 2^1465 NOT below the generic split 2^1409
+      ok   the paper value 1465 is the recomputed dimension (a line 'D ... = 1465 (claimed 1465)' above)
+PASS K1600-21R-P-1531-limit: Keccak-f[1600], 21 rounds, kind P, paper value 1531 (Appendix F (best cell at 21 rounds, above the generic split 1492)) [0.1 s]
+      ok   R = 21 = t + 2 + r with t = 8, r = 11
+      ok   the 1531 basis vectors are linearly independent (rank 1531)
+      ok   D = dim U = 1531 (claimed 1531)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (270 rows, 33 single bits)
+      ok   L^-1(span R_f) is contained in U (282 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 1531 (at the chi_t output), 1531 (at the chi_(t+1) input), 1531 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 1383 > bwd(8) = 1382
+          dim B_b = 1383
+          |R_b| = 270
+          |S_b| = 33
+          5|R_f| = 1410
+      ok   plain forward condition: 5|R_f| = 1410 > fwd(11) = 1408
+      ok   generic split G_b(R) = 1492 (claimed 1492)
+          cell 2^1531 NOT below the generic split 2^1492
+      ok   the paper value 1531 is the recomputed dimension (a line 'D ... = 1531 (claimed 1531)' above)
+PASS K800-14R-P-184: Keccak-f[800], 14 rounds, kind P, paper value 184 (Table 1 (this work); Table 2) [0.0 s]
+      ok   R = 14 = t + 3 + r with t = 4, r = 7
+      ok   the 184 basis vectors are linearly independent (rank 184)
+      ok   D = dim U = 184 (claimed 184)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (6 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (32 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 184 (at the chi_t output), 184 (at the chi_(t+1) input), 184 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*6 + (184 - 30)/3 = 81 1/3 > 3^4 = 81
+      ok   W_b = 81 1/3 (claimed 81 1/3)
+          conventional division property of the whole cell after the inverse chi layer: 62 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^4 = 81: not enough
+      ok   neither known backward condition holds: plain condition (dim B_b = 30, one bit per row: True, bwd(4) = 81): False; conventional division property 62 > 3^4: False
+          |R_b| = 6
+          |S_b| = 0
+      ok   5|R_f| = 160 (claimed 160)
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 52 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+          rank S0 = 13
+          rank(S0 + S1/2) = 45
+          number of edges of Gamma = 52
+      ok   score W = 160 - 13 - (45 - 13)/2 = 131 > 2^7 = 128
+      ok   score W = 131 (claimed 131)
+      ok   upper certificate: 58 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 160 - 58/2 = 131: the score is the best one, W* (Proposition 5)
+      ok   nu = 58 (claimed 58)
+      ok   cover certificate (Remark 2): every edge covered; rank S0 = 12, rank(S0 + S1/2) = 47, W = 130 1/2
+      ok   score of the cover of Remark 2 = 130 1/2 (claimed 130 1/2)
+      ok   generic split G_b(R) = 257 (claimed 257)
+          cell 2^184 below the generic split 2^257
+      ok   the paper value 184 is the recomputed dimension (a line 'D ... = 184 (claimed 184)' above)
+PASS K800-14R-P-250-noweights: Keccak-f[800], 14 rounds, kind P, paper value 250 (Table 2, column 'no weights, found') [0.0 s]
+      ok   R = 14 = t + 2 + r with t = 5, r = 7
+      ok   the 250 basis vectors are linearly independent (rank 250)
+      ok   D = dim U = 250 (claimed 250)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (48 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (2 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 250 (at the chi_t output), 250 (at the chi_(t+1) input), 250 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*48 + (250 - 240)/3 = 243 1/3 > 3^5 = 243
+          W_b = 243 1/3
+          conventional division property of the whole cell after the inverse chi layer: 84 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^5 = 243: not enough
+      ok   neither known backward condition holds: plain condition (dim B_b = 240, one bit per row: True, bwd(5) = 243): False; conventional division property 84 > 3^5: False
+          |R_b| = 48
+          |S_b| = 0
+          5|R_f| = 10
+      ok   forward count (Proposition 3): W_f = 10 + (250 - 10)/2 = 130 > 2^7 = 128
+          W_f = 130
+          generic split G_b(R) = 257
+          cell 2^250 below the generic split 2^257
+      ok   the paper value 250 is the recomputed dimension (a line 'D ... = 250 (claimed 250)' above)
+PASS K800-14R-P-252-knownmethods: Keccak-f[800], 14 rounds, kind P, paper value 252 (Table 1 (after the slash); Section 5.3) [0.0 s]
+      ok   R = 14 = t + 2 + r with t = 5, r = 7
+      ok   the 252 basis vectors are linearly independent (rank 252)
+      ok   D = dim U = 252 (claimed 252)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (49 rows, 2 single bits)
+      ok   L^-1(span R_f) is contained in U (1 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 252 (at the chi_t output), 252 (at the chi_(t+1) input), 252 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 247 > bwd(5) = 243
+      ok   dim B_b = 247 (claimed 247)
+      ok   |R_b| = 49 (claimed 49)
+      ok   |S_b| = 2 (claimed 2)
+      ok   5|R_f| = 5 (claimed 5)
+      ok   forward count (Proposition 3): W_f = 5 + (252 - 5)/2 = 128 1/2 > 2^7 = 128
+      ok   W_f = 128 1/2 (claimed 128 1/2)
+          generic split G_b(R) = 257
+          cell 2^252 below the generic split 2^257
+      ok   the paper value 252 is the recomputed dimension (a line 'D ... = 252 (claimed 252)' above)
+PASS K800-15R-P-318: Keccak-f[800], 15 rounds, kind P, paper value 318 (Table 1 (this work); Table 2 (cell and 'no weights, found')) [0.0 s]
+      ok   R = 15 = t + 2 + r with t = 5, r = 8
+      ok   the 318 basis vectors are linearly independent (rank 318)
+      ok   D = dim U = 318 (claimed 318)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (42 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (39 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 318 (at the chi_t output), 318 (at the chi_(t+1) input), 318 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*42 + (318 - 210)/3 = 246 > 3^5 = 243
+      ok   W_b = 246 (claimed 246)
+          conventional division property of the whole cell after the inverse chi layer: 106 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^5 = 243: not enough
+      ok   neither known backward condition holds: plain condition (dim B_b = 210, one bit per row: True, bwd(5) = 243): False; conventional division property 106 > 3^5: False
+          |R_b| = 42
+          |S_b| = 0
+      ok   5|R_f| = 195 (claimed 195)
+      ok   forward count (Proposition 3): W_f = 195 + (318 - 195)/2 = 256 1/2 > 2^8 = 256
+      ok   W_f = 256 1/2 (claimed 256 1/2)
+      ok   generic split G_b(R) = 513 (claimed 513)
+          cell 2^318 below the generic split 2^513
+      ok   the paper value 318 is the recomputed dimension (a line 'D ... = 318 (claimed 318)' above)
+PASS K800-15R-P-320-weighted: Keccak-f[800], 15 rounds, kind P, paper value 320 (not a value of the paper; the same searches with the weighted round at the rounds of a line of Table 2 marked c give this cell, larger than the cell of that line) [0.0 s]
+      ok   R = 15 = t + 3 + r with t = 5, r = 7
+      ok   the 320 basis vectors are linearly independent (rank 320)
+      ok   D = dim U = 320 (claimed 320)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (41 rows, 0 single bits)
+      ok   L^-1(span R_f) is contained in U (32 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 320 (at the chi_t output), 320 (at the chi_(t+1) input), 320 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*41 + (320 - 205)/3 = 243 1/3 > 3^5 = 243
+          W_b = 243 1/3
+          conventional division property of the whole cell after the inverse chi layer: 107 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^5 = 243: not enough
+          neither known backward condition holds: plain condition (dim B_b = 205, one bit per row: True, bwd(5) = 243): False; conventional division property 107 > 3^5: False
+          |R_b| = 41
+          |S_b| = 0
+          5|R_f| = 160
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 49 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+          rank S0 = 11
+          rank(S0 + S1/2) = 51
+          number of edges of Gamma = 49
+      ok   score W = 160 - 11 - (51 - 11)/2 = 129 > 2^7 = 128
+      ok   score W = 129 (claimed 129)
+      ok   upper certificate: 62 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 160 - 62/2 = 129: the score is the best one, W* (Proposition 5)
+      ok   nu = 62 (claimed 62)
+      ok   cover certificate (Remark 2): every edge covered; rank S0 = 11, rank(S0 + S1/2) = 51, W = 129
+          score of the cover of Remark 2 = 129
+          generic split G_b(R) = 513
+          cell 2^320 below the generic split 2^513
+      ok   the paper value 320 is the recomputed dimension (a line 'D ... = 320 (claimed 320)' above)
+PASS K800-15R-P-379-knownmethods: Keccak-f[800], 15 rounds, kind P, paper value 379 (Table 1 (after the slash); Section 5.3) [0.0 s]
+      ok   R = 15 = t + 2 + r with t = 5, r = 8
+      ok   the 379 basis vectors are linearly independent (rank 379)
+      ok   D = dim U = 379 (claimed 379)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (48 rows, 4 single bits)
+      ok   L^-1(span R_f) is contained in U (27 rows)
+      ok   the 37 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f) + further bits: dimension 379 (at the chi_t output), 379 (at the chi_(t+1) input), 379 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   the further bits are independent of span(B_b) + L^-1(span R_f)
+          overlap of span(B_b) and L^-1(span R_f): 37
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 244 > bwd(5) = 243
+      ok   dim B_b = 244 (claimed 244)
+      ok   |R_b| = 48 (claimed 48)
+      ok   |S_b| = 4 (claimed 4)
+      ok   5|R_f| = 135 (claimed 135)
+      ok   forward count (Proposition 3): W_f = 135 + (379 - 135)/2 = 257 > 2^8 = 256
+      ok   W_f = 257 (claimed 257)
+          generic split G_b(R) = 513
+          cell 2^379 below the generic split 2^513
+      ok   the paper value 379 is the recomputed dimension (a line 'D ... = 379 (claimed 379)' above)
+PASS K800-16R-P-450: Keccak-f[800], 16 rounds, kind P, paper value 450 (Table 1 (this work); Table 2) [0.1 s]
+      ok   R = 16 = t + 3 + r with t = 5, r = 8
+      ok   the 450 basis vectors are linearly independent (rank 450)
+      ok   D = dim U = 450 (claimed 450)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (28 rows, 3 single bits)
+      ok   L^-1(span R_f) is contained in U (75 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 450 (at the chi_t output), 450 (at the chi_(t+1) input), 450 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   backward count (Corollary 9 / Proposition 3): W_b = 5*28 + (450 - 140)/3 = 243 1/3 > 3^5 = 243
+      ok   W_b = 243 1/3 (claimed 243 1/3)
+          conventional division property of the whole cell after the inverse chi layer: 150 (table f = [0, 1, 1, 1, 3, 5]); compared with 3^5 = 243: not enough
+      ok   neither known backward condition holds: plain condition (dim B_b = 143, one bit per row: True, bwd(5) = 243): False; conventional division property 150 > 3^5: False
+          |R_b| = 28
+          |S_b| = 3
+      ok   5|R_f| = 375 (claimed 375)
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 213 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+          rank S0 = 50
+          rank(S0 + S1/2) = 184
+          number of edges of Gamma = 213
+      ok   score W = 375 - 50 - (184 - 50)/2 = 258 > 2^8 = 256
+      ok   score W = 258 (claimed 258)
+      ok   upper certificate: 234 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 375 - 234/2 = 258: the score is the best one, W* (Proposition 5)
+      ok   nu = 234 (claimed 234)
+      ok   cover certificate (Remark 2): every edge covered; rank S0 = 50, rank(S0 + S1/2) = 184, W = 258
+      ok   score of the cover of Remark 2 = 258 (claimed 258)
+      ok   generic split G_b(R) = 522 (claimed 522)
+          cell 2^450 below the generic split 2^522
+      ok   the paper value 450 is the recomputed dimension (a line 'D ... = 450 (claimed 450)' above)
+PASS K800-16R-P-522-noweights: Keccak-f[800], 16 rounds, kind P, paper value 522 (Table 2, column 'no weights, found') [0.0 s]
+      ok   R = 16 = t + 2 + r with t = 6, r = 8
+      ok   the 522 basis vectors are linearly independent (rank 522)
+      ok   D = dim U = 522 (claimed 522)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (101 rows, 17 single bits)
+      ok   L^-1(span R_f) is contained in U (0 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 522 (at the chi_t output), 522 (at the chi_(t+1) input), 522 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 522 > bwd(6) = 521
+          dim B_b = 522
+          |R_b| = 101
+          |S_b| = 17
+          5|R_f| = 0
+      ok   forward count (Proposition 3): W_f = 0 + (522 - 0)/2 = 261 > 2^8 = 256
+          W_f = 261
+          generic split G_b(R) = 522
+          cell 2^522 NOT below the generic split 2^522
+      ok   the paper value 522 is the recomputed dimension (a line 'D ... = 522 (claimed 522)' above)
+PASS K800-17R-P-620: Keccak-f[800], 17 rounds, kind P, paper value 620 (Table 1 (this work, marked *); Table 2 (cell and 'no weights, found')) [0.0 s]
+      ok   R = 17 = t + 2 + r with t = 6, r = 9
+      ok   the 620 basis vectors are linearly independent (rank 620)
+      ok   D = dim U = 620 (claimed 620)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (100 rows, 22 single bits)
+      ok   L^-1(span R_f) is contained in U (81 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 620 (at the chi_t output), 620 (at the chi_(t+1) input), 620 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 522 > bwd(6) = 521
+      ok   dim B_b = 522 (claimed 522)
+          |R_b| = 100
+          |S_b| = 22
+      ok   5|R_f| = 405 (claimed 405)
+      ok   forward count (Proposition 3): W_f = 405 + (620 - 405)/2 = 512 1/2 > 2^9 = 512
+      ok   W_f = 512 1/2 (claimed 512 1/2)
+      ok   generic split G_b(R) = 661 (claimed 661)
+          cell 2^620 below the generic split 2^661
+      ok   the paper value 620 is the recomputed dimension (a line 'D ... = 620 (claimed 620)' above)
+PASS K800-17R-P-631-weighted: Keccak-f[800], 17 rounds, kind P, paper value 631 (not a value of the paper; the same searches with the weighted round at the rounds of a line of Table 2 marked c give this cell, larger than the cell of that line) [0.0 s]
+      ok   R = 17 = t + 3 + r with t = 6, r = 8
+      ok   the 631 basis vectors are linearly independent (rank 631)
+      ok   D = dim U = 631 (claimed 631)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (92 rows, 62 single bits)
+      ok   L^-1(span R_f) is contained in U (77 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 631 (at the chi_t output), 631 (at the chi_(t+1) input), 631 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 522 > bwd(6) = 521
+          dim B_b = 522
+          |R_b| = 92
+          |S_b| = 62
+          5|R_f| = 385
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 207 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+          rank S0 = 43
+          rank(S0 + S1/2) = 213
+          number of edges of Gamma = 207
+      ok   score W = 385 - 43 - (213 - 43)/2 = 257 > 2^8 = 256
+      ok   score W = 257 (claimed 257)
+      ok   upper certificate: 256 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 385 - 256/2 = 257: the score is the best one, W* (Proposition 5)
+      ok   nu = 256 (claimed 256)
+      ok   cover certificate (Remark 2): every edge covered; rank S0 = 43, rank(S0 + S1/2) = 213, W = 257
+          score of the cover of Remark 2 = 257
+          generic split G_b(R) = 661
+          cell 2^631 below the generic split 2^661
+      ok   the paper value 631 is the recomputed dimension (a line 'D ... = 631 (claimed 631)' above)
+PASS K800-18R-P-686: Keccak-f[800], 18 rounds, kind P, paper value 686 (Table 1 (this work, marked *); Table 2 (cell and 'no weights, found')) [0.0 s]
+      ok   R = 18 = t + 2 + r with t = 7, r = 9
+      ok   the 686 basis vectors are linearly independent (rank 686)
+      ok   D = dim U = 686 (claimed 686)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (127 rows, 26 single bits)
+      ok   L^-1(span R_f) is contained in U (68 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 686 (at the chi_t output), 686 (at the chi_(t+1) input), 686 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 661 > bwd(7) = 660
+      ok   dim B_b = 661 (claimed 661)
+          |R_b| = 127
+          |S_b| = 26
+      ok   5|R_f| = 340 (claimed 340)
+      ok   forward count (Proposition 3): W_f = 340 + (686 - 340)/2 = 513 > 2^9 = 512
+      ok   W_f = 513 (claimed 513)
+      ok   generic split G_b(R) = 705 (claimed 705)
+          cell 2^686 below the generic split 2^705
+      ok   the paper value 686 is the recomputed dimension (a line 'D ... = 686 (claimed 686)' above)
+PASS K800-18R-P-711-weighted: Keccak-f[800], 18 rounds, kind P, paper value 711 (not a value of the paper; the same searches with the weighted round at the rounds of a line of Table 2 marked c give this cell, larger than the cell of that line) [0.0 s]
+      ok   R = 18 = t + 3 + r with t = 7, r = 8
+      ok   the 711 basis vectors are linearly independent (rank 711)
+      ok   D = dim U = 711 (claimed 711)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (126 rows, 31 single bits)
+      ok   L^-1(span R_f) is contained in U (78 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 711 (at the chi_t output), 711 (at the chi_(t+1) input), 711 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 661 > bwd(7) = 660
+          dim B_b = 661
+          |R_b| = 126
+          |S_b| = 31
+          5|R_f| = 390
+      ok   S0 is contained in S0 + S1/2
+      ok   certificate: each of the 207 edges of Gamma has an end in S0 or both ends in S0 + S1/2
+          rank S0 = 39
+          rank(S0 + S1/2) = 227
+          number of edges of Gamma = 207
+      ok   score W = 390 - 39 - (227 - 39)/2 = 257 > 2^8 = 256
+      ok   score W = 257 (claimed 257)
+      ok   upper certificate: 266 oriented edges of row neighbours with independent tails and heads
+      ok   W = D_f - nu/2 = 390 - 266/2 = 257: the score is the best one, W* (Proposition 5)
+      ok   nu = 266 (claimed 266)
+      ok   cover certificate (Remark 2): every edge covered; rank S0 = 40, rank(S0 + S1/2) = 226, W = 257
+          score of the cover of Remark 2 = 257
+          generic split G_b(R) = 705
+          cell 2^711 NOT below the generic split 2^705
+      ok   the paper value 711 is the recomputed dimension (a line 'D ... = 711 (claimed 711)' above)
+PASS K800-19R-P-767-limit: Keccak-f[800], 19 rounds, kind P, paper value 767 (Appendix F (best cell at 19 rounds, above the generic split 731)) [0.0 s]
+      ok   R = 19 = t + 2 + r with t = 7, r = 10
+      ok   the 767 basis vectors are linearly independent (rank 767)
+      ok   D = dim U = 767 (claimed 767)
+      ok   rows listed once
+      ok   span(R_b) + span(S_b) is contained in U (132 rows, 1 single bits)
+      ok   L^-1(span R_f) is contained in U (141 rows)
+      ok   the 0 further bits are in U
+      ok   U = span(B_b) + L^-1(span R_f): dimension 767 (at the chi_t output), 767 (at the chi_(t+1) input), 767 (= 5|R_f| + rank of L(B_b) off R_f)
+      ok   single bits: at most one in each row outside R_b (Proposition 6)
+      ok   plain backward condition: dim B_b = 661 > bwd(7) = 660
+          dim B_b = 661
+          |R_b| = 132
+          |S_b| = 1
+          5|R_f| = 705
+      ok   plain forward condition: 5|R_f| = 705 > fwd(10) = 704
+      ok   generic split G_b(R) = 731 (claimed 731)
+          cell 2^767 NOT below the generic split 2^731
+      ok   the paper value 767 is the recomputed dimension (a line 'D ... = 767 (claimed 767)' above)
+PASS XOODOO-14R-P-65: Xoodoo, 14 rounds, kind P, paper value 65 (Proposition 19; Table 1 (this work)) [0.0 s]
+      ok   the 65 basis vectors are linearly independent (rank 65)
+      ok   D = dim U = 65 (claimed 65)
+          the space at T_m (S-box output of round m-1) is post^-1 of the given space (rho_east^-1 for Xoodoo)
+      ok   the inverse S-box layer of round m-1 is affine on every coset (every S-box at T)
+      ok   the S-box layer of round m is affine on every coset of L(U) (every S-box at X)
+      ok   D = 65 > backward bound 64 and > forward bound 2^(R-m-1) = 64
+      ok   backward bound = 64 (claimed 64)
+      ok   forward bound = 64 (claimed 64)
+      ok   U is a subspace of the stated larger space (dimension 75)
+      ok   dimension of the larger space = 75 (claimed 75)
+      ok   generic split = 129 (claimed 129)
+      ok   the paper value 65 is the recomputed dimension (a line 'D ... = 65 (claimed 65)' above)
+PASS XOODOO-14R-P-98-knownmethods: Xoodoo, 14 rounds, kind P, paper value 98 (Table 1 (after the slash, 14 rounds); Section 7.1) [0.0 s]
+      ok   the 98 basis vectors are linearly independent (rank 98)
+      ok   D = dim U = 98 (claimed 98)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + singles + L^-1(span F): dimension 98 (at T), 98 (at X), 98 (= n|F| + rank off F)
+          overlap dim(span G' and L^-1(span F)) = 0
+          |G| = 0
+      ok   |F| = 11 (claimed 11)
+      ok   backward bound d_b^(m-1) = 64 (claimed 64)
+      ok   forward bound 2^(R-m-1) = 64 (claimed 64)
+      ok   free layer B_b: 0 full S-boxes and 65 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 65 > 64
+      ok   dim B_b = 65 (claimed 65)
+          s of Remark 1 = 0
+      ok   forward count W_f = 3*11 + (98 - 33)/2 = 65 1/2 > 64
+          W_f = 65 1/2
+          generic split = 129
+      ok   the paper value 98 is the recomputed dimension (a line 'D ... = 98 (claimed 98)' above)
+PASS XOODOO-16R-P-160: Xoodoo, 16 rounds, kind P, paper value 160 (the 16-round cell of Section 7.1; Table 1 (this work)) [0.0 s]
+      ok   the 160 basis vectors are linearly independent (rank 160)
+      ok   D = dim U = 160 (claimed 160)
+      ok   S-boxes listed once
+      ok   span G is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + L^-1(span F): dimension 160 (at T), 160 (at X), 160 (= n|F| + rank off F)
+      ok   overlap dim(span G' and L^-1(span F)) = 38 (claimed 38)
+      ok   |G| = 33 (claimed 33)
+      ok   |F| = 33 (claimed 33)
+      ok   backward bound d_b^(m-1) = 128 (claimed 128)
+      ok   forward bound 2^(R-m-1) = 128 (claimed 128)
+      ok   backward count: no single bits are needed
+      ok   backward count W_b = 3*33 + (160 - 99)/2 = 129 1/2 > 128
+      ok   W_b = 129 1/2 (claimed 129 1/2)
+      ok   neither holds: known backward conditions: largest free layer of full S-boxes and single bits inside U: 33 full + 0 single = 99 (needs > 128); conventional division property of the whole cell: 80 (needs > 128)
+          plain backward value = 99
+          conventional backward value = 80
+      ok   s of Remark 1 = 0 (claimed 0)
+      ok   forward count W_f = 3*33 + (160 - 99)/2 = 129 1/2 > 128
+      ok   W_f = 129 1/2 (claimed 129 1/2)
+      ok   generic split = 257 (claimed 257)
+      ok   the paper value 160 is the recomputed dimension (a line 'D ... = 160 (claimed 160)' above)
+PASS XOODOO-16R-P-164-knownmethods: Xoodoo, 16 rounds, kind P, paper value 164 (Table 1 (after the slash, 16 rounds); Section 7.1 'Known methods'; Section 9) [0.0 s]
+      ok   the 164 basis vectors are linearly independent (rank 164)
+      ok   D = dim U = 164 (claimed 164)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + singles + L^-1(span F): dimension 164 (at T), 164 (at X), 164 (= n|F| + rank off F)
+      ok   overlap dim(span G' and L^-1(span F)) = 58 (claimed 58)
+      ok   |G| = 21 (claimed 21)
+      ok   |F| = 31 (claimed 31)
+      ok   backward bound d_b^(m-1) = 128 (claimed 128)
+      ok   forward bound 2^(R-m-1) = 128 (claimed 128)
+      ok   free layer B_b: 21 full S-boxes and 66 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 129 > 128
+      ok   dim B_b = 129 (claimed 129)
+          s of Remark 1 = 0
+      ok   forward count W_f = 3*31 + (164 - 93)/2 = 128 1/2 > 128
+      ok   W_f = 128 1/2 (claimed 128 1/2)
+          generic split = 257
+      ok   the paper value 164 is the recomputed dimension (a line 'D ... = 164 (claimed 164)' above)
+PASS XOODOO-16R-P-176-knownmethods: Xoodoo, 16 rounds, kind P, paper value 176 (not a value of the paper; a test of two free layers with known methods and full columns only, at 16 rounds of Xoodoo (not in this paper)) [0.0 s]
+      ok   the 176 basis vectors are linearly independent (rank 176)
+      ok   D = dim U = 176 (claimed 176)
+      ok   S-boxes listed once
+      ok   span G is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 0 further bits are in U
+      ok   U = span G + L^-1(span F): dimension 176 (at T), 176 (at X), 176 (= n|F| + rank off F)
+      ok   overlap dim(span G' and L^-1(span F)) = 34 (claimed 34)
+      ok   |G| = 43 (claimed 43)
+      ok   |F| = 27 (claimed 27)
+      ok   backward bound d_b^(m-1) = 128 (claimed 128)
+      ok   forward bound 2^(R-m-1) = 128 (claimed 128)
+      ok   free layer B_b: 43 full S-boxes and 0 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 129 > 128
+      ok   dim B_b = 129 (claimed 129)
+          s of Remark 1 = 0
+      ok   forward count W_f = 3*27 + (176 - 81)/2 = 128 1/2 > 128
+      ok   W_f = 128 1/2 (claimed 128 1/2)
+          generic split = 257
+      ok   the paper value 176 is the recomputed dimension (a line 'D ... = 176 (claimed 176)' above)
+PASS XOODOO-16R-P-194-knownmethods: Xoodoo, 16 rounds, kind P, paper value 194 (not a value of the paper; a test of two free layers with known methods, counting no overlap, at 16 rounds of Xoodoo (not in this paper)) [0.0 s]
+      ok   the 194 basis vectors are linearly independent (rank 194)
+      ok   D = dim U = 194 (claimed 194)
+      ok   S-boxes listed once
+      ok   span G + single bits is contained in U
+      ok   L^-1(span F) is contained in U
+      ok   the 3 further bits are in U
+      ok   U = span G + singles + L^-1(span F) + further bits: dimension 194 (at T), 194 (at X), 194 (= n|F| + rank off F)
+      ok   the further bits are independent
+          overlap dim(span G' and L^-1(span F)) = 1
+          |G| = 1
+      ok   |F| = 21 (claimed 21)
+      ok   backward bound d_b^(m-1) = 128 (claimed 128)
+      ok   forward bound 2^(R-m-1) = 128 (claimed 128)
+      ok   free layer B_b: 1 full S-boxes and 126 single bits, at most one in each other S-box
+      ok   plain backward condition: dim B_b = 129 > 128
+      ok   dim B_b = 129 (claimed 129)
+          s of Remark 1 = 0
+      ok   forward count W_f = 3*21 + (194 - 63)/2 = 128 1/2 > 128
+          W_f = 128 1/2
+          generic split = 257
+      ok   the paper value 194 is the recomputed dimension (a line 'D ... = 194 (claimed 194)' above)
+PASS XOODOO-7R-F-St64-placed: Xoodoo, 7 rounds, kind F, paper value 64 (not a value of the paper; a test of forward-only sets on a placed structure (not in this paper) on Xoodoo) [0.0 s]
+      ok   the 64 basis vectors are linearly independent (rank 64)
+      ok   D = dim U = 64 (claimed 64)
+      ok   rounds 0..1 are affine on X (exact symbolic computation with the given constants)
+      ok   the image after 2 rounds has dimension 64
+      ok   tau-closed dimension of the image (U_tau) = 62 (claimed 62)
+          a corollary not in this paper: SymSum over 2 + 5 = 7 rounds with 2^32 queries (2^r <= 62); zero-sum with 2^33 queries if 2^r + 1 <= 64
+      ok   the paper value 64 is the recomputed dimension (a line 'D ... = 64 (claimed 64)' above)
+PASS XOODOO-8R-F-St64-placed: Xoodoo, 8 rounds, kind F, paper value 64 (not a value of the paper; a test of forward-only sets on a placed structure (not in this paper) on Xoodoo) [0.0 s]
+      ok   the 64 basis vectors are linearly independent (rank 64)
+      ok   D = dim U = 64 (claimed 64)
+      ok   rounds 0..1 are affine on X (exact symbolic computation with the given constants)
+      ok   the image after 2 rounds has dimension 64
+      ok   tau-closed dimension of the image (U_tau) = 64 (claimed 64)
+          a corollary not in this paper: SymSum over 2 + 6 = 8 rounds with 2^64 queries (2^r <= 64); zero-sum with 2^65 queries if 2^r + 1 <= 64
+      ok   SymSum reaches 8 rounds with 2^64 queries
+      ok   the paper value 64 is the recomputed dimension (a line 'D ... = 64 (claimed 64)' above)
+PASS XOODOO-St-64: Xoodoo, - rounds, kind St, paper value 64 (Table 1 (St 64); Section 7.2; Table 3) [0.0 s]
+      ok   the 64 basis vectors are linearly independent (rank 64)
+      ok   D = dim U = 64 (claimed 64)
+      ok   backward round: the inverse S-box layer is affine on every coset of U
+      ok   forward round: the S-box layer of round j is affine on every coset of L(U), for any constants
+      ok   the direction space is tau-closed
+      ok   U is spanned by 64 pairs of bits in one column
+      ok   the paper value 64 is the recomputed dimension (a line 'D ... = 64 (claimed 64)' above)
+PASS XOODOO-St-74-tau: Xoodoo, - rounds, kind St, paper value 74 (not a value of the paper; a test of a linear structure (Appendix B) of Xoodoo whose direction space is closed under rotation by half a lane (SymSum tests not in this paper)) [0.0 s]
+      ok   the 74 basis vectors are linearly independent (rank 74)
+      ok   D = dim U = 74 (claimed 74)
+      ok   backward round: the inverse S-box layer is affine on every coset of U
+      ok   forward round: the S-box layer of round j is affine on every coset of L(U), for any constants
+      ok   the direction space is tau-closed
+      ok   the paper value 74 is the recomputed dimension (a line 'D ... = 74 (claimed 74)' above)
+PASS XOODOO-St-75: Xoodoo, - rounds, kind St, paper value 75 (not a value of the paper; the structure (one backward and one forward affine round) that contains the archived 14-round cell XOODOO-14R-P-65 of Proposition 19) [0.0 s]
+      ok   the 75 basis vectors are linearly independent (rank 75)
+      ok   D = dim U = 75 (claimed 75)
+      ok   backward round: the inverse S-box layer is affine on every coset of U
+      ok   forward round: the S-box layer of round j is affine on every coset of L(U), for any constants
+      ok   the paper value 75 is the recomputed dimension (a line 'D ... = 75 (claimed 75)' above)
+PASS XOODOO-St-78: Xoodoo, - rounds, kind St, paper value 78 (Table 1 (St 78); Section 7.2; Table 3) [0.0 s]
+      ok   the 78 basis vectors are linearly independent (rank 78)
+      ok   D = dim U = 78 (claimed 78)
+      ok   backward round: the inverse S-box layer is affine on every coset of U
+      ok   forward round: the S-box layer of round j is affine on every coset of L(U), for any constants
+      ok   the paper value 78 is the recomputed dimension (a line 'D ... = 78 (claimed 78)' above)
+====================================================================================================
+SUMMARY
+  validation of the permutations: 10 PASS, 0 FAIL
+  checks that belong to no file:   PASS (28 items)
+  cell files: 98 PASS, 0 FAIL
+  total time 5 s

@@ -1,0 +1,17 @@
+self-test 1: SHA3-256 from own L, chi, iota equals hashlib on 3 messages
+self-test 2: L equals the L of the second implementation on all unit vectors for w = 32 and w = 64
+greedy common independent set: 8 (0.2s)
+nu = 8 (0.2s)
+dim X + dim Y = 7 + 1 = 8
+flag of (ii): dim S0 = 1, dim(S0+S1/2) = 7, W = 66.0 = D - nu/2 = 66.0
+OK   K1600-12R-P-75: b = 1600, |R_f| = 14, D = 70, edges 5, nu = 8, flag dim S0 1, dim(S0+S1/2) 7, W = 66.0 > 2^6 = 64: True; file score 66.0, nu 8  (0s)
+greedy common independent set: 8 (0.2s)
+nu = 8 (0.2s)
+dim X + dim Y = 7 + 1 = 8
+flag of (ii): dim S0 = 1, dim(S0+S1/2) = 7, W = 66.0 = D - nu/2 = 66.0
+OK   K1600-13R-P-124: b = 1600, |R_f| = 14, D = 70, edges 5, nu = 8, flag dim S0 1, dim(S0+S1/2) 7, W = 66.0 > 2^6 = 64: True; file score 66.0, nu 8  (0s)
+greedy common independent set: 32 (0.2s)
+nu = 32 (0.2s)
+dim X + dim Y = 27 + 5 = 32
+flag of (ii): dim S0 = 5, dim(S0+S1/2) = 27, W = 129.0 = D - nu/2 = 129.0
+OK   K1600-15R-P-324-weighted: b = 1600, |R_f| = 29, D = 145, edges 22, nu = 32, flag dim S0 5, dim(S0+S1/2) 27, W = 129.0 > 2^7 = 128: True; file score 129.0, nu 32  (0s)

@@ -1,0 +1,17 @@
+Ruzhentsev 11-round cells (4+1+6), 7 full columns = 2^35 points each, forward side (output sum) - [time]
+cell: k z1..z7 c0..c4 = 7 0 1 2 3 4 5 6 0123456789abcdef fedcba9876543210 0f1e2d3c4b5a6978 8796a5b4c3d2e1f0 1122334455667788
+f3f59220d78f58dc f8fb48410fee9394 ffaa6f907b2b201f 05abb6809415ae0b 40e11373250c099d weight 156
+real 1053.63
+user 1034.59
+sys 2.30
+cell: k z1..z7 c0..c4 = 7 3 12 25 33 40 51 62 9e3779b97f4a7c15 bf58476d1ce4e5b9 94d049bb133111eb 2545f4914f6cdd1d d6e8feb86659fd93
+503e4e1cf7352a7d 0c814579bfafe905 e81220bd088b939b e9c2d8c1efdd5df3 1968df5f26c4e536 weight 166
+real 1038.43
+user 1027.60
+sys 1.88
+cell: k z1..z7 c0..c4 = 7 7 9 18 30 44 47 60 a0761d6478bd642f e7037ed1a0b428db 8ebc6af09c88c6e3 589965cc75374cc3 1d8e4e27c47d124f
+aaba468bf2df8b73 745a2141a8fd3232 d21078d4a6f10ceb 5bd1b68efb62ce71 ae623a473a016f7b weight 165
+real 1032.41
+user 1023.42
+sys 1.69
+done [time]

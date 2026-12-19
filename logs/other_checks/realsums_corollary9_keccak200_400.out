@@ -1,0 +1,8 @@
+Keccak-f[200] claim (count only): |R_b| = 1 (dim B_b = 5 <= 9), |R_f| = 3, D = 20; count W_b = 10.00 (> 9: True); W*(R_f) = 7.5 (> 4: True); non-zero bits (input, output) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Keccak-f[200] claim (count only): |R_b| = 1 (dim B_b = 5 <= 9), |R_f| = 4, D = 25; count W_b = 11.67 (> 9: True); W*(R_f) = 10.0 (> 4: True); non-zero bits (input, output) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Keccak-f[200] control: count below 9: |R_b| = 1 (dim B_b = 5 <= 9), |R_f| = 2, D = 15; count W_b = 8.33 (> 9: False); W*(R_f) = 5.0 (> 4: True); non-zero bits (input, output) on 3 cosets: [(100, 0), (106, 0), (81, 0)]
+Keccak-f[200] control: no full row (count D/3): |R_b| = 0 (dim B_b = 0 <= 9), |R_f| = 3, D = 15; count W_b = 5.00 (> 9: False); W*(R_f) = 7.5 (> 4: True); non-zero bits (input, output) on 3 cosets: [(93, 0), (104, 0), (100, 0)]
+Keccak-f[400] claim (count only): |R_b| = 1 (dim B_b = 5 <= 9), |R_f| = 3, D = 20; count W_b = 10.00 (> 9: True); W*(R_f) = 7.5 (> 4: True); non-zero bits (input, output) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Keccak-f[400] claim (count only): |R_b| = 1 (dim B_b = 5 <= 9), |R_f| = 4, D = 25; count W_b = 11.67 (> 9: True); W*(R_f) = 10.0 (> 4: True); non-zero bits (input, output) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Keccak-f[400] control: count below 9: |R_b| = 1 (dim B_b = 5 <= 9), |R_f| = 2, D = 15; count W_b = 8.33 (> 9: False); W*(R_f) = 5.0 (> 4: True); non-zero bits (input, output) on 3 cosets: [(212, 0), (186, 0), (208, 0)]
+Keccak-f[400] control: no full row (count D/3): |R_b| = 0 (dim B_b = 0 <= 9), |R_f| = 3, D = 15; count W_b = 5.00 (> 9: False); W*(R_f) = 7.5 (> 4: True); non-zero bits (input, output) on 3 cosets: [(188, 0), (189, 0), (194, 0)]

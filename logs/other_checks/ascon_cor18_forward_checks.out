@@ -1,0 +1,16 @@
+Ascon-p[7] = rounds 5..11 of Ascon-p[12]; set ..v0_slow01100_00001_7R.json; dim listed 60
+  rank: 60
+  rounds 5..7 affine (exact); words varying after them: [2, 3]
+  degree after round 11 per word: [11, 11, 12, 12, 11]; zero-sum with D = 13
+  real sum, D=13: 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000  (weight 0)
+  real sum, D=12: 0000000000000000 0000000000000000 7bb6fa4ce680eae3 21c89823de7e2391 0000000000000000  (weight 65)
+Ascon-p[8] = rounds 4..11 of Ascon-p[12]; set ..v0_slow01100_00001_8R.json; dim listed 60
+  rank: 60
+  rounds 4..6 affine (exact); words varying after them: [2, 3]
+  degree after round 11 per word: [23, 24, 23, 23, 22]; zero-sum with D = 25
+  real sum, D=25: 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000  (weight 0)
+  real sum, D=24: 0000000000000000 95597763aeb634d8 0000000000000000 0000000000000000 0000000000000000  (weight 35)
+Ascon-p[9] = rounds 3..11 of Ascon-p[12]; set ..v0_slow01100_00001_9R.json; dim listed 60
+  rank: 60
+  rounds 3..5 affine (exact); words varying after them: [2, 3]
+  degree after round 11 per word: [47, 47, 45, 46, 47]; zero-sum with D = 48

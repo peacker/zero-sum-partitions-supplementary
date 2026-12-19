@@ -1,0 +1,60 @@
+# Test vectors used by check.py to validate its own implementations of the permutations.
+# Only published values are listed here (copied from the cited documents, not recomputed).
+# Keccak-f[1600] is validated against Python's hashlib (SHA3-256, SHA3-512, SHAKE128).
+# Keccak-f[800] is validated against the official file KeccakF-800-IntermediateValues.txt of the
+# Keccak team (XKCP, tests/TestVectors/), copied unchanged in this folder.
+#
+# Format: one vector per line,  <name> <rounds> in <words...> out <words...>
+# Words are hexadecimal, most significant digit first.
+
+# ----------------------------------------------------------------------------------------------
+# Ascon-p (SP 800-232, Ascon v1.2). Words S0 S1 S2 S3 S4 (64 bits each, bit j = 2^j).
+# Ascon-p[12] uses the round constants f0 e1 d2 c3 b4 a5 96 87 78 69 5a 4b.
+# Sources:
+#  NIST SP 800-232 (August 2025), Appendix A.3, Table 12 (initial states of Ascon-Hash256,
+#    Ascon-XOF128, Ascon-CXOF128), https://doi.org/10.6028/NIST.SP.800-232
+#  Ascon v1.2 specification (2021), Section 2.5.1 (initial states of Ascon-Hash, -Hasha, -Xof, -Xofa)
+#  NIST "Ascon intermediate values" (lwc-forum, April 2025): states before and after single calls of
+#    Ascon-p[12] in Ascon-Hash256, Ascon-XOF128, Ascon-CXOF128 and Ascon-AEAD128.
+# ----------------------------------------------------------------------------------------------
+ascon SP800-232-T12-Hash256 12 in 0000080100cc0002 0000000000000000 0000000000000000 0000000000000000 0000000000000000 out 9b1e5494e934d681 4bc3a01e333751d2 ae65396c6b34b81a 3c7fd4a4d56a4db3 1a5c464906c5976d
+ascon SP800-232-T12-XOF128 12 in 0000080000cc0003 0000000000000000 0000000000000000 0000000000000000 0000000000000000 out da82ce768d9447eb cc7ce6c75f1ef969 e7508fd780085631 0ee0ea53416b58cc e0547524db6f0bde
+ascon SP800-232-T12-CXOF128 12 in 0000080000cc0004 0000000000000000 0000000000000000 0000000000000000 0000000000000000 out 675527c2a0e8de03 43d12d7dc0377bbc e9901dec426e81b5 2ab14907720780b6 8f3f1d02d432bc46
+ascon v1.2-Hash 12 in 00400c0000000100 0000000000000000 0000000000000000 0000000000000000 0000000000000000 out ee9398aadb67f03d 8bb21831c60f1002 b48a92db98d5da62 43189921b8f8e3e8 348fa5c9d525e140
+ascon v1.2-Hasha 12 in 00400c0400000100 0000000000000000 0000000000000000 0000000000000000 0000000000000000 out 01470194fc6528a6 738ec38ac0adffa7 2ec8e3296c76384c d6f6a54d7f52377d a13c42a223be8d87
+ascon v1.2-Xof 12 in 00400c0000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 out b57e273b814cd416 2b51042562ae2420 66a3a7768ddf2218 5aad0a7a8153650c 4f3e0e32539493b6
+ascon v1.2-Xofa 12 in 00400c0400000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 out 44906568b77b9832 cd8d6cae53455532 f7b5212756422129 246885e1de0d225b a8cb5ce33449973f
+ascon NIST-IV-Hash256-1 12 in 79a679fdf1515120 b50afbc43ae3c129 97fdc4ae5107d967 5677fb7b75a9c9e2 523dfdc10a37a192 out dbba2f0a94c15831 3af6eff788e94413 04dd5ee02f74eb9a 3e878f30a81212fe 64efc489ccecb53a
+ascon NIST-IV-Hash256-2 12 in 79a679fdf1515122 b50afbc43ae3c129 97fdc4ae5107d967 5677fb7b75a9c9e2 523dfdc10a37a192 out 23d9746afdab32e2 c3adf59aa9a8051f 2f2f426368d9508d 6e27fe5446bf9e39 6c998ac83fd2f631
+ascon NIST-IV-XOF128-1 12 in 2361d246e7ef95ff a5830cf045a43236 e6161a9435737731 2e88c35277b2c94b d3c6ce053959bd2f out 3e2d44f6c5edbf10 f3a2affc85038849 4cca17006b453915 ea66b8461cbe24c0 6b087f85809f377f
+ascon NIST-IV-XOF128-2 12 in 2361d246e7ef95fd a5830cf045a43236 e6161a9435737731 2e88c35277b2c94b d3c6ce053959bd2f out 37f11055afec0ced 64ff534cd47f9db6 543ac8e856cc5a57 ded122b0fb022007 988ce367778d90e1
+ascon NIST-IV-CXOF128-1 12 in 152f50b44cf18bed 003c333dce5b3f89 e9e96cfb164796eb 5c219fda134029a8 263e18db7b18099c out 1565ec8b2e68b030 b79d408dc4bac4c1 dd65caff8a7a2f8b 9297f1ca0fc8226f e377654ee008baa7
+ascon NIST-IV-CXOF128-2 12 in 0c533f1f87b2d6e4 397be0a29c0367e7 fc7c5208f5f2e936 2d9dc459db5d3500 b08261df88a10345 out 790c3f8ed4ee7011 69860b2cedab49ec 963fbd80413842b0 0813f0f9f529e5eb 884bd0c08cd31fbf
+ascon NIST-IV-AEAD128-init 12 in 00001000808c0001 0706050403020100 0f0e0d0c0b0a0908 1716151413121110 1f1e1d1c1b1a1918 out cde34900cdfce2c8 948cba141a58c1cb 1fec9b5dae69b43a 620599fcd928dbac 3d3290a90ed3b02f
+ascon NIST-IV-AEAD128-final 12 in c0d148e9a4008dd0 ad4b24a35b4098f8 40123eac15c91c78 106c1bb757a4c367 5f08f586aa8629d0 out f659f00de52caf24 15b31d5a386631ae e7a288f1238fe43b dccf92df09b568f2 27298d5358faadce
+
+# ----------------------------------------------------------------------------------------------
+# Gaston, 12 rounds. Rows A0..A4 (64 bits each, bit j = 2^j), constants f0 e1 d2 c3 b4 a5 96 87 78 69 5a 4b.
+# Source: S. El Hirch, J. Daemen, R. Rohit, R. H. Makarim, "Twin Column Parity Mixers and Gaston -
+#   A New Mixing Layer and Permutation", IACR ePrint 2023/799, Appendix D, Table 7.
+# ----------------------------------------------------------------------------------------------
+gaston Table7-TV1 12 in 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 out 88B326096BEBC635 6CA8FB64BC5CE6CA F1CE3840D8190713 54D70067438689B5 F17FE863F958F32B
+gaston Table7-TV2 12 in 1F4AD9906DA6A254 4B84D7F83F2BDDFA 468A0853578A00E3 6C05A0506DF7F66E 4EFB22112453C964 out 1BA89B5B5C4583B6 22135709AE53417D 9847B975E9EC9F3D CE042DF2A402591D 563EC68FC30307EA
+gaston Table7-TV3 12 in FFFFFFFFFFFFFFFF 0123456789ABCDEF FEDCBA9876543210 AAAAAAAAAAAAAAAA 0101010101010101 out 3117D51B14937067 338F17F773C13F79 DFB86E0868D252AB 0D461D35EB863DE7 08BCE3E354C7231A
+
+# ----------------------------------------------------------------------------------------------
+# Xoodoo. The official values are digests of Xoodyak in hash mode (Xoodoo[12] inside Cyclist):
+#   NIST LWC KAT file LWC_HASH_KAT_256.txt of Xoodyak (also in XKCP, tests/TestVectors/), entries
+#   Count = 1, 2, 3 (messages: empty, 00, 0001).  Format:  xoodyak-hash <name> <message hex or -> <digest>
+# Reduced-round vectors (third party, not official): the table permutationTestTable (file xoodoo_test.go) of a
+#   third-party Go implementation of Xoodoo, whose documentation says the vectors are generated from the reference
+#   code submitted to NIST; state = 48 bytes, lane (x,y) at bytes 4(x+4y)..4(x+4y)+3, little-endian.
+#   Format: xoodoo <name> <rounds> in <48 bytes hex> out <48 bytes hex>
+# ----------------------------------------------------------------------------------------------
+xoodyak-hash KAT-Count1 - EA152F2B47BCE24EFB66C479D4ADF17BD324D806E85FF75EE369EE50DC8F8BD1
+xoodyak-hash KAT-Count2 00 27921F8DDF392894460B70B3ED6C091E6421B7D2147DCD6031D7EFEBAD3030CC
+xoodyak-hash KAT-Count3 0001 DD3F12E89DB41C61D3C05779705FA946A8C69C79EEFDC1B4A966A5F1AB35073D
+xoodoo Go-G02 12 in 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f out 7633aeb55dccbf60d4a6dfd7506d06bfb2ac97ae970d8ad31385117bb775a741b3b1540bb53be96f3b2b8fafa676a3b6
+xoodoo Go-G04 12 in 71fa9cc260b059f94245a43e61c5390dc46a1140c0657b435c8c00064b5161f49c2711be86d9321fd15329081590db18 out a4ca4589336c922a45f6c9998116f45226c566f29eb2e3d998dbcecb861681f554fce5444a6265f58b7a6ee9e14ed006
+xoodoo Go-G07 6 in 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 out a3cec928604f20add6d0c32ec5c750f02512dc08042399612d400d9e9b9bd542fc14611e97b66e187fbcdb354e10f9a1
+xoodoo Go-G08 6 in 7633aeb55dccbf60d4a6dfd7506d06bfb2ac97ae970d8ad31385117bb775a741b3b1540bb53be96f3b2b8fafa676a3b6 out 9fed7bfec14c4d7f832a15976922e1c0967189893f7b47e8c384a4b9b9ff4284db79080390553208d9eb6c8d97db2fc9

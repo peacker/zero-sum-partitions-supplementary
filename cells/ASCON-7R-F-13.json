@@ -1,0 +1,57 @@
+{
+ "file_format": 1,
+ "id": "ASCON-7R-F-13",
+ "permutation": "Ascon-p",
+ "rounds": 7,
+ "kind": "F",
+ "paper": {
+  "value": 13,
+  "where": "Corollary 18(ii); Table 1 (this work, F 7 rounds)",
+  "role": "this work (forward-only, one coset)",
+  "statement": "x0 + V at the input of Ascon-p[7], V inside V_0"
+ },
+ "mechanism": "ascon_v0",
+ "constants": [
+  "a5",
+  "96",
+  "87",
+  "78",
+  "69",
+  "5a",
+  "4b"
+ ],
+ "position": {
+  "k": 0,
+  "set": "x0 + span(directions) at the input of round 0 (the input of the permutation)"
+ },
+ "space": {
+  "state": "input of round 0",
+  "dim": 13,
+  "base_hex": "a4e2f28c20fd595d5b1d0d73df02a6a200000000000000a5ffffffffffffffff5b1d0d73df02a6a2",
+  "basis_hex": [
+   "f08629faff4b92e0f08629faff4b92e0dbef4007c932ccf5dbef4007c932ccf52b6969fd36795e15",
+   "3a6a22ba9acb5e113a6a22ba9acb5e1152d58413e79ff0f352d58413e79ff0f368bfa6a97d54aee2",
+   "2ace32dfc98889f42ace32dfc98889f42a5346cbe5b1f7cd2a5346cbe5b1f7cd009d74142c397e39",
+   "edab7ac6604b23beedab7ac6604b23be741541da3b92a2d7741541da3b92a2d799be3b1c5bd98169",
+   "5ee275859958cd805ee275859958cd802422afbaef8a7e682422afbaef8a7e687ac0da3f76d2b3e8",
+   "a5f767c5e38c630ea5f767c5e38c630ee39e64997b24f553e39e64997b24f5534669035c98a8965d",
+   "53c67669fd0b242a53c67669fd0b242a381cc095c8485f97381cc095c8485f976bdab6fc35437bbd",
+   "c4d25ec1ee95ebaac4d25ec1ee95ebaab73de801bd486b24b73de801bd486b2473efb6c053dd808e",
+   "93218f57e467a4c093218f57e467a4c09cbf35d0ddaacbbc9cbf35d0ddaacbbc0f9eba8739cd6f7c",
+   "39cab8d0698c151b39cab8d0698c151bdf3165f7b94208b7df3165f7b94208b7e6fbdd27d0ce1dac",
+   "fb132c71b2b63bcafb132c71b2b63bca14341d0c7101cbaa14341d0c7101cbaaef27317dc3b7f060",
+   "01e10d1cb9b8d0e901e10d1cb9b8d0e9a8486ee78e8b3eb6a8486ee78e8b3eb6a9a963fb3733ee5f",
+   "c272f7b88d25f8efc272f7b88d25f8efdf9d34df9b6accb4df9d34df9b6accb41defc367164f345b"
+  ]
+ },
+ "structure": {
+  "degree_rule": "word",
+  "X64": "Dbar = 01100 (words 1, 2), Xbar = 00001 (word 4)",
+  "note": ""
+ },
+ "claimed": {
+  "D": 13,
+  "bound_f": 12
+ },
+ "claimed_not_in_paper": []
+}

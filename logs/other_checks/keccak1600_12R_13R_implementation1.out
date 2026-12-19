@@ -1,0 +1,4 @@
+VALID K1600-12R-P-75: Keccak-f[1600] 12 rounds, cell 2^75; dim V 75/75/75 (file 75); split 3+2+w+6; W*(R_f) = 66.0 > 2^6 with certificates (nu 8): True; Todo backward 28.33 > 3^3: True
+VALID K1600-13R-P-124: Keccak-f[1600] 13 rounds, cell 2^124; dim V 124/124/124 (file 124); split 4+2+w+6; W*(R_f) = 66.0 > 2^6 with certificates (nu 8): True; Todo backward 81.33 > 3^4: True
+VALID K1600-15R-P-324-weighted: Keccak-f[1600] 15 rounds, cell 2^324; dim V 324/324/324 (file 324); split 5+2+w+7; W*(R_f) = 129.0 > 2^7 with certificates (nu 32): True; Todo backward 244.67 > 3^5: True
+ALL KECCAK SETS VALID

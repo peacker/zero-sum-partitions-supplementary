@@ -1,0 +1,3 @@
+VALID known methods 16R (49 rows back, 78 rows forward): Keccak-f[1600] 16 rounds (t = 5, r = 9); D = 635/635/635 (target 635); overlap 58; further bits 58; plain backward dim B_b = 245 > bwd(5) = 243; forward Todo count 512.5 > 2^9 = 512
+VALID known methods 15R (48 rows + 4 bits back, 27 rows forward): Keccak-f[800] 15 rounds (t = 5, r = 8); D = 379/379/379 (target 379); overlap 37; further bits 37; plain backward dim B_b = 244 > bwd(5) = 243; forward Todo count 257.0 > 2^8 = 256
+BOTH CELLS VALID

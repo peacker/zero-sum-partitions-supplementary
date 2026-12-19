@@ -1,0 +1,20 @@
+TH=15: 7028847 sets F (0 in F, |F| = 6); Gray steps 282939624720
+F with >= 1 light vector: 6844491; with >= 2: 5985267; total light vectors 27765477; max per F 59 at F={0,10,23,37,57,63}
+kmax(g=0, f=6) = 0   witness F={0,1,2,3,4,5}
+kmax(g=1, f=6) = 2   witness F={0,1,2,4,26,59}
+kmax(g=2, f=6) = 3   witness F={0,1,2,25,59,60}
+kmax(g=3, f=6) = 3   witness F={0,1,2,3,25,59}
+kmax(g=4, f=6) = 3   witness F={0,1,2,3,25,59}
+kmax(g=5, f=6) = 4   witness F={0,2,13,38,47,54}
+kmax(g=6, f=6) = 4   witness F={0,1,29,36,45,59}
+kmax(g=7, f=6) = 4   witness F={0,1,4,8,18,26}
+kmax(g=8, f=6) = 4   witness F={0,1,4,8,18,26}
+kmax(g=9, f=6) = 4   witness F={0,1,4,8,18,20}
+kmax(g=10, f=6) = 4   witness F={0,1,4,8,18,20}
+kmax(g=11, f=6) = 5   witness F={0,6,20,27,37,50}
+kmax(g=12, f=6) = 5   witness F={0,2,13,27,47,54}
+kmax(g=13, f=6) = 5   witness F={0,2,13,27,47,54}
+kmax(g=14, f=6) = 5   witness F={0,2,9,19,47,55}
+kmax(g=15, f=6) = 5   witness F={0,1,25,39,45,59}
+histogram of max_G k(G,F) at |G| <= 15 over F:  k=0: 184356  k=1: 4331118  k=2: 2210058  k=3: 291051  k=4: 12120  k=5: 144
+time: 156 s

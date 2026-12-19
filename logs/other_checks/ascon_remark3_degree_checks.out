@@ -1,0 +1,8 @@
+C1 S(x)+S(x+01100) over all 32 x: ['00001', '01000', '10000', '11001']; words 2,3 constant: True
+C2 word-level degrees after 1..6 S-box layers from (1,1,0,0,1): [2, 4, 8, 15, 30, 60]  (claimed 2, 4, 8, 15, 30, 60)
+F5: cell of full columns at an S-box input; S-box layer (free) + 5 rounds; output-sum weights:
+   D = 20 (4 full columns): [176, 163, 163]   (Ruzhentsev's degree 17 predicts 0; proved bound needs D >= 33)
+   D = 25 (5 full columns): [174, 153, 158]   (Ruzhentsev's degree 17 predicts 0; proved bound needs D >= 33)
+B3: cell of full columns at an S-box input; 3 inverse rounds (p_L^-1 and S^-1 of the 3 previous rounds); input-sum weights:
+   D = 15 (3 full columns): [156, 163, 169]   (Ruzhentsev's degree 10 predicts 0; proved bound needs D >= 28)
+   D = 20 (4 full columns): [152, 164, 144]   (Ruzhentsev's degree 10 predicts 0; proved bound needs D >= 28)

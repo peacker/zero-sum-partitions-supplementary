@@ -1,0 +1,35 @@
+====================================================================================================
+check.py: validation of the permutations
+====================================================================================================
+PASS  validation Keccak-f[1600]: SHA3-256, SHA3-512 and SHAKE128 (200 output bytes, two blocks) equal hashlib on 3 messages (one of 200 bytes, two blocks)
+PASS  validation Keccak-f[800]: round constants, rho offsets and the 2 input/output pairs of the official KeccakF-800-IntermediateValues.txt
+PASS  validation Ascon-p: S-box equals the table of the specification; 15 official Ascon-p[12] pairs (SP 800-232 Table 12, Ascon v1.2 Section 2.5.1, NIST intermediate values)
+PASS  validation Gaston: 3 official 12-round vectors (ePrint 2023/799, Table 7)
+PASS  validation Xoodoo: 3 official Xoodyak-Hash KAT digests (Xoodoo[12]); 4 third-party vectors of Xoodoo[12] and Xoodoo[6]
+PASS  validation Keccak-f[1600] (inverse, L, degrees): inverse round, L and L^-1 on random states; degree of the S-box 2, of its inverse 3
+PASS  validation Keccak-f[800] (inverse, L, degrees): inverse round, L and L^-1 on random states; degree of the S-box 2, of its inverse 3
+PASS  validation Ascon-p (inverse, L, degrees): inverse round, L and L^-1 on random states; degree of the S-box 2, of its inverse 3
+PASS  validation Gaston (inverse, L, degrees): inverse round, L and L^-1 on random states; degree of the S-box 2, of its inverse 3
+PASS  validation Xoodoo (inverse, L, degrees): inverse round, L and L^-1 on random states; degree of the S-box 2, of its inverse 2
+PASS  mutation of K1600-12R-P-75 (a row of R_f moved): detected, first failure: L^-1(span R_f) is contained in U (14 rows)
+PASS  mutation of K1600-12R-P-75 (one basis vector dropped): detected, first failure: D = dim U = 74 (claimed 75)
+PASS  mutation of K1600-12R-P-75 (one vector of S0 + S1/2 removed): detected, first failure: certificate: each of the 5 edges of Gamma has an end in S0 or both ends in S0 + S1/2 (1 edges violate it)
+PASS  mutation of K1600-12R-P-75 (one round more): detected, first failure: R = 13 = t + 3 + r with t = 3, r = 6
+PASS  mutation of K1600-17R-P-730 (a single bit moved to a full row): detected, first failure: rows distinct; single bits: one in each row outside the rows
+PASS  mutation of K1600-17R-P-730 (one oriented edge removed from the upper certificate): detected, first failure: W = D_f - nu/2 = 730 - 434/2 = 513: the score is the best one, W* (Proposition 5)
+PASS  mutation of GASTON-12R-P-104 (a column of G removed): detected, first failure: U = span G + L^-1(span F): dimension 100 (at T), 100 (at X), 100 (= n|F| + rank off F)
+PASS  mutation of GASTON-12R-P-104 (one round more): detected, first failure: forward bound 2^(R-m-1) = 128 (claimed 64)
+PASS  mutation of XOODOO-16R-P-160 (a column of F removed): detected, first failure: U = span G + L^-1(span F): dimension 159 (at T), 159 (at X), 159 (= n|F| + rank off F)
+PASS  mutation of ASCON-12R-P-88-knownmethods (the forward count without Remark 1): detected, first failure: forward count W_f = 5*1 + (88 - 5)/2 = 46 1/2 > 64
+PASS  mutation of ASCON-11R-P-57 (rule with a direction that moves word 2): detected, first failure: no direction moves words 2 and 3, so all states of a cell select the same directions: the cells partition the state
+PASS  mutation of ASCON-12R-S-48 (base point moved out of X_64): detected, first failure: at the S-box input of round k+1 every column is Xbar + x_j Dbar with Xbar = 00001, Dbar = 01100 (the set lies in X_64)
+PASS  mutation of GASTON-9R-P-32-weightedlines (one line dropped (D = 31)): detected, first failure: D = dim U = 31 (claimed 32)
+PASS  mutation of XOODOO-14R-P-65 (a direction outside the structure): detected, first failure: the 65 basis vectors are linearly independent (rank 64)
+PASS  mutation of GASTON-St-65 (base point with row 4 = 0): detected, first failure: backward round: inverse S-box 0 not affine (backward round)
+PASS  mutation of ASCON-12R-P-82 (one single bit dropped (D = 81)): detected, first failure: D = dim U = 81 (claimed 82)
+PASS  mutation of ASCON-12R-P-82 (one coordinate removed from S0): detected, first failure: certificate: each of the 79 edges has an end in S0 or both ends in S0 + S1/2 (3 edges violate it)
+PASS  mutation of ASCON-12R-P-82 (a single bit moved from word 0 to word 1): detected, first failure: certificate: each of the 82 edges has an end in S0 or both ends in S0 + S1/2 (4 edges violate it)
+PASS  mutation of ASCON-12R-P-82 (one round more): detected, first failure: R = 13 = t + 2 + r with t = 4, r = 6
+PASS  mutation of K1600-17R-P-730 (paper value changed to 729): detected, first failure: the paper value 729 is the recomputed dimension (a line 'D ... = 729 (claimed 729)' above)
+PASS  mutation of XOODOO-St-78 (paper value changed to 79): detected, first failure: the paper value 79 is the recomputed dimension (a line 'D ... = 79 (claimed 79)' above)
+PASS  negative tests: 21 of 21 mutations detected

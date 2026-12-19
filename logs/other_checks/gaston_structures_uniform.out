@@ -1,0 +1,10 @@
+backward spaces: 60, forward spaces (chi affine on every coset): 10
+uniform choices: 60 backward x 10 forward = 600 pairs; maximum dimension 65
+histogram of dimensions: {65: 5, 5: 7, 4: 8, 3: 14, 2: 24, 1: 97, 0: 445}
+best pairs (dim, backward directions, forward directions as 5-bit masks, bit j = row j):
+  65  D=['00100', '00001']  D'=['00100', '00001']
+  65  D=['01000', '00001']  D'=['01000', '00001']
+  65  D=['01000', '00010']  D'=['01000', '00010']
+  65  D=['10000', '00010']  D'=['10000', '00010']
+  65  D=['10000', '00100']  D'=['10000', '00100']
+  5  D=['11100', '11001']  D'=['00100', '00001']

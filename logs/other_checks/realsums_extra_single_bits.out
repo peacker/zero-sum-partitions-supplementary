@@ -1,0 +1,2 @@
+W = 24 set + 2 extra bits: D = 27, output sum weights of 2 random cells: [0, 0] [211s]
+control: W = 11 set + 2 extra bits: D = 27, output sum weights of 2 random cells: [821, 803] [194s]

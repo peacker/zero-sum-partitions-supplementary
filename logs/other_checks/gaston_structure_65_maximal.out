@@ -1,0 +1,4 @@
+Gaston[8], structure with 65 free bits (rounds 0 and 1 affine)
+  S (input of round 1): columns by rank of their 5 linear parts {2: 64}; varying rows {(0, 2): 64}
+  chi input of round 1: columns by rank of their 5 linear parts {2: 64}; varying rows {(0, 2): 64}
+  every column 2-dimensional at both levels: True -> MAXIMAL: no direction can be added, even with the exact chi condition

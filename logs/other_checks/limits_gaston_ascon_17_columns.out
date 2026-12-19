@@ -1,0 +1,10 @@
+ok    Ascon-p[12]: 15 official vectors
+ok    Gaston: 3 official vectors (ePrint 2023/799, Table 7)
+ok    Xoodoo: 4 reference vectors (12 and 6 rounds)
+Ascon S-box quadratic pairs (word indices): [(0, 1), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (3, 4)]
+ok    Gaston chi: 300 random sets of 17 full columns (D = 85), best score D - nu/2 max 42.5, min 42.5 (paper: never above D/2 = 42.5; 12 rounds need > 64)
+ok    Ascon (A) ANF pairs: 300 random sets of 17 full columns (D = 85), best score D - nu/2 max 42.5, min 42.5 (paper: never above D/2 = 42.5; 12 rounds need > 64)
+ok    Ascon (B) chi after A_in: 300 random sets of 17 full columns (D = 85), best score D - nu/2 max 42.5, min 42.5 (paper: never above D/2 = 42.5; 12 rounds need > 64)
+time 35.3 s
+
+0 failure(s)

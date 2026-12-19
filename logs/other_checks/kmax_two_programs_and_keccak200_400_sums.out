@@ -1,0 +1,28 @@
+=== [time] [M1] second program (lightenum), Gaston (L^-1 from the second implementation's own Gaston): expected 108 sets F with one light vector, none with two
+
+real	1m45.534s
+user	3m28.286s
+sys	0m0.482s
+=== [time] [M2] second program (lightenum), Ascon-p: expected kmax(g,6) curve equal to the stored one, 144 sets F reach 5, none 6
+kmax(g=15, f=6) = 5   witness F={0,1,25,39,45,59}
+histogram of max_G k(G,F) at |G| <= 15 over F:  k=0: 184356  k=1: 4331118  k=2: 2210058  k=3: 291051  k=4: 12120  k=5: 144
+
+real	2m38.880s
+user	5m12.297s
+sys	0m2.675s
+=== [time] [M3] main program kmax_check (Ascon-p, Gosper enumeration of all F): expected kmax(15,6) = 5
+f=6 g<=15 thr=5: 7028847 sets F, 888417 needed the exact DFS; max k found among them = 5  G=[0,1,9,13,14,17,18,19,20,27,28,36,39,46,56,] F=[0,7,14,17,19,20,]
+=> kmax(15,6) = 5
+same as the stored log
+=== [time] [M4] main program gproof (Gaston, all F, TH = 15): expected 108 F with one light vector, none with two
+DFS nodes 76955909802, members 315993528, candidates 360
+max dim(image inside U) = 2 at F={0,1,2,3,29,44}; max kernel dim = 1 at F={0,1,4,9,15,61}
+=> kmax_Gaston(15,6) <= 1
+same as the stored log
+=== [time] [M5] real sums of Corollary 9 on Keccak-f[200] and Keccak-f[400] (~1 hour)
+0
+Keccak-f[400] claim (count only): |R_b| = 1 (dim B_b = 5 <= 9), |R_f| = 4, D = 25; count W_b = 11.67 (> 9: True); W*(R_f) = 10.0 (> 4: True); non-zero bits (input, output) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Keccak-f[400] control: count below 9: |R_b| = 1 (dim B_b = 5 <= 9), |R_f| = 2, D = 15; count W_b = 8.33 (> 9: False); W*(R_f) = 5.0 (> 4: True); non-zero bits (input, output) on 3 cosets: [(212, 0), (186, 0), (208, 0)]
+Keccak-f[400] control: no full row (count D/3): |R_b| = 0 (dim B_b = 0 <= 9), |R_f| = 3, D = 15; count W_b = 5.00 (> 9: False); W*(R_f) = 7.5 (> 4: True); non-zero bits (input, output) on 3 cosets: [(188, 0), (189, 0), (194, 0)]
+same as the stored log
+=== [time] done

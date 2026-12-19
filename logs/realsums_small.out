@@ -1,0 +1,129 @@
+realsums.py: 62 experiments (smallest first)
+XOODOO-8R-struct-D8: Xoodoo, 8 rounds, 2^8 points per coset, control: the same with D = 8
+    non-zero bits (input sum, output sum) per coset: [(214, 48), (198, 121), (192, 121)]   [0.1 s]   -> control informative (non-zero sum)
+GASTON-7R-P-10-linecells-control-D9: Gaston, 7 rounds, 2^9 points per coset, control: the first 9 directions of GASTON-7R-P-10-linecells: D = 9 = 3^(m-1): backward bound not exceeded
+    non-zero bits (input sum, output sum) per coset: [(165, 0), (172, 0), (148, 0)]   [0.1 s]   -> control informative (non-zero sum)
+TEST-GASTON-linecell_ctrl_R7_D9: Gaston, 7 rounds, 2^9 points per coset, control: 9 directions of U_l (backward bound 9 not exceeded)
+    non-zero bits (input sum, output sum) per coset: [(156, 0), (159, 0), (145, 0)]   [0.1 s]   -> control informative (non-zero sum)
+PROP4-XOODOO-8R-17: Xoodoo, 8 rounds, 2^9 points per coset, control: Proposition 3 at 8 rounds, m = 4, |G| = 2, |F| = 1, D = 9: W_b = 7 1/2 vs 8, W_f = 6 vs 8
+    non-zero bits (input sum, output sum) per coset: [(183, 36), (200, 44), (193, 13)]   [0.1 s]   -> control informative (non-zero sum)
+XOODOO-8R-struct-D9: Xoodoo, 8 rounds, 2^9 points per coset, claim: Proposition 19 mechanism: 9 directions of the 75-bit structure at the input of round 4 of Xoodoo[8] (3 + 3 rounds of degree 8 < 9 around the two affine rounds)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.1 s]   -> PASS (all predicted sums are 0)
+GASTON-7R-P-10-linecells: Gaston, 7 rounds, 2^10 points per coset, claim: the cell file GASTON-7R-P-10-linecells itself, 3 random cosets (constants: the designers' for the first, random for the others)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.1 s]   -> PASS (all predicted sums are 0)
+ASCON-7R-P-10-linecells: Ascon-p, 7 rounds, 2^10 points per coset, claim: the cell file ASCON-7R-P-10-linecells itself, 3 random cosets (constants: the designers' for the first, random for the others)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.1 s]   -> PASS (all predicted sums are 0)
+PROP4-ASCON-7R-02: Ascon-p, 7 rounds, 2^10 points per coset, control: Proposition 3 at 7 rounds, m = 3, |G| = 1, |F| = 1, D = 10: W_b = 6 2/3 vs 9, W_f = 7 1/2 vs 8
+    non-zero bits (input sum, output sum) per coset: [(166, 3), (158, 3), (162, 3)]   [0.0 s]   -> control informative (non-zero sum)
+PROP4-ASCON-7R-03: Ascon-p, 7 rounds, 2^10 points per coset, control: Proposition 3 at 7 rounds, m = 3, |G| = 2, |F| = 0, D = 10: W_b = 10 vs 9, W_f = 5 vs 8
+    non-zero bits (input sum, output sum) per coset: [(0, 154), (0, 177), (0, 152)]   [0.0 s]   -> control informative (non-zero sum)
+PROP4-GASTON-7R-10: Gaston, 7 rounds, 2^10 points per coset, control: Proposition 3 at 7 rounds, m = 3, |G| = 1, |F| = 1, D = 10: W_b = 6 2/3 vs 9, W_f = 7 1/2 vs 8
+    non-zero bits (input sum, output sum) per coset: [(155, 156), (154, 159), (152, 150)]   [0.1 s]   -> control informative (non-zero sum)
+PROP4-GASTON-7R-11: Gaston, 7 rounds, 2^10 points per coset, control: Proposition 3 at 7 rounds, m = 3, |G| = 2, |F| = 0, D = 10: W_b = 10 vs 9, W_f = 5 vs 8
+    non-zero bits (input sum, output sum) per coset: [(0, 154), (0, 177), (0, 172)]   [0.1 s]   -> control informative (non-zero sum)
+PROP4-XOODOO-8R-15: Xoodoo, 8 rounds, 2^11 points per coset, claim: Proposition 3 at 8 rounds, m = 4, |G| = 2, |F| = 2, D = 11: W_b = 8 1/2 vs 8, W_f = 8 1/2 vs 8
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.1 s]   -> PASS (all predicted sums are 0)
+W82-ASCON-7R-control-D11: Ascon-p, 7 rounds, 2^11 points per coset, control: Proposition 8 on columns (split 2+2+3), 1 full column and 6 bits of word 0 at the S-box output of round 2: 6 single bits: D = 11, W = 8 = 2^3
+    non-zero bits (input sum, output sum) per coset: [(0, 13), (0, 9), (0, 6)]   [0.0 s]   -> control informative (non-zero sum)
+TEST-ASCON-fwd7_D12: Ascon-p, 7 rounds, 2^12 points per coset, control: 12 directions of V_0: the degree bound 12 is not exceeded
+    sum vectors equal to the sums of the C program (stored in the file): input yes, output yes
+    non-zero bits (input sum, output sum) per coset: [(None, 69)]   [0.0 s]   -> control informative (non-zero sum)
+PROP4-XOODOO-8R-16: Xoodoo, 8 rounds, 2^12 points per coset, claim: Proposition 3 at 8 rounds, m = 4, |G| = 2, |F| = 2, D = 12: W_b = 9 vs 8, W_f = 9 vs 8
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.2 s]   -> PASS (all predicted sums are 0)
+PROP4-XOODOO-8R-18: Xoodoo, 8 rounds, 2^12 points per coset, control: Proposition 3 at 8 rounds, m = 4, |G| = 1, |F| = 3, D = 12: W_b = 7 1/2 vs 8, W_f = 10 1/2 vs 8
+    non-zero bits (input sum, output sum) per coset: [(189, 0), (194, 0), (197, 0)]   [0.2 s]   -> control informative (non-zero sum)
+W82-ASCON-7R-claim: Ascon-p, 7 rounds, 2^12 points per coset, claim: Proposition 8 on columns (split 2+2+3), 1 full column and 7 bits of word 0 at the S-box output of round 2: D = 12 > 3^2, W = 12 - 3 = 9 > 2^3 (D/2 = 6 and the plain bound 2^4 = 16 do not suffice)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.0 s]   -> PASS (all predicted sums are 0)
+ASCON-7R-F-13: Ascon-p, 7 rounds, 2^13 points per coset, claim: Corollary 18(ii): the cell file, output after 7 rounds
+    non-zero bits (input sum, output sum) per coset: [(None, 0)]   [0.0 s]   -> PASS (all predicted sums are 0)
+TEST-ASCON-fwd7_D13: Ascon-p, 7 rounds, 2^13 points per coset, claim: the set of ASCON-7R-F-13 (same base and directions)
+    sum vectors equal to the sums of the C program (stored in the file): input yes, output yes
+    non-zero bits (input sum, output sum) per coset: [(None, 0)]   [0.0 s]   -> PASS (all predicted sums are 0)
+TEST-ASCON-fwd7_D13_ctrl: Ascon-p, 7 rounds, 2^13 points per coset, control: 13 directions of X_64, one of them outside V_0
+    sum vectors equal to the sums of the C program (stored in the file): input yes, output yes
+    non-zero bits (input sum, output sum) per coset: [(None, 159)]   [0.0 s]   -> control informative (non-zero sum)
+TEST-GASTON-radical_cell_7R_D14: Gaston, 7 rounds, 2^14 points per coset, claim: weighted lines at 7 rounds (j = 2): D = 14 > 9, D + dim U_1 = 14 + 3 = 17 > 16
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.1 s]   -> PASS (all predicted sums are 0)
+ASCON-rule-7R-m2-D14: Ascon-p, 7 rounds, 2^14 points per coset, control: the same with D = 14 (forward bound 14)
+    non-zero bits (input sum, output sum) per coset: [(None, 98), (None, 86), (None, 93)]   [0.0 s]   -> control informative (non-zero sum)
+GASTON-7R-P-15-knownmethods: Gaston, 7 rounds, 2^15 points per coset, claim: the cell file GASTON-7R-P-15-knownmethods itself, 3 random cosets (constants: the designers' for the first, random for the others)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.2 s]   -> PASS (all predicted sums are 0)
+GASTON-7R-P-15-prop4: Gaston, 7 rounds, 2^15 points per coset, claim: the cell file GASTON-7R-P-15-prop4 itself, 3 random cosets (constants: the designers' for the first, random for the others)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.2 s]   -> PASS (all predicted sums are 0)
+TEST-KECCAK200-twofree-7R-2: Keccak-f[200], 7 rounds, 2^15 points per coset, control: Corollary 9 at 7 rounds (t = 2, r = 2): R_b = [(0, 0)], R_f = [(1, 3), (2, 5)], D = 15; dim B_b = 5 <= bwd(2) = 9, so only the count W_b = 8 1/3 <= 9 can predict zero input sums; W*(R_f) = 5 > 4
+    non-zero bits (input sum, output sum) per coset: [(101, 0), (101, 0), (89, 0)]   [0.0 s]   -> control informative (non-zero sum)
+TEST-KECCAK200-twofree-7R-3: Keccak-f[200], 7 rounds, 2^15 points per coset, control: Corollary 9 at 7 rounds (t = 2, r = 2): R_b = [], R_f = [(1, 3), (2, 5), (4, 1)], D = 15; dim B_b = 0 <= bwd(2) = 9, so only the count W_b = 5 <= 9 can predict zero input sums; W*(R_f) = 7 1/2 > 4
+    non-zero bits (input sum, output sum) per coset: [(112, 0), (105, 0), (111, 0)]   [0.0 s]   -> control informative (non-zero sum)
+TEST-KECCAK400-twofree-7R-2: Keccak-f[400], 7 rounds, 2^15 points per coset, control: Corollary 9 at 7 rounds (t = 2, r = 2): R_b = [(0, 0)], R_f = [(1, 3), (2, 5)], D = 15; dim B_b = 5 <= bwd(2) = 9, so only the count W_b = 8 1/3 <= 9 can predict zero input sums; W*(R_f) = 5 > 4
+    non-zero bits (input sum, output sum) per coset: [(221, 0), (191, 0), (188, 0)]   [0.1 s]   -> control informative (non-zero sum)
+TEST-KECCAK400-twofree-7R-3: Keccak-f[400], 7 rounds, 2^15 points per coset, control: Corollary 9 at 7 rounds (t = 2, r = 2): R_b = [], R_f = [(1, 3), (2, 5), (4, 1)], D = 15; dim B_b = 0 <= bwd(2) = 9, so only the count W_b = 5 <= 9 can predict zero input sums; W*(R_f) = 7 1/2 > 4
+    non-zero bits (input sum, output sum) per coset: [(210, 0), (204, 0), (207, 0)]   [0.1 s]   -> control informative (non-zero sum)
+ASCON-rule-7R-m2-D15: Ascon-p, 7 rounds, 2^15 points per coset, claim: Proposition 12 rule, cells at the S-box input of round 2 (backward bound 6, forward 14), 3 random cells
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.1 s]   -> PASS (all predicted sums are 0)
+ASCON-rule-7R-m2-D15-01100: Ascon-p, 7 rounds, 2^15 points per coset, control: direction 01100 in every column, D = 15 (its forward bound is 15)
+    non-zero bits (input sum, output sum) per coset: [(None, 87), (None, 95), (None, 86)]   [0.0 s]   -> control informative (non-zero sum)
+PROP4-ASCON-7R-00: Ascon-p, 7 rounds, 2^15 points per coset, claim: Proposition 3 at 7 rounds, m = 3, |G| = 2, |F| = 1, D = 15: W_b = 11 2/3 vs 9, W_f = 10 vs 8
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.1 s]   -> PASS (all predicted sums are 0)
+PROP4-ASCON-7R-01: Ascon-p, 7 rounds, 2^15 points per coset, claim: Proposition 3 at 7 rounds, m = 3, |G| = 2, |F| = 1, D = 15: W_b = 11 2/3 vs 9, W_f = 10 vs 8
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.1 s]   -> PASS (all predicted sums are 0)
+PROP4-ASCON-7R-04: Ascon-p, 7 rounds, 2^15 points per coset, control: Proposition 3 at 7 rounds, m = 3, |G| = 1, |F| = 2, D = 15: W_b = 8 1/3 vs 9, W_f = 12 1/2 vs 8
+    non-zero bits (input sum, output sum) per coset: [(161, 0), (157, 0), (155, 0)]   [0.1 s]   -> control informative (non-zero sum)
+PROP4-ASCON-8R-06: Ascon-p, 8 rounds, 2^15 points per coset, control: Proposition 3 at 8 rounds, m = 3, |G| = 1, |F| = 2, D = 15: W_b = 8 1/3 vs 9, W_f = 12 1/2 vs 16
+    non-zero bits (input sum, output sum) per coset: [(162, 143), (150, 163), (157, 163)]   [0.1 s]   -> control informative (non-zero sum)
+PROP4-GASTON-7R-08: Gaston, 7 rounds, 2^15 points per coset, claim: Proposition 3 at 7 rounds, m = 3, |G| = 2, |F| = 1, D = 15: W_b = 11 2/3 vs 9, W_f = 10 vs 8
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.2 s]   -> PASS (all predicted sums are 0)
+PROP4-GASTON-7R-09: Gaston, 7 rounds, 2^15 points per coset, claim: Proposition 3 at 7 rounds, m = 3, |G| = 2, |F| = 1, D = 15: W_b = 11 2/3 vs 9, W_f = 10 vs 8
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.2 s]   -> PASS (all predicted sums are 0)
+PROP4-GASTON-7R-12: Gaston, 7 rounds, 2^15 points per coset, control: Proposition 3 at 7 rounds, m = 3, |G| = 1, |F| = 2, D = 15: W_b = 8 1/3 vs 9, W_f = 12 1/2 vs 8
+    non-zero bits (input sum, output sum) per coset: [(161, 0), (160, 0), (157, 0)]   [0.2 s]   -> control informative (non-zero sum)
+PROP4-GASTON-8R-14: Gaston, 8 rounds, 2^15 points per coset, control: Proposition 3 at 8 rounds, m = 3, |G| = 1, |F| = 2, D = 15: W_b = 8 1/3 vs 9, W_f = 12 1/2 vs 16
+    non-zero bits (input sum, output sum) per coset: [(163, 154), (162, 164), (164, 172)]   [0.2 s]   -> control informative (non-zero sum)
+PROP4-XOODOO-9R-20: Xoodoo, 9 rounds, 2^15 points per coset, control: Proposition 3 at 9 rounds, m = 4, |G| = 1, |F| = 4, D = 15: W_b = 9 vs 8, W_f = 13 1/2 vs 16
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.2 s]   -> control NOT informative (sum 0; the bound is sufficient, not necessary)
+REMARK1-ASCON-7R-claim: Ascon-p, 7 rounds, 2^15 points per coset, claim: Remark 1 at 7 rounds: 10 single bits at T (plain 10 > 9), 5 unit vectors at X; s = 5, W_f per S-box = 10 vs 8 (closed form 7 1/2)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.1 s]   -> PASS (all predicted sums are 0)
+REMARK1-ASCON-7R-control: Ascon-p, 7 rounds, 2^15 points per coset, control: Remark 1 at 7 rounds: 10 single bits at T (plain 10 > 9), 5 unit vectors at X; s = 0, W_f per S-box = 7 1/2 vs 8 (closed form 7 1/2)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.1 s]   -> control NOT informative (sum 0; the bound is sufficient, not necessary)
+GASTON-8R-P-17-linecells-control-D16: Gaston, 8 rounds, 2^16 points per coset, control: the first 16 directions of GASTON-8R-P-17-linecells: D = 16 = 2^(R-m-1): forward bound not exceeded
+    non-zero bits (input sum, output sum) per coset: [(0, 159), (0, 164), (0, 164)]   [0.2 s]   -> control informative (non-zero sum)
+TEST-GASTON-linecell_ctrl_R8_D16: Gaston, 8 rounds, 2^16 points per coset, control: 16 directions of U_l (forward bound 16 not exceeded)
+    non-zero bits (input sum, output sum) per coset: [(0, 162), (0, 163), (0, 159)]   [0.2 s]   -> control informative (non-zero sum)
+GASTON-8R-P-17-linecells: Gaston, 8 rounds, 2^17 points per coset, claim: the cell file GASTON-8R-P-17-linecells itself, 3 random cosets (constants: the designers' for the first, random for the others)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.4 s]   -> PASS (all predicted sums are 0)
+ASCON-8R-P-17-linecells: Ascon-p, 8 rounds, 2^17 points per coset, claim: the cell file ASCON-8R-P-17-linecells itself, 3 random cosets (constants: the designers' for the first, random for the others)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.1 s]   -> PASS (all predicted sums are 0)
+ASCON-7R-F-17-X64: Ascon-p, 7 rounds, 2^17 points per coset, claim: the baseline on X_64 (17 directions)
+    non-zero bits (input sum, output sum) per coset: [(None, 0)]   [0.0 s]   -> PASS (all predicted sums are 0)
+TEST-GASTON-mixed_R8_rows13_D17_D1_2: Gaston, 8 rounds, 2^17 points per coset, claim: mixed weights at 8 rounds: D = 17, D_1 = 2, D + D_1 = 19 > 18
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.4 s]   -> PASS (all predicted sums are 0)
+TEST-GASTON-mixed_ctrl_R8_D17_D1_0: Gaston, 8 rounds, 2^17 points per coset, control: D = 17 with D_1 = 0: D + D_1 = 17 < 18
+    non-zero bits (input sum, output sum) per coset: [(165, 0), (140, 0), (162, 0)]   [0.4 s]   -> control informative (non-zero sum)
+XOODOO-10R-struct-D17: Xoodoo, 10 rounds, 2^17 points per coset, claim: Proposition 19 mechanism: 17 directions at the input of round 5 of Xoodoo[10] (4 + 4 rounds of degree 16 < 17)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.7 s]   -> PASS (all predicted sums are 0)
+GASTON-8R-P-19-structurecells-control-D18: Gaston, 8 rounds, 2^18 points per coset, control: the first 18 directions of GASTON-8R-P-19-structurecells: D = 18 = 2*3^(m-1): backward bound not exceeded
+    non-zero bits (input sum, output sum) per coset: [(174, 0), (173, 0), (162, 0)]   [0.8 s]   -> control informative (non-zero sum)
+ASCON-rule-7R-m3-D18: Ascon-p, 7 rounds, 2^18 points per coset, control: the same with D = 18 (backward bound 18)
+    non-zero bits (input sum, output sum) per coset: [(156, None), (166, None), (147, None)]   [0.3 s]   -> control informative (non-zero sum)
+PROP4-XOODOO-9R-19: Xoodoo, 9 rounds, 2^18 points per coset, claim: Proposition 3 at 9 rounds, m = 4, |G| = 1, |F| = 5, D = 18: W_b = 10 1/2 vs 8, W_f = 16 1/2 vs 16
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [1.1 s]   -> PASS (all predicted sums are 0)
+PROP4-XOODOO-10R-22: Xoodoo, 10 rounds, 2^18 points per coset, control: Proposition 3 at 10 rounds, m = 5, |G| = 3, |F| = 3, D = 18: W_b = 13 1/2 vs 16, W_f = 13 1/2 vs 16
+    non-zero bits (input sum, output sum) per coset: [(181, 173), (182, 208), (191, 195)]   [1.3 s]   -> control informative (non-zero sum)
+GASTON-8R-P-19-structurecells: Gaston, 8 rounds, 2^19 points per coset, claim: the cell file GASTON-8R-P-19-structurecells itself, 3 random cosets (constants: the designers' for the first, random for the others)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [1.7 s]   -> PASS (all predicted sums are 0)
+ASCON-rule-7R-m3-D19: Ascon-p, 7 rounds, 2^19 points per coset, claim: Proposition 12 rule, cells at the S-box input of round 3 (backward bound 18, forward 7), input sums
+    non-zero bits (input sum, output sum) per coset: [(0, None), (0, None), (0, None)]   [0.7 s]   -> PASS (all predicted sums are 0)
+W82-ASCON-8R-control-D19: Ascon-p, 8 rounds, 2^19 points per coset, control: Proposition 8 on columns (split 2+2+4), 1 full column and 14 bits of word 0 at the S-box output of round 2: 14 single bits: D = 19, W = 16 = 2^4
+    non-zero bits (input sum, output sum) per coset: [(0, 179), (0, 161), (0, 166)]   [0.6 s]   -> control informative (non-zero sum)
+GASTON-8R-P-20-prop4: Gaston, 8 rounds, 2^20 points per coset, claim: the cell file GASTON-8R-P-20-prop4 itself, 3 random cosets (constants: the designers' for the first, random for the others)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [2.9 s]   -> PASS (all predicted sums are 0)
+TEST-KECCAK200-twofree-7R-0: Keccak-f[200], 7 rounds, 2^20 points per coset, claim: Corollary 9 at 7 rounds (t = 2, r = 2): R_b = [(0, 0)], R_f = [(1, 3), (2, 5), (4, 1)], D = 20; dim B_b = 5 <= bwd(2) = 9, so only the count W_b = 10 > 9 can predict zero input sums; W*(R_f) = 7 1/2 > 4
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [0.6 s]   -> PASS (all predicted sums are 0)
+TEST-KECCAK400-twofree-7R-0: Keccak-f[400], 7 rounds, 2^20 points per coset, claim: Corollary 9 at 7 rounds (t = 2, r = 2): R_b = [(0, 0)], R_f = [(1, 3), (2, 5), (4, 1)], D = 20; dim B_b = 5 <= bwd(2) = 9, so only the count W_b = 10 > 9 can predict zero input sums; W*(R_f) = 7 1/2 > 4
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [1.0 s]   -> PASS (all predicted sums are 0)
+PROP4-ASCON-8R-05: Ascon-p, 8 rounds, 2^20 points per coset, claim: Proposition 3 at 8 rounds, m = 3, |G| = 1, |F| = 3, D = 20: W_b = 10 vs 9, W_f = 17 1/2 vs 16
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [1.2 s]   -> PASS (all predicted sums are 0)
+PROP4-GASTON-8R-13: Gaston, 8 rounds, 2^20 points per coset, claim: Proposition 3 at 8 rounds, m = 3, |G| = 1, |F| = 3, D = 20: W_b = 10 vs 9, W_f = 17 1/2 vs 16
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [2.9 s]   -> PASS (all predicted sums are 0)
+W82-ASCON-8R-claim: Ascon-p, 8 rounds, 2^20 points per coset, claim: Proposition 8 on columns (split 2+2+4), 1 full column and 15 bits of word 0 at the S-box output of round 2: D = 20 > 3^2, W = 20 - 3 = 17 > 2^4
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [1.1 s]   -> PASS (all predicted sums are 0)
+SUMMARY: 62 of 62 experiments as predicted (claims: all predicted sums 0); total 22 s

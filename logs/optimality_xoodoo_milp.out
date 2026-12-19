@@ -1,0 +1,4 @@
+ok   footprints agree with the Xoodoo of check.py on all 384 unit vectors
+model: 768 binary variables (384 single bits, 384 pairs), 256 constraints
+atoms chosen: 64 (optimal; bound 64.0)
+time: 3 s

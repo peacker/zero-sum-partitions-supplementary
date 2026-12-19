@@ -1,0 +1,77 @@
+Logs of other checks, run with our own programs. They document checks that verify.py does not repeat: second
+implementations, C programs, MILP, exhaustive searches, and sums too large for Python.
+Inside these logs, labels and file names were replaced by the numbering of the paper and the names in cells/, and
+lines on further cells that the paper does not use were removed. No result was changed.
+
+Second and third implementations (Appendix E)
+  independent_checks_all_cells.out            every Keccak-f cell by a second implementation (own Keccak-f, validated
+                                              on SHA3), W* by a third one (own matroid intersection), the cells of
+                                              Ascon-p, Gaston and Xoodoo by two implementations, Proposition 5 by brute
+                                              force on small instances, the weight 851 of Proposition 11
+  keccak1600_12R_13R_implementation1.out      the 12- and 13-round cells of Keccak-f[1600], first implementation
+  keccak1600_12R_13R_implementation2.out      the same, second implementation
+  keccak1600_12R_13R_wstar_implementation3.out  the same, W* by the third implementation
+  ascon_12R_82_independent_check.out          the cell of 2^82 (Section 6.2), second implementation of Ascon-p
+  ascon_12R_82_independent_sums_large.out     its mechanism at 9 rounds, 2^28 points, with a control
+  known_methods_keccak_635_379.out            the cells 2^635 and 2^379 of known methods (Table 1)
+  known_methods_cells_ascon_gaston_xoodoo.out the cells of known methods of Ascon-p, Gaston and Xoodoo (Table 1)
+  known_methods_closed_form.out               the values of Section 8.1 by two minimisations
+  known_methods_realsums.out                  real sums of cells of known methods at 7 and 8 rounds
+  ascon_88_139_remark1.out                    the cells 2^88 and 2^139 of Ascon-p with Remark 1 (Section 6.2)
+
+Real sums (Appendix E)
+  realsums_corollary9_keccak200_400.out       Corollary 9 on Keccak-f[200] and Keccak-f[400], with controls
+  realsums_theorem10_mechanism.out            the mechanism of Theorem 10 on Keccak-f[1600] at 8 rounds, with controls
+  realsums_theorem10_mechanism_tight.out      the same at the score 16 1/2 exactly, controls at 16
+  realsums_prop7_prop8_mechanisms.out         Propositions 7 and 8 on Keccak-f[1600] at 7 and 8 rounds, with controls
+  realsums_prop8_controls.out                 controls of Proposition 8 (random dense spaces)
+  realsums_extra_single_bits.out              cells with up to three further single bits
+  ascon_gaston_realsums_remark1.out           Remark 1 at 7 and 8 rounds, with controls
+  ascon_structure_and_line_cells_realsums.out structure cells and line cells of Ascon-p at 7 and 8 rounds
+  ascon_realsums_11R_C.out                    C program: the sets of Corollary 18(i) over 11 rounds, with controls
+  ascon_realsums_io12_C.out                   C program: subsets of the set of Proposition 17
+  ascon_realsums_fwd7_C.out                   C program: Corollary 18(ii), 7 rounds
+  ascon_realsums_fwd8_C.out                   C program: Corollary 18(ii), 8 rounds
+  gaston_9R_2p32_realsum.out                  Proposition 20, 9 rounds: one cell of 2^32 points, sums 0
+
+Ascon-p (Sections 6.2 and 6.3, Appendix C). The k_max programs are in ../../optimality/, their outputs in
+../optimality_*.out
+  kmax_ascon_program1.out                     k_max(15, 6) = 5, first exhaustive program
+  kmax_ascon_program2.out                     the same, second independent program
+  kmax_gaston_program1.out                    k_max(15, 6) <= 1 for Gaston, first exhaustive program
+  kmax_gaston_program2.out                    the same, second independent program
+  kmax_two_programs_and_keccak200_400_sums.out  both k_max results together, and the sums of Corollary 9
+  ascon_prop17_cor18_checks.out               Proposition 17 and Corollary 18: ranks, affine rounds, word degrees,
+                                              real sums over 11 rounds (2^28 points)
+  ascon_cor18_forward_checks.out              Corollary 18(ii) at 7 and 8 rounds
+  ascon_single_set_direction_scan.out         Appendix C: of the 211 pairs of directions, 86 admit the backward
+                                              affine round; smallest zero-sum sets at 5 rounds
+  ascon_remark3_ruzhentsev_sets.out           Remark 3: three 11-round cells of [Ruz25] (2^35 points) with non-zero sums
+  ascon_remark3_degree_checks.out             Remark 3: non-zero sums that bound the degrees from below
+  ascon_remark3_both_constants.out            Remark 3: the same with the constants of Ascon-p[12]
+
+Xoodoo (Sections 7.1 and 7.2)
+  xoodoo_16R_overlap_basis.out                the 16-round cell: the overlap of rank 38
+  xoodoo_16R_overlap_search.out               local search on the overlap of two sets of 33 columns: best 38
+  xoodoo_16R_overlap_search_lower_bound.out   local search on a lower bound of the overlap: 38 (33 + 33 columns)
+  xoodoo_pairs_model_milp.out                 64 free bits are optimal in the pairs model (MILP, program in
+                                              ../../optimality/xoodoo_milp/)
+  xoodoo_pairs_model_milp_sym.out             the same with rotation-invariant pairs
+  xoodoo_structures_and_14R_checks.out        Section 7.2 and Proposition 19: exact checks, real sums at reduced rounds
+
+Gaston (Section 8)
+  gaston_prop20_checks.out                    Proposition 20: line cells and weighted lines, checks and real sums
+  gaston_structures_uniform.out               Section 8.2: the 600 column-uniform choices give at most 65
+  gaston_structures_period2.out               Section 8.2: period 2 (exact)
+  gaston_structures_period4.out               Section 8.2: period 4 (exact)
+  gaston_structures_period8.out               Section 8.2: period 8 (exact), no choice reaches 66
+  gaston_structure_67a.out                    Section 8.2: the 67-bit structure (exact)
+  gaston_structure_67b.out                    Section 8.2: a second 67-bit structure (exact)
+  gaston_structure_65_maximal.out             Section 8.2: the 65-bit structure is maximal
+
+Limits (Appendix F)
+  limits_gaston_ascon_17_columns.out          300 sets of 17 full columns of Gaston and Ascon-p: best score never
+                                              above D/2
+  limits_keccak_backward_weights.out          weight 0 on the column parities of theta^-1: count above D/3 on 24 to
+                                              60 full rows
+  limits_keccak_backward_weights_large.out    the same on 140 and 146 full rows: count below D/3

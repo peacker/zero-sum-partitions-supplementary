@@ -1,0 +1,22 @@
+=== test_realsum: Keccak-f[1600], 8 rounds = 2 inverse | free chi_2^-1 | weighted round 3 | 4 rounds; cells at the chi_2 output; 3 claim sets, 3 controls (3334 draws)
+claim set: full rows [(1, 0), (2, 1), (3, 2), (4, 0)], singles = column x0=0, z0=6, rows y=[2, 3]: dim Bb = 22 > 9, W*(Bb) = 16.5 > 16 (plain bounds: backward 27, forward 32, count D/2 = 11.0)
+  claim cell 0: input weight 0, output weight 0  <-- both ZERO
+  claim cell 1: input weight 0, output weight 0  <-- both ZERO
+  claim cell 2: input weight 0, output weight 0  <-- both ZERO
+control: same rows, 2 scattered singles, dim 22, W* = 16.0 <= 16 (no claim)
+  control cell 0: input weight 0, output weight 805
+  control cell 1: input weight 0, output weight 752
+claim set: full rows [(0, 1), (2, 0), (2, 1), (4, 2)], singles = column x0=3, z0=30, rows y=[0, 2]: dim Bb = 22 > 9, W*(Bb) = 16.5 > 16 (plain bounds: backward 27, forward 32, count D/2 = 11.0)
+  claim cell 0: input weight 0, output weight 0  <-- both ZERO
+  claim cell 1: input weight 0, output weight 0  <-- both ZERO
+  claim cell 2: input weight 0, output weight 0  <-- both ZERO
+control: same rows, 2 scattered singles, dim 22, W* = 16.0 <= 16 (no claim)
+  control cell 0: input weight 0, output weight 813
+  control cell 1: input weight 0, output weight 774
+claim set: full rows [(0, 1), (1, 0), (4, 1), (4, 2)], singles = column x0=0, z0=7, rows y=[0, 2]: dim Bb = 22 > 9, W*(Bb) = 16.5 > 16 (plain bounds: backward 27, forward 32, count D/2 = 11.0)
+  claim cell 0: input weight 0, output weight 0  <-- both ZERO
+  claim cell 1: input weight 0, output weight 0  <-- both ZERO
+  claim cell 2: input weight 0, output weight 0  <-- both ZERO
+control: same rows, 2 scattered singles, dim 22, W* = 16.0 <= 16 (no claim)
+  control cell 0: input weight 0, output weight 789
+  control cell 1: input weight 0, output weight 832

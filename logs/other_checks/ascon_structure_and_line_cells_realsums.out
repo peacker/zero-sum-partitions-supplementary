@@ -1,0 +1,39 @@
+Ascon-p[8], cell at S-box output of round 2, words {0,2}, D=19 (needs > 18): input sum weight 0, output sum weight 0; consistent: True
+Ascon-p[8], cell at S-box output of round 2, words {0,2}, D=19 (needs > 18): input sum weight 0, output sum weight 0; consistent: True
+Ascon-p[8], cell at S-box output of round 2, words {0,2}, D=19 (needs > 18): input sum weight 0, output sum weight 0; consistent: True
+Ascon-p[8], cell at S-box output of round 2, words {2,4}, D=19 (needs > 18): input sum weight 0, output sum weight 0; consistent: True
+Ascon-p[8], cell at S-box output of round 2, words {2,4}, D=19 (needs > 18): input sum weight 0, output sum weight 0; consistent: True
+Ascon-p[8], cell at S-box output of round 2, words {0,2}, D=18 (needs > 18): input sum weight 144, output sum weight 0; consistent: True
+Ascon-p[8], cell at S-box output of round 2, words {0,2}, D=18 (needs > 18): input sum weight 161, output sum weight 0; consistent: True
+Ascon-p[8], cell at S-box output of round 2, words {0,2}, D=18 (needs > 18): input sum weight 169, output sum weight 0; consistent: True
+Ascon-p[8], cell at S-box output of round 2, words {0,1}, D=19 (needs > 18): input sum weight 0, output sum weight 162; consistent: True
+Ascon-p[8], cell at S-box output of round 2, words {0,1}, D=19 (needs > 18): input sum weight 0, output sum weight 166; consistent: True
+Ascon-p[8], cell at S-box output of round 2, words {0,1}, D=19 (needs > 18): input sum weight 0, output sum weight 164; consistent: True
+Ascon-p[7] line cell (w0) at p_S output of round 2, D=10 (needs > 9): input sum weight 0, output sum weight 0
+Ascon-p[7] line cell (w2) at p_S output of round 2, D=10 (needs > 9): input sum weight 0, output sum weight 0
+Ascon-p[7] line cell (mix) at p_S output of round 2, D=10 (needs > 9): input sum weight 0, output sum weight 0
+Ascon-p[8] line cell (w0) at p_S output of round 2, D=17 (needs > 16): input sum weight 0, output sum weight 0
+Ascon-p[7] line cell (w0) at p_S output of round 2, D=9 (needs > 9): input sum weight 157, output sum weight 0
+Ascon-p[7] line cell (w0) at p_S output of round 2, D=9 (needs > 9): input sum weight 147, output sum weight 0
+Ascon-p[7] line cell (w0) at p_S output of round 2, D=9 (needs > 9): input sum weight 166, output sum weight 0
+Ascon-p[7] line cell (w01) at p_S output of round 2, D=10 (needs > 9): input sum weight 0, output sum weight 148
+Ascon-p[7] line cell (w01) at p_S output of round 2, D=10 (needs > 9): input sum weight 0, output sum weight 0
+Ascon-p[7] line cell (w01) at p_S output of round 2, D=10 (needs > 9): input sum weight 0, output sum weight 129
+Ascon-p[8] line cell (w0) at p_S output of round 2, D=16 (needs > 16): input sum weight 0, output sum weight 167
+Ascon-p[8] line cell (w0) at p_S output of round 2, D=16 (needs > 16): input sum weight 0, output sum weight 151
+Ascon-p[8] line cell (w0) at p_S output of round 2, D=16 (needs > 16): input sum weight 0, output sum weight 163
+tau-closed cell 0: input sum weight 0, output weight 150, asymmetric pairs 0
+tau-closed cell 1: input sum weight 0, output weight 150, asymmetric pairs 0
+tau-closed cell 2: input sum weight 0, output weight 150, asymmetric pairs 0
+output sums identical across cells: True
+control (lines not tau-paired): input weight 0, asymmetric pairs 82
+tau-closed cell 0: input sum weight 0, output weight 142, asymmetric pairs 0
+tau-closed cell 1: input sum weight 0, output weight 142, asymmetric pairs 0
+tau-closed cell 2: input sum weight 0, output weight 142, asymmetric pairs 0
+output sums identical across cells: True
+control (lines not tau-paired): input weight 0, asymmetric pairs 80
+tau-closed cell 0: input sum weight 0, output weight 140, asymmetric pairs 0
+tau-closed cell 1: input sum weight 0, output weight 140, asymmetric pairs 0
+tau-closed cell 2: input sum weight 0, output weight 140, asymmetric pairs 0
+output sums identical across cells: True
+control (lines not tau-paired): input weight 0, asymmetric pairs 82

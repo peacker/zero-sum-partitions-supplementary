@@ -1,0 +1,30 @@
+{
+ "id": "KECCAK200-twofree-7R-3",
+ "permutation": "Keccak-f[200]",
+ "rounds": 7,
+ "kind": "control",
+ "what": "Corollary 9 at 7 rounds (t = 2, r = 2): R_b = [], R_f = [(1, 3), (2, 5), (4, 1)], D = 15; dim B_b = 0 <= bwd(2) = 9, so only the count W_b = 5 <= 9 can predict zero input sums; W*(R_f) = 7 1/2 > 4",
+ "constants": "random",
+ "position": {
+  "where": "T",
+  "m": 3
+ },
+ "basis_hex": [
+  "2217537cda2217537cda2217537cda2217537cda2297537cda",
+  "17537cda2217537cda2217537cda2297537cda2217537cda22",
+  "a6f8b5442ea6f8b5442ea6f8b5442fa6f8b5442ea6f8b5442e",
+  "3e6d118ba93e6d11cba93e6d118ba93e6d118ba93e6d118ba9",
+  "6d11cba93e6d118ba93e6d118ba93e6d118ba93e6d118ba93e",
+  "8f5b44e26a8f5b44e26a8f5b44e26a8f5b44e26a8f5b44f26a",
+  "da2217537cda2217537cda2217537cda2297537cda2217537c",
+  "44e26a8f5b44e26a8f5b44f26a8f5b44e26a8f5b44e26a8f5b",
+  "c5d41fb688e5d41fb688c5d41fb688c5d41fb688c5d41fb688",
+  "35c7ad227935c7ad227135c7ad227135c7ad227135c7ad2271",
+  "ad227135c7ad227135c7ad227135c7ad227135c7ad227935c7",
+  "11b89ae3d611b89ae3d611b89ae3d611bc9ae3d611b89ae3d6",
+  "b89ae3d611b89ae3d611bc9ae3d611b89ae3d611b89ae3d611",
+  "a6f8b5442ea6f8b5442fa6f8b5442ea6f8b5442ea6f8b5442e",
+  "7cda2297537cda2217537cda2217537cda2217537cda221753"
+ ],
+ "expect_zero": "in"
+}

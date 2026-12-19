@@ -1,0 +1,3 @@
+VALID 12R: Ascon-p R = 12, m = 5: D = 88; plain dim B_b = 84 > 81: True; at X: |F| = 1, single-bit columns 36, other dims 47; W_f (per S-box) = 64.5 > 64: True   [closed form of Proposition 3: 46.5]
+VALID 13R: Ascon-p R = 13, m = 5: D = 139; plain dim B_b = 84 > 81: True; at X: |F| = 16, single-bit columns 39, other dims 20; W_f (per S-box) = 129.0 > 128: True   [closed form of Proposition 3: 109.5]
+CELLS VALID

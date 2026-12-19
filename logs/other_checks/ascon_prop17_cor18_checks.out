@@ -1,0 +1,25 @@
+set file: ..ascon12_inside_out_D48.json | dimension listed: 48
+1. Ascon-p[12](Hash256 IV) matches SP 800-232: True
+   inverse round correct on 1000 random states: True
+   S-box ANF degrees: [2, 2, 2, 2, 2] inverse: [3, 3, 3, 3, 3]
+2. rank of the directions: 48 of 48
+   round 3 affine (exact); words varying after it: [1, 2]
+   round 4 affine (exact); words varying after it: [1]
+   round 5 affine (exact); words varying after it: [2, 3]
+   rank of the image after round 5: 48
+3. degree after round 5: [0, 0, 1, 1, 0]
+   after round 6: [1, 2, 1, 1, 1]
+   after round 7: [3, 3, 2, 2, 3]
+   after round 8: [6, 5, 5, 6, 6]
+   after round 9: [11, 11, 12, 12, 11]
+   after round 10: [23, 24, 23, 23, 22]
+   after round 11: [47, 47, 45, 46, 47]
+   max degree after round 11: 47 -> zero-sum needs D >= 48
+4. real sums (sum of the outputs over x0 + span of the first D directions)
+   forward rounds 3..9 (bound per word 11,11,12,12,11)        D=13: 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000  (weight 0)  [0s]
+   forward rounds 3..9                                        D=12: 0000000000000000 0000000000000000 639723715b82dba8 fe37a46d6c2e2bda 0000000000000000  (weight 69)  [0s]
+   forward rounds 3..10 (bound 23,24,23,23,22)                D=25: 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000  (weight 0)  [13s]
+   forward rounds 3..10                                       D=24: 0000000000000000 b800fb4abd323231 0000000000000000 0000000000000000 0000000000000000  (weight 29)  [6s]
+   control: 24 set directions + e_(0,0), rounds 3..10         D=25: 0ffba6417f05e185 13f98bf9819dbef0 1a9401f3cdf7d616 be956083c7dc40c1 4383120e5238b92a  (weight 156)  [13s]
+   backward: inverse rounds 2,1,0 (degree <= 27)              D=28: 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000  (weight 0)  [281s]
+   backward: inverse rounds 2,1,0                             D=27: f75154ed0623ad65 84d571eadc68112d ba8d63329827d002 a29fc9827b348cfc e9b53bc172780173  (weight 155)  [136s]

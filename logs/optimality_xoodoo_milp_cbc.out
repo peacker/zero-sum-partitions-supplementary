@@ -1,0 +1,6 @@
+== cbc model/milp.lp solve
+Result - Optimal solution found
+Objective value:                64.00000000
+== cbc model/milp_sym.lp solve
+Result - Optimal solution found
+Objective value:                64.00000000

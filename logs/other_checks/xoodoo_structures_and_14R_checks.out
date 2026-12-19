@@ -1,0 +1,14 @@
+own theta = xoodoo.theta_np: True
+78-bit structure (seed 1009): dim listed 78, rank 78, backward bad columns 0, forward bad columns 0
+74-bit tau-closed structure (seed 6): dim listed 74, rank 74, backward bad columns 0, forward bad columns 0
+   tau-closed (rank of V + tau V): 74
+14-round cell basis: dim listed 65, rank 65, backward bad columns 0, forward bad columns 0
+real sums on new random cosets (input sum weight, output sum weight):
+  Xoodoo[8], cell at S_4, D = 9: (0, 0)
+  Xoodoo[8], cell at S_4, D = 9: (0, 0)
+  Xoodoo[8], cell at S_4, D = 9: (0, 0)
+  control D = 8: (194, 84)
+  Xoodoo[10], cell at S_5, D = 17: (0, 0)
+  Xoodoo[10], cell at S_5, D = 17: (0, 0)
+  Xoodoo[10], cell at S_5, D = 17: (0, 0)
+  control D = 16: (199, 197)

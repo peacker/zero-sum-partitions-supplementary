@@ -1,0 +1,26 @@
+canonical line space (rows {4,1}, z mod 16 < 7 -> row 4): dim U = 22
+linecell_R7_D10.json: Gaston[7], cells at the input of round 3, D = 10
+  structure: rank 10, max column rank 1, only rows (4, 1): True, L(U) in rows (4, 1): True, theta adds nothing (L = rho): True, D1 = 10
+  conditions: backward D > 3^(m-1): True; forward D > 2^(R-m-1) = 8: True
+  new random cell 0 (input, output sum weights): (0, 0)
+  new random cell 1 (input, output sum weights): (0, 0)
+  new random cell 2 (input, output sum weights): (0, 0)
+  control, drop one direction (D-1): (168, 0)
+linecell_R8_D17.json: Gaston[8], cells at the input of round 3, D = 17
+  structure: rank 17, max column rank 1, only rows (4, 1): True, L(U) in rows (4, 1): True, theta adds nothing (L = rho): True, D1 = 17
+  conditions: backward D > 3^(m-1): True; forward D > 2^(R-m-1) = 16: True
+  new random cell 0 (input, output sum weights): (0, 0)
+  new random cell 1 (input, output sum weights): (0, 0)
+  new random cell 2 (input, output sum weights): (0, 0)
+  control, drop one direction (D-1): (0, 178)
+mixed_R8_rows13_D17_D1_2.json: Gaston[8], cells at the input of round 3, D = 17
+  structure: rank 17, max column rank 2, only rows (1, 3): True, L(U) in rows (1, 3): True, theta adds nothing (L = rho): True, D1 = 2
+  conditions: backward D + D1 > 2*3^(m-1): True; forward D > 2^(R-m-1) = 16: True
+  new random cell 0 (input, output sum weights): (0, 0)
+  new random cell 1 (input, output sum weights): (0, 0)
+  new random cell 2 (input, output sum weights): (0, 0)
+  control, drop one direction (D-1): (155, 174)
+mixed_R10_rows13_D53_D1_2.json: Gaston[10], cells at the input of round 4, D = 53
+  structure: rank 53, max column rank 2, only rows (1, 3): True, L(U) in rows (1, 3): True, theta adds nothing (L = rho): True, D1 = 2
+  conditions: backward D + D1 > 2*3^(m-1): True; forward D > 2^(R-m-1) = 32: True
+control for the weights: 17 directions of the 53-dim set with D1 = 0 (D + D1 = 17 < 18), Gaston[8] at round 3: (159, 0) (156, 0)

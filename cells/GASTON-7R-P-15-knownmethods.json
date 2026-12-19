@@ -1,0 +1,101 @@
+{
+ "file_format": 1,
+ "id": "GASTON-7R-P-15-knownmethods",
+ "permutation": "Gaston",
+ "rounds": 7,
+ "kind": "P",
+ "paper": {
+  "value": 15,
+  "where": "Table 1 (after the slash, Gaston 7 rounds); Section 8.1 (third paragraph)",
+  "role": "known methods, counting no overlap",
+  "statement": "free layer of full columns and single bits (plain condition) backward, Todo's count forward, U extended by further bits"
+ },
+ "mechanism": "spn_cross",
+ "position": {
+  "m": 3,
+  "cell": "cosets c + U at T_3 = S-box output of round 2; G at T_3, F at X_3 = S-box input of round 3"
+ },
+ "space": {
+  "state": "S-box output of round 2",
+  "dim": 15,
+  "basis_hex": [
+   "00000000000000000000000000000000000000000000000000000000000000000000000000000001",
+   "00000000000000000000000000000002000000000000000000000000000000000000000000000000",
+   "00000000000000000000000000000000000000000000000000000000000000040000000000000000",
+   "00000000000000080000000000000000000000000000000000000000000000000000000000000000",
+   "00000000000000000000000000000000000000000000001000000000000000000000000000000000",
+   "00000000000000000000000000000000000000000000000000000000000000000000000000000020",
+   "00000000000000000000000000000040000000000000000000000000000000000000000000000000",
+   "00000000000000000000000000000000000000000000000000000000000000800000000000000000",
+   "00000000000001000000000000000000000000000000000000000000000000000000000000000000",
+   "00000000000000000000000000000000000000000000020000000000000000000000000000000000",
+   "97843e93a12524f64a49ed2f087d2742493da5e10fa4e849843e93a12524f6977843e93a12524f68",
+   "257a13031b03502c06a0584af4260636d40b095e84c0c6c07a13031b03503c2557a13031b03502c2",
+   "767daa9dc424e6c649cd8cecfb553b8839b19d9f6aa779097daa9dc424e6c67667daa9dc424e6c67",
+   "ddcc2a307a14de42293c85bb985460f43790b7730a8c1e85cc2a307a14de42dddcc2a307a14de42d",
+   "1ea61252b3680c74d418e83d4c24a566831d07a98494acdaa61252b36a0c741eea61252b36a0c741"
+  ],
+  "basis_rule": "the generators (unit vectors of G, the single bits, L^-1 of the unit vectors of F, the further bits) that are independent of the previous ones"
+ },
+ "structure": {
+  "G": [],
+  "F": [
+   0
+  ],
+  "singles": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    9,
+    2
+   ]
+  ],
+  "further_bits": [],
+  "backward": "plain",
+  "forward": "count",
+  "boxes": "column z = bit z of the five rows (S-box input bit i = row i)"
+ },
+ "claimed": {
+  "D": 15,
+  "dim_Bb": 10,
+  "F": 1,
+  "bound_b": 9,
+  "bound_f": 8,
+  "generic_split": 17
+ },
+ "claimed_not_in_paper": []
+}

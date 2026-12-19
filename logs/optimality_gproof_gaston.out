@@ -1,0 +1,17 @@
+F={0,1,4,9,15,61}: 1 light vector(s), colT sizes: 6
+F={0,1,8,14,28,60}: 1 light vector(s), colT sizes: 15
+F={0,1,11,29,46,47}: 1 light vector(s), colT sizes: 13
+F={0,1,14,25,33,45}: 1 light vector(s), colT sizes: 6
+F={0,1,15,25,43,60}: 1 light vector(s), colT sizes: 14
+F={0,1,18,19,29,47}: 1 light vector(s), colT sizes: 13
+F={0,1,20,35,39,52}: 1 light vector(s), colT sizes: 15
+F={0,1,22,26,33,38}: 1 light vector(s), colT sizes: 6
+F={0,2,6,15,46,54}: 1 light vector(s), colT sizes: 10
+F={0,2,28,38,49,56}: 1 light vector(s), colT sizes: 6
+F={0,3,4,7,12,18}: 1 light vector(s), colT sizes: 6
+F={0,3,8,11,43,49}: 1 light vector(s), colT sizes: 6
+TH=15: 7028847 sets F; 108 with a light vector; max light vectors per F 1; min colT 6; light PAIRS with union <= 15: 0
+DFS nodes 76955909802, members 315993528, candidates 360
+max dim(image inside U) = 2 at F={0,1,2,3,29,44}; max kernel dim = 1 at F={0,1,4,9,15,61}
+=> kmax_Gaston(15,6) <= 1
+time: 804 s

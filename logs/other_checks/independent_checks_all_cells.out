@@ -1,0 +1,230 @@
+=== [time] [L1] Keccak-f cells of Table 2 and of Appendix F: main implementation (dim V three ways, W* with certificates, rules)
+VALID K1600-14R-P-175: Keccak-f[1600] 14 rounds, cell 2^175; dim V 175/175/175 (file 175); split 4+2+w+7; W*(R_f) = 131.0 > 2^7 with certificates (nu 28): True; Todo backward 81.67 > 3^4: True; needs: weighted round (ours)
+VALID K1600-16R-P-420: Keccak-f[1600] 16 rounds, cell 2^420; dim V 420/420/420 (file 420); split 5+2+w+8; W*(R_f) = 258.0 > 2^8 with certificates (nu 84): True; Todo backward 243.33 > 3^5: True; needs: weighted round (ours)
+VALID K1600-18R-P-1027: Keccak-f[1600] 18 rounds, cell 2^1027; dim V 1027/1027/1027 (file 1027); split 6+2+w+9; W*(R_f) = 512.5 > 2^9 with certificates (nu 475): True; Todo backward 732.33 > 3^6: True; needs: weighted round (ours)
+VALID K1600-19R-P-1325-weighted: Keccak-f[1600] 19 rounds, cell 2^1325; dim V 1325/1325/1325 (file 1325); split 7+2+w+9; W*(R_f) = 513.5 > 2^9 with certificates (nu 473): True; plain backward dim B_b 1166 > bwd(7) = 1164: True; needs: weighted round (ours)
+VALID K1600-20R-P-1465-weighted: Keccak-f[1600] 20 rounds, cell 2^1465; dim V 1465/1465/1465 (file 1465); split 8+2+w+9; W*(R_f) = 512.5 > 2^9 with certificates (nu 595): True; plain backward dim B_b 1383 > bwd(8) = 1382: True; needs: weighted round (ours)
+VALID K800-14R-P-184: Keccak-f[800] 14 rounds, cell 2^184; dim V 184/184/184 (file 184); split 4+2+w+7; W*(R_f) = 131.0 > 2^7 with certificates (nu 58): True; Todo backward 81.33 > 3^4: True; needs: weighted round (ours)
+VALID K800-15R-P-320-weighted: Keccak-f[800] 15 rounds, cell 2^320; dim V 320/320/320 (file 320); split 5+2+w+7; W*(R_f) = 129.0 > 2^7 with certificates (nu 62): True; Todo backward 243.33 > 3^5: True; needs: weighted round (ours)
+VALID K800-16R-P-450: Keccak-f[800] 16 rounds, cell 2^450; dim V 450/450/450 (file 450); split 5+2+w+8; W*(R_f) = 258.0 > 2^8 with certificates (nu 234): True; Todo backward 243.33 > 3^5: True; needs: weighted round (ours)
+VALID K800-17R-P-631-weighted: Keccak-f[800] 17 rounds, cell 2^631; dim V 631/631/631 (file 631); split 6+2+w+8; W*(R_f) = 257.0 > 2^8 with certificates (nu 256): True; plain backward dim B_b 522 > bwd(6) = 521: True; needs: weighted round (ours)
+VALID K800-18R-P-711-weighted: Keccak-f[800] 18 rounds, cell 2^711; dim V 711/711/711 (file 711); split 7+2+w+8; W*(R_f) = 257.0 > 2^8 with certificates (nu 266): True; plain backward dim B_b 661 > bwd(7) = 660: True; needs: weighted round (ours)
+VALID K1600-14R-P-250-noweights: Keccak-f[1600] 14 rounds, cell 2^250; dim V 250/250/250 (file 250); split 5+2+7 (no weighted round); backward plain False (dim B_b 240 vs bwd(5) = 243) / Todo True; forward plain False / Todo True (130.0 vs 2^7); needs: backward count of Prop. cross (ours)
+VALID K1600-16R-P-540-noweights: Keccak-f[1600] 16 rounds, cell 2^540; dim V 540/540/540 (file 540); split 5+2+9 (no weighted round); backward plain False (dim B_b 95 vs bwd(5) = 243) / Todo True; forward plain False / Todo True (512.5 vs 2^9); needs: backward count of Prop. cross (ours)
+VALID K1600-17R-P-768-noweights: Keccak-f[1600] 17 rounds, cell 2^768; dim V 768/768/768 (file 768); split 6+2+9 (no weighted round); backward plain False (dim B_b 710 vs bwd(6) = 729) / Todo True; forward plain False / Todo True (514.0 vs 2^9); needs: backward count of Prop. cross (ours)
+VALID K1600-17R-P-779-knownmethods: Keccak-f[1600] 17 rounds, cell 2^779; dim V 779/779/779 (file 779); split 6+2+9 (no weighted round); backward plain True (dim B_b 730 vs bwd(6) = 729) / Todo True; forward plain False / Todo True (514.5 vs 2^9); needs: known methods only (BC plain backward)
+VALID K1600-18R-P-1064-noweights: Keccak-f[1600] 18 rounds, cell 2^1064; dim V 1064/1064/1064 (file 1064); split 6+2+10 (no weighted round); backward plain False (dim B_b 565 vs bwd(6) = 729) / Todo True; forward plain False / Todo True (1024.5 vs 2^10); needs: backward count of Prop. cross (ours)
+VALID K1600-19R-P-1258: Keccak-f[1600] 19 rounds, cell 2^1258; dim V 1258/1258/1258 (file 1258); split 7+2+10 (no weighted round); backward plain True (dim B_b 1165 vs bwd(7) = 1164) / Todo False; forward plain False / Todo True (1026.5 vs 2^10); needs: known methods only (BC plain backward)
+VALID K1600-20R-P-1394: Keccak-f[1600] 20 rounds, cell 2^1394; dim V 1394/1394/1394 (file 1394); split 8+2+10 (no weighted round); backward plain True (dim B_b 1383 vs bwd(8) = 1382) / Todo False; forward plain False / Todo True (1084.5 vs 2^10); needs: known methods only (BC plain backward)
+VALID K1600-21R-P-1531-limit: Keccak-f[1600] 21 rounds, cell 2^1531; dim V 1531/1531/1531 (file 1531); split 8+2+11 (no weighted round); backward plain True (dim B_b 1383 vs bwd(8) = 1382) / Todo False; forward plain True / Todo False (1470.5 vs 2^11); needs: known methods only (BC plain backward)
+VALID K800-14R-P-250-noweights: Keccak-f[800] 14 rounds, cell 2^250; dim V 250/250/250 (file 250); split 5+2+7 (no weighted round); backward plain False (dim B_b 240 vs bwd(5) = 243) / Todo True; forward plain False / Todo True (130.0 vs 2^7); needs: backward count of Prop. cross (ours)
+VALID K800-15R-P-318: Keccak-f[800] 15 rounds, cell 2^318; dim V 318/318/318 (file 318); split 5+2+8 (no weighted round); backward plain False (dim B_b 210 vs bwd(5) = 243) / Todo True; forward plain False / Todo True (256.5 vs 2^8); needs: backward count of Prop. cross (ours)
+VALID K800-16R-P-522-noweights: Keccak-f[800] 16 rounds, cell 2^522; dim V 522/522/522 (file 522); split 6+2+8 (no weighted round); backward plain True (dim B_b 522 vs bwd(6) = 521) / Todo False; forward plain False / Todo True (261.0 vs 2^8); needs: known methods only (BC plain backward)
+VALID K800-17R-P-620: Keccak-f[800] 17 rounds, cell 2^620; dim V 620/620/620 (file 620); split 6+2+9 (no weighted round); backward plain True (dim B_b 522 vs bwd(6) = 521) / Todo False; forward plain False / Todo True (512.5 vs 2^9); needs: known methods only (BC plain backward)
+VALID K800-18R-P-686: Keccak-f[800] 18 rounds, cell 2^686; dim V 686/686/686 (file 686); split 7+2+9 (no weighted round); backward plain True (dim B_b 661 vs bwd(7) = 660) / Todo False; forward plain False / Todo True (513.0 vs 2^9); needs: known methods only (BC plain backward)
+VALID K800-19R-P-767-limit: Keccak-f[800] 19 rounds, cell 2^767; dim V 767/767/767 (file 767); split 7+2+10 (no weighted round); backward plain True (dim B_b 661 vs bwd(7) = 660) / Todo False; forward plain True / Todo False (736.0 vs 2^10); needs: known methods only (BC plain backward)
+ALL KECCAK SETS VALID
+=== [time] [L2] the same Keccak sets, second implementation (second implementation, own Keccak-f validated on SHA3)
+own Keccak-f[1600]: SHA3-256 and SHA3-512 equal hashlib on 3 messages
+OK   K1600-14R-P-250-noweights: D = 250 (file 250), |R_b| 48, |S_b| 0, |R_f| 2; split 5+2+7; dim B_b 240 (one bit/row True) > bwd(5)=243: False; count_b 243.33 > 243: True; 5|R_f| 10 > fwd(7)=128: False; count_f 130.00 > 128: True
+OK   K1600-16R-P-540-noweights: D = 540 (file 540), |R_b| 19, |S_b| 0, |R_f| 97; split 5+2+9; dim B_b 95 (one bit/row True) > bwd(5)=243: False; count_b 243.33 > 243: True; 5|R_f| 485 > fwd(9)=512: False; count_f 512.50 > 512: True
+OK   K1600-17R-P-768-noweights: D = 768 (file 768), |R_b| 142, |S_b| 0, |R_f| 52; split 6+2+9; dim B_b 710 (one bit/row True) > bwd(6)=729: False; count_b 729.33 > 729: True; 5|R_f| 260 > fwd(9)=512: False; count_f 514.00 > 512: True
+OK   K1600-17R-P-779-knownmethods: D = 779 (file 779), |R_b| 145, |S_b| 5, |R_f| 50; split 6+2+9; dim B_b 730 (one bit/row True) > bwd(6)=729: True; count_b 743.00 > 729: True; 5|R_f| 250 > fwd(9)=512: False; count_f 514.50 > 512: True
+OK   K1600-18R-P-1064-noweights: D = 1064 (file 1064), |R_b| 113, |S_b| 0, |R_f| 197; split 6+2+10; dim B_b 565 (one bit/row True) > bwd(6)=729: False; count_b 731.33 > 729: True; 5|R_f| 985 > fwd(10)=1024: False; count_f 1024.50 > 1024: True
+OK   K1600-19R-P-1258: D = 1258 (file 1258), |R_b| 230, |S_b| 15, |R_f| 159; split 7+2+10; dim B_b 1165 (one bit/row True) > bwd(7)=1164: True; count_b 1186.00 > 2187: False; 5|R_f| 795 > fwd(10)=1024: False; count_f 1026.50 > 1024: True
+OK   K1600-20R-P-1394: D = 1394 (file 1394), |R_b| 270, |S_b| 33, |R_f| 155; split 8+2+10; dim B_b 1383 (one bit/row True) > bwd(8)=1382: True; count_b 1364.67 > 6561: False; 5|R_f| 775 > fwd(10)=1024: False; count_f 1084.50 > 1024: True
+OK   K1600-21R-P-1531-limit: D = 1531 (file 1531), |R_b| 270, |S_b| 33, |R_f| 282; split 8+2+11; dim B_b 1383 (one bit/row True) > bwd(8)=1382: True; count_b 1410.33 > 6561: False; 5|R_f| 1410 > fwd(11)=1408: True; count_f 1470.50 > 2048: False
+OK   K800-14R-P-250-noweights: D = 250 (file 250), |R_b| 48, |S_b| 0, |R_f| 2; split 5+2+7; dim B_b 240 (one bit/row True) > bwd(5)=243: False; count_b 243.33 > 243: True; 5|R_f| 10 > fwd(7)=128: False; count_f 130.00 > 128: True
+OK   K800-15R-P-318: D = 318 (file 318), |R_b| 42, |S_b| 0, |R_f| 39; split 5+2+8; dim B_b 210 (one bit/row True) > bwd(5)=243: False; count_b 246.00 > 243: True; 5|R_f| 195 > fwd(8)=256: False; count_f 256.50 > 256: True
+OK   K800-16R-P-522-noweights: D = 522 (file 522), |R_b| 101, |S_b| 17, |R_f| 0; split 6+2+8; dim B_b 522 (one bit/row True) > bwd(6)=521: True; count_b 510.67 > 729: False; 5|R_f| 0 > fwd(8)=256: False; count_f 261.00 > 256: True
+OK   K800-17R-P-620: D = 620 (file 620), |R_b| 100, |S_b| 22, |R_f| 81; split 6+2+9; dim B_b 522 (one bit/row True) > bwd(6)=521: True; count_b 540.00 > 729: False; 5|R_f| 405 > fwd(9)=512: False; count_f 512.50 > 512: True
+OK   K800-18R-P-686: D = 686 (file 686), |R_b| 127, |S_b| 26, |R_f| 68; split 7+2+9; dim B_b 661 (one bit/row True) > bwd(7)=660: True; count_b 652.00 > 2187: False; 5|R_f| 340 > fwd(9)=512: False; count_f 513.00 > 512: True
+OK   K800-19R-P-767-limit: D = 767 (file 767), |R_b| 132, |S_b| 1, |R_f| 141; split 7+2+10; dim B_b 661 (one bit/row True) > bwd(7)=660: True; count_b 695.67 > 2187: False; 5|R_f| 705 > fwd(10)=704: True; count_f 736.00 > 1024: False
+OK   K1600-14R-P-175: D = 175 (file 175), |R_b| 7, |S_b| 0, |R_f| 29; weighted split 4+2+w+7; backward count 81.667 > 3^4=81: True; 5|R_f| = 145
+OK   K1600-16R-P-420: D = 420 (file 420), |R_b| 31, |S_b| 2, |R_f| 60; weighted split 5+2+w+8; backward count 243.333 > 3^5=243: True; 5|R_f| = 300
+OK   K1600-18R-P-1027: D = 1027 (file 1027), |R_b| 117, |S_b| 0, |R_f| 150; weighted split 6+2+w+9; backward count 732.333 > 3^6=729: True; 5|R_f| = 750
+OK   K1600-19R-P-1325-weighted: D = 1325 (file 1325), |R_b| 218, |S_b| 76, |R_f| 150; weighted split 7+2+w+9, plain backward: dim B_b 1166 (one bit/row True) > bwd(7)=1164: True; 5|R_f| = 750
+OK   K1600-20R-P-1465-weighted: D = 1465 (file 1465), |R_b| 270, |S_b| 33, |R_f| 162; weighted split 8+2+w+9, plain backward: dim B_b 1383 (one bit/row True) > bwd(8)=1382: True; 5|R_f| = 810
+OK   K800-14R-P-184: D = 184 (file 184), |R_b| 6, |S_b| 0, |R_f| 32; weighted split 4+2+w+7; backward count 81.333 > 3^4=81: True; 5|R_f| = 160
+OK   K800-15R-P-320-weighted: D = 320 (file 320), |R_b| 41, |S_b| 0, |R_f| 32; weighted split 5+2+w+7; backward count 243.333 > 3^5=243: True; 5|R_f| = 160
+OK   K800-16R-P-450: D = 450 (file 450), |R_b| 28, |S_b| 3, |R_f| 75; weighted split 5+2+w+8; backward count 243.333 > 3^5=243: True; 5|R_f| = 375
+OK   K800-17R-P-631-weighted: D = 631 (file 631), |R_b| 92, |S_b| 62, |R_f| 77; weighted split 6+2+w+8, plain backward: dim B_b 522 (one bit/row True) > bwd(6)=521: True; 5|R_f| = 385
+OK   K800-18R-P-711-weighted: D = 711 (file 711), |R_b| 126, |S_b| 31, |R_f| 78; weighted split 7+2+w+8, plain backward: dim B_b 661 (one bit/row True) > bwd(7)=660: True; 5|R_f| = 390
+=== [time] [L3] score W*(R_f) of every weighted set, third implementation (own matroid intersection); W cap examples (full state)
+self-test 1: SHA3-256 from own L, chi, iota equals hashlib on 3 messages
+self-test 2: L equals the L of the second implementation on all unit vectors for w = 32 and w = 64
+greedy common independent set: 28 (0.2s)
+nu = 28 (0.2s)
+dim X + dim Y = 23 + 5 = 28
+flag of (ii): dim S0 = 5, dim(S0+S1/2) = 23, W = 131.0 = D - nu/2 = 131.0
+OK   K1600-14R-P-175: b = 1600, |R_f| = 29, D = 145, edges 19, nu = 28, flag dim S0 5, dim(S0+S1/2) 23, W = 131.0 > 2^7 = 128: True; file score 131.0, nu 28  (0s)
+greedy common independent set: 83 (0.2s)
+nu = 84 (0.2s)
+dim X + dim Y = 67 + 17 = 84
+flag of (ii): dim S0 = 17, dim(S0+S1/2) = 67, W = 258.0 = D - nu/2 = 258.0
+OK   K1600-16R-P-420: b = 1600, |R_f| = 60, D = 300, edges 68, nu = 84, flag dim S0 17, dim(S0+S1/2) 67, W = 258.0 > 2^8 = 256: True; file score 258.0, nu 84  (0s)
+greedy common independent set: 448 (0.2s)
+nu = 475 (0.3s)
+dim X + dim Y = 387 + 88 = 475
+flag of (ii): dim S0 = 88, dim(S0+S1/2) = 387, W = 512.5 = D - nu/2 = 512.5
+OK   K1600-18R-P-1027: b = 1600, |R_f| = 150, D = 750, edges 408, nu = 475, flag dim S0 88, dim(S0+S1/2) 387, W = 512.5 > 2^9 = 512: True; file score 512.5, nu 475  (0s)
+greedy common independent set: 445 (0.3s)
+nu = 473 (0.4s)
+dim X + dim Y = 383 + 90 = 473
+flag of (ii): dim S0 = 90, dim(S0+S1/2) = 383, W = 513.5 = D - nu/2 = 513.5
+OK   K1600-19R-P-1325-weighted: b = 1600, |R_f| = 150, D = 750, edges 404, nu = 473, flag dim S0 90, dim(S0+S1/2) 383, W = 513.5 > 2^9 = 512: True; file score 513.5, nu 473  (0s)
+greedy common independent set: 533 (0.5s)
+nu = 595 (0.8s)
+dim X + dim Y = 441 + 154 = 595
+flag of (ii): dim S0 = 154, dim(S0+S1/2) = 441, W = 512.5 = D - nu/2 = 512.5
+OK   K1600-20R-P-1465-weighted: b = 1600, |R_f| = 162, D = 810, edges 924, nu = 595, flag dim S0 154, dim(S0+S1/2) 441, W = 512.5 > 2^9 = 512: True; file score 512.5, nu 595  (1s)
+greedy common independent set: 57 (0.9s)
+nu = 58 (0.9s)
+dim X + dim Y = 45 + 13 = 58
+flag of (ii): dim S0 = 13, dim(S0+S1/2) = 45, W = 131.0 = D - nu/2 = 131.0
+OK   K800-14R-P-184: b = 800, |R_f| = 32, D = 160, edges 52, nu = 58, flag dim S0 13, dim(S0+S1/2) 45, W = 131.0 > 2^7 = 128: True; file score 131.0, nu 58  (1s)
+greedy common independent set: 61 (0.9s)
+nu = 62 (0.9s)
+dim X + dim Y = 51 + 11 = 62
+flag of (ii): dim S0 = 11, dim(S0+S1/2) = 51, W = 129.0 = D - nu/2 = 129.0
+OK   K800-15R-P-320-weighted: b = 800, |R_f| = 32, D = 160, edges 49, nu = 62, flag dim S0 11, dim(S0+S1/2) 51, W = 129.0 > 2^7 = 128: True; file score 129.0, nu 62  (1s)
+greedy common independent set: 218 (0.9s)
+nu = 234 (0.9s)
+dim X + dim Y = 184 + 50 = 234
+flag of (ii): dim S0 = 50, dim(S0+S1/2) = 184, W = 258.0 = D - nu/2 = 258.0
+OK   K800-16R-P-450: b = 800, |R_f| = 75, D = 375, edges 213, nu = 234, flag dim S0 50, dim(S0+S1/2) 184, W = 258.0 > 2^8 = 256: True; file score 258.0, nu 234  (1s)
+greedy common independent set: 246 (0.9s)
+nu = 256 (0.9s)
+dim X + dim Y = 213 + 43 = 256
+flag of (ii): dim S0 = 43, dim(S0+S1/2) = 213, W = 257.0 = D - nu/2 = 257.0
+OK   K800-17R-P-631-weighted: b = 800, |R_f| = 77, D = 385, edges 207, nu = 256, flag dim S0 43, dim(S0+S1/2) 213, W = 257.0 > 2^8 = 256: True; file score 257.0, nu 256  (1s)
+greedy common independent set: 250 (1.0s)
+nu = 266 (1.0s)
+dim X + dim Y = 227 + 39 = 266
+flag of (ii): dim S0 = 39, dim(S0+S1/2) = 227, W = 257.0 = D - nu/2 = 257.0
+OK   K800-18R-P-711-weighted: b = 800, |R_f| = 78, D = 390, edges 207, nu = 266, flag dim S0 39, dim(S0+S1/2) 227, W = 257.0 > 2^8 = 256: True; file score 257.0, nu 266  (1s)
+greedy common independent set: 1374 (1.1s)
+nu = 1600 (6.7s)
+dim X + dim Y = 1600 + 0 = 1600
+flag of (ii): dim S0 = 0, dim(S0+S1/2) = 1600, W = 800.0 = D - nu/2 = 800.0
+OK   full state (b = 1600): b = 1600, |R_f| = 320, D = 1600, edges 1600, nu = 1600, flag dim S0 0, dim(S0+S1/2) 1600, W = 800.0 > 2^9 = 512: True; file score 800.0, nu None  (7s)
+greedy common independent set: 691 (6.7s)
+nu = 800 (7.8s)
+dim X + dim Y = 800 + 0 = 800
+flag of (ii): dim S0 = 0, dim(S0+S1/2) = 800, W = 400.0 = D - nu/2 = 400.0
+OK   full state (b = 800): b = 800, |R_f| = 160, D = 800, edges 800, nu = 800, flag dim S0 0, dim(S0+S1/2) 800, W = 400.0 > 2^8 = 256: True; file score 400.0, nu None  (8s)
+=== [time] [L4] 17 rounds, Theorem 10 (Proposition 8), cell 2^730
+  RESULT VALID for 17 rounds: cell 2^730, W* = 512.5 (expected 512.5: agrees)  [0 s]
+=== [time] [L5] Ascon-p, Gaston, Xoodoo cells (Proposition 3, Sections 6.2, 7.1 and 8.1): main checker, second recheck, second Xoodoo implementation
+VALID ASCON-11R-P-69-prop4: R = 11, m = 4, |G| = 2, |F| = 12; dim U 69/69/69 (claimed 69); overlap 1; further bits 0; W_b = 29.667 > 3^3 = 27; W_f = 64.500 > 2^6 = 64
+VALID ASCON-12R-P-100: R = 12, m = 5, |G| = 15, |F| = 6; dim U 100/100/100 (claimed 100); overlap 5; further bits 0; W_b = 83.333 > 3^4 = 81; W_f = 65.000 > 2^6 = 64
+VALID ASCON-13R-P-142-prop4: R = 13, m = 5, |G| = 11, |F| = 23; dim U 142/142/142 (claimed 142); overlap 28; further bits 0; W_b = 84.000 > 3^4 = 81; W_f = 128.500 > 2^7 = 128
+VALID GASTON-11R-P-70-prop4: R = 11, m = 4, |G| = 2, |F| = 12; dim U 70/70/70 (claimed 70); overlap 0; further bits 0; W_b = 30.000 > 3^3 = 27; W_f = 65.000 > 2^6 = 64
+VALID GASTON-12R-P-104: R = 12, m = 5, |G| = 15, |F| = 6; dim U 104/104/104 (claimed 104); overlap 1; further bits 0; W_b = 84.667 > 3^4 = 81; W_f = 67.000 > 2^6 = 64
+VALID GASTON-13R-P-152: R = 13, m = 5, |G| = 10, |F| = 21; dim U 152/152/152 (claimed 152); overlap 3; further bits 0; W_b = 84.000 > 3^4 = 81; W_f = 128.500 > 2^7 = 128
+VALID XOODOO-16R-P-160: R = 16, m = 8, |G| = 33, |F| = 33; dim U 160/160/160 (claimed 160); overlap 38; further bits 0; W_b = 129.500 > 2^7 = 128; W_f = 129.500 > 2^7 = 128
+ALL SETS VALID
+Ascon t_i (word i of L^-1 e_(i,0)) equal to tinv.txt: True weights [31, 33, 33, 33, 35]
+ASCON-11R-P-69-prop4            Ascon-p  R=11 m=4 g=2 f=12 further=0 dim(sum)=69 D=69 (at X: 69) k=1 W_b=29.667>27:True W_f=64.500>64:True claimed=69 MATCH
+ASCON-12R-P-100           Ascon-p  R=12 m=5 g=15 f=6 further=0 dim(sum)=100 D=100 (at X: 100) k=5 W_b=83.333>81:True W_f=65.000>64:True claimed=100 MATCH
+ASCON-13R-P-142-prop4           Ascon-p  R=13 m=5 g=11 f=23 further=0 dim(sum)=142 D=142 (at X: 142) k=28 W_b=84.000>81:True W_f=128.500>128:True claimed=142 MATCH
+GASTON-11R-P-70-prop4           Gaston   R=11 m=4 g=2 f=12 further=0 dim(sum)=70 D=70 (at X: 70) k=0 W_b=30.000>27:True W_f=65.000>64:True claimed=70 MATCH
+GASTON-12R-P-104          Gaston   R=12 m=5 g=15 f=6 further=0 dim(sum)=104 D=104 (at X: 104) k=1 W_b=84.667>81:True W_f=67.000>64:True claimed=104 MATCH
+GASTON-13R-P-152          Gaston   R=13 m=5 g=10 f=21 further=0 dim(sum)=152 D=152 (at X: 152) k=3 W_b=84.000>81:True W_f=128.500>128:True claimed=152 MATCH
+VALID XOODOO-16R-P-160: g = 33, f = 33, overlap k = 38, further bits 0, D = 160/160 (claimed 160), W_b = 259/2 = 129.5, W_f = 259/2 = 129.5 (> 128)
+ALL VALID
+=== [time] [L6] bounds of Section 5.3, Proposition 11 and Appendix F: floors 244/513 (and 730), limits enumeration, W <= b/2 test, L^-1 weight 851 (second implementation)
+    t = 7: BC, 7+2+9, backward plain, forward count: D >= 661
+b = 800, R = 18, generic split 705, cap b/2 = 400.0: combinations with a lower bound below G:
+    t = 7: twofree (weighted), 7+2+w+8, backward plain, forward W>2^8: D >= 661
+    t = 7: chiout, 7+chi^-1+w+9, backward plain/count, forward W>2^9: D >= 661
+    t = 7: BC, 7+2+9, backward plain, forward plain: D >= 661
+    t = 7: BC, 7+2+9, backward plain, forward count: D >= 661
+floor without the weighted round, b = 1600, R = 14: min_t max(bwd(t), fwd(R-2-t)) + 1 = 244
+floor without the weighted round, b = 1600, R = 16: min_t max(bwd(t), fwd(R-2-t)) + 1 = 513
+floor without the weighted round, b = 1600, R = 17: min_t max(bwd(t), fwd(R-2-t)) + 1 = 730
+floor without the weighted round, b = 800, R = 14: min_t max(bwd(t), fwd(R-2-t)) + 1 = 244
+floor without the weighted round, b = 800, R = 16: min_t max(bwd(t), fwd(R-2-t)) + 1 = 513
+floor without the weighted round, b = 800, R = 17: min_t max(bwd(t), fwd(R-2-t)) + 1 = 522
+  w = 16: random bit sets; sets with e > 0: 57, total e = 74; sets where two q share a column: 0  (48s)
+  w = 32: random bit sets; sets with e > 0: 0, total e = 0; sets where two q share a column: 0  (48s)
+  w = 64: random bit sets; sets with e > 0: 0, total e = 0; sets where two q share a column: 0  (48s)
+ALL OK
+weights of L^-1(e_p) over all 1600 bits: [851]
+=== [time] [L7] real sums of the two-free-layer split (reduced rounds; claims 0, controls non-zero)
+Ascon R=7 m=3 claim: D=15 k=0 W_b=11.67 (>9: True) W_f=10.00 (>8: True); non-zero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Ascon R=7 m=3 claim: D=15 k=0 W_b=11.67 (>9: True) W_f=10.00 (>8: True); non-zero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Ascon R=7 m=3 control: both below: D=10 k=0 W_b=6.67 (>9: False) W_f=7.50 (>8: False); non-zero bits (in, out) on 3 cosets: [(179, 3), (167, 3), (161, 3)]
+Ascon R=7 m=3 control: W_f below: D=10 k=0 W_b=10.00 (>9: True) W_f=5.00 (>8: False); non-zero bits (in, out) on 3 cosets: [(0, 149), (0, 148), (0, 152)]
+Ascon R=7 m=3 control: W_b below: D=15 k=0 W_b=8.33 (>9: False) W_f=12.50 (>8: True); non-zero bits (in, out) on 3 cosets: [(157, 0), (160, 0), (156, 0)]
+Ascon R=8 m=3 claim: D=20 k=0 W_b=10.00 (>9: True) W_f=17.50 (>16: True); non-zero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Ascon R=8 m=3 control: W_f below: D=15 k=0 W_b=8.33 (>9: False) W_f=12.50 (>16: False); non-zero bits (in, out) on 3 cosets: [(165, 153), (164, 151), (162, 137)]
+Ascon R=8 m=3 claim: D=25 k=0 W_b=15.00 (>9: True) W_f=20.00 (>16: True); non-zero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Gaston R=7 m=3 claim: D=15 k=0 W_b=11.67 (>9: True) W_f=10.00 (>8: True); non-zero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Gaston R=7 m=3 claim: D=15 k=0 W_b=11.67 (>9: True) W_f=10.00 (>8: True); non-zero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Gaston R=7 m=3 control: both below: D=10 k=0 W_b=6.67 (>9: False) W_f=7.50 (>8: False); non-zero bits (in, out) on 3 cosets: [(159, 154), (166, 158), (170, 161)]
+Gaston R=7 m=3 control: W_f below: D=10 k=0 W_b=10.00 (>9: True) W_f=5.00 (>8: False); non-zero bits (in, out) on 3 cosets: [(0, 157), (0, 168), (0, 148)]
+Gaston R=7 m=3 control: W_b below: D=15 k=0 W_b=8.33 (>9: False) W_f=12.50 (>8: True); non-zero bits (in, out) on 3 cosets: [(162, 0), (167, 0), (170, 0)]
+Gaston R=8 m=3 claim: D=20 k=0 W_b=10.00 (>9: True) W_f=17.50 (>16: True); non-zero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Gaston R=8 m=3 control: both below: D=15 k=0 W_b=8.33 (>9: False) W_f=12.50 (>16: False); non-zero bits (in, out) on 3 cosets: [(163, 156), (172, 158), (154, 149)]
+R=8 m=4 claim, overlap k=1, W 8.5: D=11 k=1 W_b=8.5 (>8: True) W_f=8.5 (>8: True); nonzero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+R=8 m=4 claim, no overlap, W 9: D=12 k=0 W_b=9.0 (>8: True) W_f=9.0 (>8: True); nonzero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+R=8 m=4 control: both W below: D=9 k=0 W_b=7.5 (>8: False) W_f=6.0 (>8: False); nonzero bits (in, out) on 3 cosets: [(195, 47), (182, 42), (193, 44)]
+R=8 m=4 control: W_b = 7.5 below, W_f above: D=12 k=0 W_b=7.5 (>8: False) W_f=10.5 (>8: True); nonzero bits (in, out) on 3 cosets: [(197, 0), (174, 0), (210, 0)]
+R=9 m=4 claim, asymmetric (W_b > 8, W_f > 16): D=18 k=0 W_b=10.5 (>8: True) W_f=16.5 (>16: True); nonzero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+R=9 m=4 control: W_f = 13.5 below: D=15 k=0 W_b=9.0 (>8: True) W_f=13.5 (>16: False); nonzero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+R=10 m=5 claim, overlap k=2, W 17: D=22 k=2 W_b=17.0 (>16: True) W_f=17.0 (>16: True); nonzero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+R=10 m=5 control: W 13.5 below: D=18 k=0 W_b=13.5 (>16: False) W_f=13.5 (>16: False); nonzero bits (in, out) on 3 cosets: [(196, 193), (205, 201), (193, 204)]
+Gaston R=7 m=3 G=[0] F=[40]: sum dim 10, extended to D=17 (unit vectors) W_b=9.00 W_f=11.00 control (W_b = 9 not > 9; W_f 11 > 8): input side expected non-zero; non-zero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Gaston R=8 m=3 G=[0] F=[10, 30]: sum dim 15, extended to D=23 (random vectors) W_b=11.00 W_f=16.50 claim  (W_b 11 > 9, W_f 16.5 > 16); non-zero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Gaston R=8 m=3 G=[0] F=[10, 30]: sum dim 15, extended to D=23 (unit vectors) W_b=11.00 W_f=16.50 claim  (W_b 11 > 9, W_f 16.5 > 16); non-zero bits (in, out) on 3 cosets: [(0, 0), (0, 0), (0, 0)]
+Gaston R=8 m=3 G=[0] F=[10, 30]: sum dim 15, extended to D=22 (random vectors) W_b=10.67 W_f=16.00 control (W_b 10.67 > 9; W_f = 16 not > 16): output side expected non-zero; non-zero bits (in, out) on 3 cosets: [(0, 163), (0, 163), (0, 163)]
+Gaston R=8 m=3 G=[0] F=[10, 30]: sum dim 15, extended to D=22 (unit vectors) W_b=10.67 W_f=16.00 control (W_b 10.67 > 9; W_f = 16 not > 16): output side expected non-zero; non-zero bits (in, out) on 3 cosets: [(0, 162), (0, 162), (0, 162)]
+ALL EXTENDED CLAIMS HOLD
+=== [time] [L8] Proposition 5 (best weights) on small instances
+  D = 5: 60 instances (572 valid random weightings tested), all W_best = D - nu/2, matroid-intersection nu = brute force, certificate flag valid; random real weightings never above D - nu/2; nu distribution {2: 17, 3: 2, 4: 18, 5: 23} [2 s]
+  bestw brute force: PASSED
+  structured instances (complete graphs D=2,3,4; triangles a,b,a+b; cycles; stars; K2,3; D up to 5): 363 cases, all W_best = D - nu/2 and matroid code = brute force [2 s]
+  scope example D = 3: nu = 3, best W (edge condition) = 1.5 = D - nu/2: True; best W (wider condition) = 2.0 (D - 1 = 2)
+  scope example D = 4: nu = 4, best W (edge condition) = 2.0 = D - nu/2: True; best W (wider condition) = 3.0 (D - 1 = 3)
+  scope example D = 5: nu = 5, best W (edge condition) = 2.5 = D - nu/2: True; best W (wider condition) = 4.0 (D - 1 = 4)
+  identity lambda*mu = lambda*(lambda+mu) + lambda: all pairs of forms, D <= 4, all inputs: OK
+product weights: 693450 cases (D = 2, 3 all bases and weights on the 1/4 grid; D = 4 sampled), mismatches: 0
+Theorem 10 space from its definition (29 slices + column x=0 of slice 37): D = 730, edges = 378, nu = 435, W* = 512.5, upper/lower certificates True/True, matroid flag ranks 93/342
+=== [time] [L9] Gaston exact g, f (exhaustive, no SAT)
+[time] exhaustive g(k) = c(L^-1 a): min over non-zero states with <= 1, 2, 3 active columns = 57, 48, 39  [24 s]
+[time] exhaustive f(k) = c(L b): min over non-zero states with <= 1, 2, 3 active columns = 18, 17, 13  [25 s]
+=== [time] [L10] L^-1 support (Proposition 11) and the rule of Proposition 12 (Ascon-p)
+linv_support: |supp L^-1(e_p)| over all 1600 bits p: values [851] (min 851); B_b of the 730 cell has 730 coordinates
+   uniform 01100 D=15: [(0, 86), (0, 92), (0, 110)]
+Ascon-p[7], split 3+1+3 (backward bound 18), (input, output) sum weights:
+   rule D=19: [(0, 0), (0, 0), (0, 0), (0, 0)]
+   rule D=18: [(147, 0), (149, 0), (170, 0)]
+=== [time] [L11] Xoodoo: the programs behind Section 7.1 rerun and compared with their stored logs
+VALID XOODOO-16R-P-160: R = 16, m = 8, |G| = 33, |F| = 33; dim U 160/160/160 (claimed 160); overlap 38; W_b = 129.500 > 2^7 = 128; W_f = 129.500 > 2^7 = 128
+VALID XOODOO-16R-P-164-knownmethods: R = 16, m = 8, |G| = 32, |F| = 32; dim U 164/164/164 (claimed 164); overlap 28; W_b = 130.000 > 2^7 = 128; W_f = 130.000 > 2^7 = 128
+ALL SETS VALID
+VALID XOODOO-16R-P-160: g = 33, f = 33, overlap k = 38, further bits 0, D = 160/160 (claimed 160), W_b = 259/2 = 129.5, W_f = 259/2 = 129.5 (> 128)
+VALID XOODOO-16R-P-164-knownmethods: g = 32, f = 32, overlap k = 28, further bits 0, D = 164/164 (claimed 164), W_b = 130 = 130.0, W_f = 130 = 130.0 (> 128)
+ALL VALID
+OK   |G| = 32, |F| = 32, k = 37 (own) / 37 (second Xoodoo), claimed 37
+same as the stored log: xmodel.out
+same as the stored log: needed_overlap.out
+same as the stored log: decomp.out
+same as the stored log: check_spn.out
+same as the stored log: verify_indep.out
+same as the stored log: witness_check.out
+same as the stored log: overlap_basis_160.out
+same as the stored log: k38_classes.out
+=== [time] [L12] small examples (Proposition 5, Proposition 6)
+Example 1: one row, five independent forms in a cycle (D = 5)
+  nu = 5: arrows ['y1->y2', 'y2->y3', 'y3->y4', 'y4->y5', 'y5->y1']  => bound D - nu/2 = 5/2
+  best coordinate weights (grid 1/4): sum = 5/2, w = ['1/2', '1/2', '1/2', '1/2', '1/2']
+Example 2: a=y1, b=y2, c=y1+y2, d=y3, e=y4, f=y5; edges a-d, b-e, c-f (D = 5)
+  nu = 4: arrows ['y1->y3', 'y2->y4', 'y3->y1', 'y4->y2']  => bound D - nu/2 = 3
+  best coordinate weights (grid 1/4): sum = 3, w = ['0', '0', '1', '1', '1']
+full row: chi^-1 of all 32 values is again all 32 values: True
+one varying bit: inputs 01011 and 11011 -> chi^-1 gives 00011 and 10011; difference 10000 (a line; its direction depends on the constant bits)
+one varying bit: inputs 00100 and 10100 -> chi^-1 gives 10110 and 00100; difference 10010 (a line; its direction depends on the constant bits)
+two varying bits (bits 0, 1): the 4 images form an affine plane for 0 of 8 constants; not affine for 8; e.g. constant 00000: images ['00000', '11010', '01101', '10010'], XOR of the four = 00101 != 0
+=== [time] done

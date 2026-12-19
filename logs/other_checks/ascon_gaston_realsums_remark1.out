@@ -1,0 +1,9 @@
+ok   Ascon-p R=7 m=3 claim  : D=15, single-bit columns at X 5, W_f per S-box 10.0 (closed form 7.5) vs 8: predicts 0 = True; non-zero bits (in, out) [(0, 0), (0, 0), (0, 0)]
+ok   Ascon-p R=7 m=3 control: D=15, single-bit columns at X 0, W_f per S-box 7.5 (closed form 7.5) vs 8: predicts 0 = False; non-zero bits (in, out) [(0, 0), (0, 0), (0, 0)]
+ok   Ascon-p R=8 m=3 claim  : D=22, single-bit columns at X 12, W_f per S-box 17.0 (closed form 11.0) vs 16: predicts 0 = True; non-zero bits (in, out) [(0, 0), (0, 0), (0, 0)]
+ok   Ascon-p R=8 m=3 control: D=22, single-bit columns at X 0, W_f per S-box 11.0 (closed form 11.0) vs 16: predicts 0 = False; non-zero bits (in, out) [(0, 164), (0, 160), (0, 155)]
+ok   Gaston  R=7 m=3 claim  : D=10, single-bit columns at X 0, W_f per S-box 5.0 (closed form 5.0) vs 8: predicts 0 = False; non-zero bits (in, out) [(0, 164), (0, 153), (0, 172)]
+ok   Gaston  R=7 m=3 control: D=15, single-bit columns at X 0, W_f per S-box 7.5 (closed form 7.5) vs 8: predicts 0 = False; non-zero bits (in, out) [(0, 148), (0, 164), (0, 161)]
+ok   Gaston  R=8 m=3 claim  : D=10, single-bit columns at X 0, W_f per S-box 5.0 (closed form 5.0) vs 16: predicts 0 = False; non-zero bits (in, out) [(0, 163), (0, 160), (0, 148)]
+ok   Gaston  R=8 m=3 control: D=22, single-bit columns at X 0, W_f per S-box 11.0 (closed form 11.0) vs 16: predicts 0 = False; non-zero bits (in, out) [(0, 155), (0, 153), (0, 151)]
+PER-S-BOX RULE CONFIRMED ON ALL CLAIMS

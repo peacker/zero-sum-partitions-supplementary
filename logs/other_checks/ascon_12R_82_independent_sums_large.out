@@ -1,0 +1,5 @@
+ok    numpy rounds agree with asc.py (validated on the official vectors) on random states
+C   (backward tight: D = 3^3 + 1): R=9 (t=3, r=4), g=2, q=18 in word 0, D=28, W=22; D>3^t: True, W>2^r: True, plain D>2^(r+1): False, D/2>2^r: False; 1 cosets: non-zero input sums 0, non-zero output sums 0  (425.5 s)
+C-c control D = 3^3: R=9 (t=3, r=4), g=2, q=17 in word 0, D=27, W=21; D>3^t: False, W>2^r: True, plain D>2^(r+1): False, D/2>2^r: False; 1 cosets: non-zero input sums 1, non-zero output sums 0  (215.9 s)
+ALL EXPECTED ZERO SUMS ARE ZERO
+exit 0

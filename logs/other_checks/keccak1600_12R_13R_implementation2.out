@@ -1,0 +1,4 @@
+own Keccak-f[1600]: SHA3-256 and SHA3-512 equal hashlib on 3 messages
+OK   K1600-12R-P-75: D = 75 (file 75), |R_b| 1, |S_b| 0, |R_f| 14; weighted split 3+2+w+6; backward count 28.333 > 3^3=27: True; 5|R_f| = 70
+OK   K1600-13R-P-124: D = 124 (file 124), |R_b| 12, |S_b| 0, |R_f| 14; weighted split 4+2+w+6; backward count 81.333 > 3^4=81: True; 5|R_f| = 70
+OK   K1600-15R-P-324-weighted: D = 324 (file 324), |R_b| 41, |S_b| 0, |R_f| 29; weighted split 5+2+w+7; backward count 244.667 > 3^5=243: True; 5|R_f| = 145

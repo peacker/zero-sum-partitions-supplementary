@@ -1,0 +1,97 @@
+word 0, random constants #0: 5 rounds: affine True, smallest zero-sum D 9 (trivial 9); 6 rounds: affine True, smallest zero-sum D 17 (trivial 17)
+word 0, random constants #1: 5 rounds: affine True, smallest zero-sum D 9 (trivial 9); 6 rounds: affine True, smallest zero-sum D 17 (trivial 17)
+word 1, random constants #0: 5 rounds: affine True, smallest zero-sum D 9 (trivial 9); 6 rounds: affine True, smallest zero-sum D 17 (trivial 17)
+word 1, random constants #1: 5 rounds: affine True, smallest zero-sum D 9 (trivial 9); 6 rounds: affine True, smallest zero-sum D 17 (trivial 17)
+word 2, random constants #0: 5 rounds: affine True, smallest zero-sum D 9 (trivial 9); 6 rounds: affine True, smallest zero-sum D 17 (trivial 17)
+word 2, random constants #1: 5 rounds: affine True, smallest zero-sum D 9 (trivial 9); 6 rounds: affine True, smallest zero-sum D 17 (trivial 17)
+word 3, random constants #0: 5 rounds: affine True, smallest zero-sum D 9 (trivial 9); 6 rounds: affine True, smallest zero-sum D 17 (trivial 17)
+word 3, random constants #1: 5 rounds: affine True, smallest zero-sum D 9 (trivial 9); 6 rounds: affine True, smallest zero-sum D 17 (trivial 17)
+word 4, random constants #0: 5 rounds: affine True, smallest zero-sum D 9 (trivial 9); 6 rounds: affine True, smallest zero-sum D 17 (trivial 17)
+word 4, random constants #1: 5 rounds: affine True, smallest zero-sum D 9 (trivial 9); 6 rounds: affine True, smallest zero-sum D 17 (trivial 17)
+Dbar=00001 Xbar=00000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00001 Xbar=00010: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00001 Xbar=00100: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00001 Xbar=00110: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00001 Xbar=01000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00001 Xbar=01010: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00001 Xbar=01100: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00001 Xbar=01110: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00001 Xbar=10000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00001 Xbar=10010: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00001 Xbar=10100: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00001 Xbar=10110: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00001 Xbar=11000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00001 Xbar=11010: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 6   <-- below the trivial bound
+Dbar=00001 Xbar=11100: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00001 Xbar=11110: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00010 Xbar=00000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00010 Xbar=00001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00010 Xbar=00100: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00010 Xbar=00101: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00010 Xbar=01000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00010 Xbar=01001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00010 Xbar=01100: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00010 Xbar=01101: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00010 Xbar=10000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00010 Xbar=10001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00010 Xbar=10100: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00010 Xbar=10101: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00010 Xbar=11000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00010 Xbar=11001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00010 Xbar=11100: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00010 Xbar=11101: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00100 Xbar=00000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00100 Xbar=00001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00100 Xbar=00010: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00100 Xbar=00011: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00100 Xbar=01000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00100 Xbar=01001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00100 Xbar=01010: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00100 Xbar=01011: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00100 Xbar=10000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00100 Xbar=10001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00100 Xbar=10010: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00100 Xbar=10011: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00100 Xbar=11000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00100 Xbar=11001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=00100 Xbar=11010: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=00100 Xbar=11011: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=00101 Xbar=01000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=01000 Xbar=00000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=01000 Xbar=00001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=01000 Xbar=00010: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=01000 Xbar=00011: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=01000 Xbar=00100: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=01000 Xbar=00101: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=01000 Xbar=00110: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=01000 Xbar=00111: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=01000 Xbar=10000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=01000 Xbar=10001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=01000 Xbar=10010: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=01000 Xbar=10011: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=01000 Xbar=10100: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=01000 Xbar=10101: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=01000 Xbar=10110: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=01000 Xbar=10111: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=01010 Xbar=10000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=01010 Xbar=10100: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=01100 Xbar=00001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 4   <-- below the trivial bound
+Dbar=01100 Xbar=00011: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 5   <-- below the trivial bound
+Dbar=10000 Xbar=00000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=10000 Xbar=00001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=10000 Xbar=00010: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=10000 Xbar=00011: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=10000 Xbar=00100: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=10000 Xbar=00101: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=10000 Xbar=00110: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=10000 Xbar=00111: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=10000 Xbar=01000: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=10000 Xbar=01001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=10000 Xbar=01010: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=10000 Xbar=01011: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 9
+Dbar=10000 Xbar=01100: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=10000 Xbar=01101: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 6   <-- below the trivial bound
+Dbar=10000 Xbar=01110: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+Dbar=10000 Xbar=01111: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 8   <-- below the trivial bound
+Dbar=10100 Xbar=00001: X affine, rounds 0,1 affine; smallest zero-sum D at 5 rounds: 7   <-- below the trivial bound
+86 (Dbar, Xbar) pairs give an affine input set with 2 affine rounds

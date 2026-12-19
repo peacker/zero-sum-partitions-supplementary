@@ -1,0 +1,13 @@
+ok    Ascon-p[12]: 15 official vectors
+ok    Gaston: 3 official vectors (ePrint 2023/799, Table 7)
+ok    Xoodoo: 4 reference vectors (12 and 6 rounds)
+ok    numpy Ascon-p[12] equals perms.ascon_p (validated on the official vectors); inverse rounds invert it
+ok    Ascon-p[11]: three cells of 4 full columns (D = 20), sums after rounds 5 to 9 non-zero, weights [159, 146, 169]
+ok    Ascon-p[11]: three cells of 5 full columns (D = 25), sums after rounds 5 to 9 non-zero, weights [154, 164, 161]
+ok    Ascon-p[11]: three cells of 3 full columns (D = 15), sums before round 1 non-zero, weights [150, 163, 171]
+ok    Ascon-p[11]: three cells of 4 full columns (D = 20), sums before round 1 non-zero, weights [159, 158, 163]
+ok    constants of Ascon-p[12]: three cells of 4 full columns (D = 20), sums after rounds 5 to 9 non-zero, weights [165, 160, 145]
+ok    constants of Ascon-p[12]: three cells of 3 full columns (D = 15), sums before round 1 non-zero, weights [173, 169, 149]
+time 41.2 s
+
+0 failure(s)

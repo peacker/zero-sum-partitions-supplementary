@@ -1,0 +1,10 @@
+out/
+__pycache__/
+*.pyc
+.DS_Store
+search/results/
+optimality/bin/
+optimality/out/
+optimality/inputs/
+optimality/xoodoo_milp/results/
+optimality/lightlist_*.txt

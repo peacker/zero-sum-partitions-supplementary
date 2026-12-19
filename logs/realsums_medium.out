@@ -1,0 +1,29 @@
+realsums.py: 12 experiments (smallest first)
+TEST-KECCAK1600-chiout-8R-D22-control: Keccak-f[1600], 8 rounds, 2^22 points per coset, control: the same 4 rows with two scattered single bits [(1, 4, 16), (2, 4, 60)]: dim 22, W*(K) = 16 = 2^4 (bound not exceeded)
+    non-zero bits (input sum, output sum) per coset: [(0, 779), (0, 818), (0, 840)]   [19.5 s]   -> control informative (non-zero sum)
+TEST-KECCAK1600-chiout-8R-D22: Keccak-f[1600], 8 rounds, 2^22 points per coset, claim: Proposition 8 (the mechanism of Theorem 10) at 8 rounds: 2 inverse rounds, free chi_2^-1, weighted round 3, 4 rounds; K = 4 full rows + single bits (0,2,6), (0,3,6) at the chi output of round 2: dim 22 > bwd(2) = 9, W*(K) = 33/2 > 2^4 (plain bounds would need 27 backward and 32 forward)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [19.1 s]   -> PASS (all predicted sums are 0)
+PROP4-XOODOO-10R-21: Xoodoo, 10 rounds, 2^22 points per coset, claim: Proposition 3 at 10 rounds, m = 5, |G| = 4, |F| = 4, D = 22: W_b = 17 vs 16, W_f = 17 vs 16
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [18.2 s]   -> PASS (all predicted sums are 0)
+REMARK1-ASCON-8R-claim: Ascon-p, 8 rounds, 2^22 points per coset, claim: Remark 1 at 8 rounds: 10 single bits at T (plain 10 > 9), 12 unit vectors at X; s = 12, W_f per S-box = 17 vs 16 (closed form 11)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [3.8 s]   -> PASS (all predicted sums are 0)
+REMARK1-ASCON-8R-control: Ascon-p, 8 rounds, 2^22 points per coset, control: Remark 1 at 8 rounds: 10 single bits at T (plain 10 > 9), 12 unit vectors at X; s = 0, W_f per S-box = 11 vs 16 (closed form 11)
+    non-zero bits (input sum, output sum) per coset: [(0, 155), (0, 174), (0, 168)]   [3.8 s]   -> control informative (non-zero sum)
+GASTON-8R-P-23-knownmethods: Gaston, 8 rounds, 2^23 points per coset, claim: the cell file GASTON-8R-P-23-knownmethods itself, 3 random cosets (constants: the designers' for the first, random for the others)
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [21.8 s]   -> PASS (all predicted sums are 0)
+TEST-ASCON-fwd8_D24: Ascon-p, 8 rounds, 2^24 points per coset, control: 24 directions of V_0: the degree bound 24 is not exceeded
+    sum vectors equal to the sums of the C program (stored in the file): input yes, output yes
+    non-zero bits (input sum, output sum) per coset: [(None, 27)]   [1.7 s]   -> control informative (non-zero sum)
+TEST-ASCON-fwd8_D25: Ascon-p, 8 rounds, 2^25 points per coset, claim: the set of ASCON-8R-F-25
+    sum vectors equal to the sums of the C program (stored in the file): input yes, output yes
+    non-zero bits (input sum, output sum) per coset: [(None, 0)]   [3.3 s]   -> PASS (all predicted sums are 0)
+TEST-ASCON-fwd8_D25_ctrl: Ascon-p, 8 rounds, 2^25 points per coset, control: 25 directions of X_64, one of them outside V_0
+    sum vectors equal to the sums of the C program (stored in the file): input yes, output yes
+    non-zero bits (input sum, output sum) per coset: [(None, 160)]   [3.3 s]   -> control informative (non-zero sum)
+TEST-KECCAK200-twofree-7R-1: Keccak-f[200], 7 rounds, 2^25 points per coset, claim: Corollary 9 at 7 rounds (t = 2, r = 2): R_b = [(3, 2)], R_f = [(0, 1), (1, 4), (3, 6), (4, 7)], D = 25; dim B_b = 5 <= bwd(2) = 9, so only the count W_b = 11 2/3 > 9 can predict zero input sums; W*(R_f) = 10 > 4
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [10.4 s]   -> PASS (all predicted sums are 0)
+TEST-KECCAK400-twofree-7R-1: Keccak-f[400], 7 rounds, 2^25 points per coset, claim: Corollary 9 at 7 rounds (t = 2, r = 2): R_b = [(3, 2)], R_f = [(0, 1), (1, 4), (3, 6), (4, 7)], D = 25; dim B_b = 5 <= bwd(2) = 9, so only the count W_b = 11 2/3 > 9 can predict zero input sums; W*(R_f) = 10 > 4
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [23.4 s]   -> PASS (all predicted sums are 0)
+PROP4-ASCON-8R-07: Ascon-p, 8 rounds, 2^25 points per coset, claim: Proposition 3 at 8 rounds, m = 3, |G| = 2, |F| = 3, D = 25: W_b = 15 vs 9, W_f = 20 vs 16
+    non-zero bits (input sum, output sum) per coset: [(0, 0), (0, 0), (0, 0)]   [30.5 s]   -> PASS (all predicted sums are 0)
+SUMMARY: 12 of 12 experiments as predicted (claims: all predicted sums 0); total 159 s

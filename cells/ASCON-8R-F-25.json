@@ -1,0 +1,70 @@
+{
+ "file_format": 1,
+ "id": "ASCON-8R-F-25",
+ "permutation": "Ascon-p",
+ "rounds": 8,
+ "kind": "F",
+ "paper": {
+  "value": 25,
+  "where": "Corollary 18(ii); Table 1 (this work, F 8 rounds)",
+  "role": "this work (forward-only, one coset)",
+  "statement": "x0 + V at the input of Ascon-p[8], V inside V_0"
+ },
+ "mechanism": "ascon_v0",
+ "constants": [
+  "b4",
+  "a5",
+  "96",
+  "87",
+  "78",
+  "69",
+  "5a",
+  "4b"
+ ],
+ "position": {
+  "k": 0,
+  "set": "x0 + span(directions) at the input of round 0 (the input of the permutation)"
+ },
+ "space": {
+  "state": "input of round 0",
+  "dim": 25,
+  "base_hex": "f566ed27179461c30a9912d8e86b9e3c00000000000000b4ffffffffffffffff0a9912d8e86b9e3c",
+  "basis_hex": [
+   "e2e9cfe5c07700dbe2e9cfe5c07700db47591180c389573447591180c3895734a5b0de6503fe57ef",
+   "b23ce47766a9525db23ce47766a9525d24f4758f5ede145024f4758f5ede145096c891f83877460d",
+   "4c6af27d6000896b4c6af27d6000896b695aacb270f4d5e9695aacb270f4d5e925305ecf10f45c82",
+   "933e5c3385db848c933e5c3385db848ccd3f0ea61578661bcd3f0ea61578661b5e01529590a3e297",
+   "c15617e458182c69c15617e458182c69d056956a0d3d39c0d056956a0d3d39c01100828e552515a9",
+   "7f3d3a284a05cf287f3d3a284a05cf281e1f4a87dd26b6fd1e1f4a87dd26b6fd612270af972379d5",
+   "a25d5bdf7628142fa25d5bdf7628142ff9a2e97ca790e315f9a2e97ca790e3155bffb2a3d1b8f73a",
+   "8fa53ccb42d780a68fa53ccb42d780a6af62a7c31f57c315af62a7c31f57c31520c79b085d8043b3",
+   "9a22e3bf254f32be9a22e3bf254f32bef3c04aa04c832631f3c04aa04c83263169e2a91f69cc148f",
+   "7745169f254b255d7745169f254b255d0e60f3e22ef2bcc90e60f3e22ef2bcc97925e57d0bb99994",
+   "332c367d53c437f5332c367d53c437f523896520da68de0323896520da68de0310a5535d89ace9f6",
+   "07712c6fda9568a207712c6fda9568a24f79c85c31fa2a1b4f79c85c31fa2a1b4808e433eb6f42b9",
+   "77a7482ae5d0cb9177a7482ae5d0cb91b3719fd0ab882565b3719fd0ab882565c4d6d7fa4e58eef4",
+   "cdfc3ffaaacb2352cdfc3ffaaacb23528d2168020ffc75328d2168020ffc753240dd57f8a5375660",
+   "2dee672bfd91d7f22dee672bfd91d7f2abc335033a381c23abc335033a381c23862d5228c7a9cbd1",
+   "d9d6ba4254e2abdcd9d6ba4254e2abdc4a6d236faf42cc514a6d236faf42cc5193bb992dfba0678d",
+   "c8179ba9a83b6827c8179ba9a83b6827e4581b3ad2657fcde4581b3ad2657fcd2c4f80937a5e17ea",
+   "bdbaf3234bf2a73dbdbaf3234bf2a73db8253ff64ed09d2db8253ff64ed09d2d059fccd505223a10",
+   "35cfc70de60ce14535cfc70de60ce1458f9595246313c82c8f9595246313c82cba5a5229851f2969",
+   "a472571997090cbea472571997090cbea0d78ed558a6db53a0d78ed558a6db5304a5d9cccfafd7ed",
+   "cc57ee5c8846c85ccc57ee5c8846c85caa003591a66feb95aa003591a66feb956657dbcd2e2923c9",
+   "e2fa9a33bf036142e2fa9a33bf036142961a255f63997368961a255f6399736874e0bf6cdc9a122a",
+   "99cf28c99dfced5999cf28c99dfced593398774e0a2698173398774e0a269817aa575f8797da754e",
+   "1e52619e472bb9751e52619e472bb975f46c480906084b15f46c480906084b15ea3e29974123f260",
+   "ab5e4ed8b51c5aa7ab5e4ed8b51c5aa704aa9260d108f4ea04aa9260d108f4eaaff4dcb86414ae4d"
+  ]
+ },
+ "structure": {
+  "degree_rule": "word",
+  "X64": "Dbar = 01100 (words 1, 2), Xbar = 00001 (word 4)",
+  "note": ""
+ },
+ "claimed": {
+  "D": 25,
+  "bound_f": 24
+ },
+ "claimed_not_in_paper": []
+}

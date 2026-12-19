@@ -1,0 +1,13 @@
+ok   Gaston  R=7 m=3 D=15 claim: B = 10 > 9 singles, W_f = 10 > 8: non-zero bits (in, out) [(0, 0), (0, 0), (0, 0)]
+ok   Gaston  R=7 m=3 D=15 control backward: B = 9: non-zero bits (in, out) [(0, 0), (0, 0), (0, 0)]   (control gave 0: count not tight here)
+ok   Gaston  R=7 m=3 D=15 control forward: W_f = 7.5: non-zero bits (in, out) [(0, 159), (0, 159), (0, 178)]
+ok   Gaston  R=7 m=3 D=17 claim + further bits in single-bit S-boxes (D = 17): non-zero bits (in, out) [(0, 0), (0, 0), (0, 0)]
+ok   Gaston  R=8 m=3 D=23 claim: D = 23, W_f = 16.5 > 16, further bits in used S-boxes: non-zero bits (in, out) [(0, 0), (0, 0), (0, 0)]
+ok   Gaston  R=8 m=3 D=22 control forward: D = 22, W_f = 16: non-zero bits (in, out) [(0, 163), (0, 163), (0, 163)]
+ok   Ascon-p R=7 m=3 D=15 claim: B = 10 > 9 singles, W_f = 10 > 8: non-zero bits (in, out) [(0, 0), (0, 0), (0, 0)]
+ok   Ascon-p R=7 m=3 D=15 control backward: B = 9: non-zero bits (in, out) [(0, 0), (0, 0), (0, 0)]   (control gave 0: count not tight here)
+ok   Ascon-p R=7 m=3 D=15 control forward: W_f = 7.5: non-zero bits (in, out) [(0, 0), (0, 0), (0, 0)]   (control gave 0: count not tight here)
+ok   Ascon-p R=7 m=3 D=17 claim + further bits in single-bit S-boxes (D = 17): non-zero bits (in, out) [(0, 0), (0, 0), (0, 0)]
+ok   Ascon-p R=8 m=3 D=23 claim: D = 23, W_f = 16.5 > 16, further bits in used S-boxes: non-zero bits (in, out) [(0, 0), (0, 0), (0, 0)]
+ok   Ascon-p R=8 m=3 D=22 control forward: D = 22, W_f = 16: non-zero bits (in, out) [(0, 0), (0, 0), (0, 0)]   (control gave 0: count not tight here)
+ALL CLAIMS HOLD

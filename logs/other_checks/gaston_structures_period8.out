@@ -1,0 +1,29 @@
+p=8 m=8 T=66 gmin=9 smax=4 NF=21 NB=60 ktest=4 dsplit=2 worker 0/1
+  f0=0 done: 68 s, full forward 3106, leaves 15, exact 15, bnodes 3852
+  f0=1 done: 113 s, full forward 3345, leaves 20, exact 20, bnodes 4168
+  f0=2 done: 139 s, full forward 3356, leaves 20, exact 20, bnodes 4179
+  f0=3 done: 159 s, full forward 3400, leaves 22, exact 22, bnodes 4266
+  f0=4 done: 171 s, full forward 3405, leaves 23, exact 23, bnodes 4279
+  f0=5 done: 178 s, full forward 3405, leaves 23, exact 23, bnodes 4279
+  f0=6 done: 183 s, full forward 3406, leaves 23, exact 23, bnodes 4281
+  f0=7 done: 186 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+  f0=8 done: 187 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+  f0=9 done: 189 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+  f0=10 done: 189 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+  f0=11 done: 189 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+  f0=12 done: 189 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+  f0=13 done: 189 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+  f0=14 done: 189 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+  f0=15 done: 189 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+  f0=16 done: 189 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+  f0=17 done: 189 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+  f0=18 done: 189 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+  f0=19 done: 189 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+  f0=20 done: 189 s, full forward 3407, leaves 24, exact 24, bnodes 4290
+DONE p=8 T=66 worker 0/1: 189 s; full forward tuples reaching phase 2: 3407; backward nodes 4290; leaves (g >= 9) 24; exactly evaluated 24
+  forward depth 4: tested 51821 passed 51821
+  forward depth 5: tested 868637 passed 832293
+  forward depth 6: tested 14830013 passed 1685458
+  forward depth 7: tested 32417720 passed 250158
+  forward depth 8: tested 4958015 passed 4367
+HIST 65:18 37:6

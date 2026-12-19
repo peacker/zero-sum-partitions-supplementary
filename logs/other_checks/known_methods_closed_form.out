@@ -1,0 +1,16 @@
+== Ascon/Gaston: n = 5, 64 S-boxes, d_b = 3
+R =  7: generic split   17   Prop.4 (no overlap)   15 (3, 2, 1)   known methods (no overlap)   15 (3, 0, 10, 1)   Ascon word-0 known methods   64 (2, 0, 64, 0)
+R =  8: generic split   28   Prop.4 (no overlap)   20 (3, 1, 3)   known methods (no overlap)   23 (3, 0, 10, 2)   Ascon word-0 known methods   64 (3, 0, 64, 0)
+R =  9: generic split   33   Prop.4 (no overlap)   32 (4, 5, 1)   known methods (no overlap)   33 (4, 0, 28, 0)   Ascon word-0 known methods   64 (4, 0, 64, 0)
+R = 10: generic split   65   Prop.4 (no overlap)   45 (4, 4, 4)   known methods (no overlap)   48 (4, 0, 28, 4)   Ascon word-0 known methods   65 (4, 0, 64, 0)
+R = 11: generic split   82   Prop.4 (no overlap)   70 (4, 2, 12)   known methods (no overlap)   79 (4, 0, 28, 10)   Ascon word-0 known methods   84 (5, 5, 59, 0)
+R = 12: generic split  129   Prop.4 (no overlap)  104 (5, 14, 5)   known methods (no overlap)  107 (5, 5, 57, 5)   Ascon word-0 known methods  104 (5, 5, 59, 5)
+R = 13: generic split  201   Prop.4 (no overlap)  154 (5, 9, 21)   known methods (no overlap)  172 (5, 5, 57, 17)   Ascon word-0 known methods  162 (5, 5, 59, 19)
+== Xoodoo: n = 3, 128 S-boxes, d_b = 2
+R = 12: generic split   65   Prop.4 (no overlap)   44 (6, 7, 7)   known methods (no overlap)   50 (6, 0, 33, 5)
+R = 13: generic split   65   Prop.4 (no overlap)   66 (6, 0, 21)   known methods (no overlap)   65 (7, 0, 65, 0)
+R = 14: generic split  129   Prop.4 (no overlap)   87 (7, 14, 14)   known methods (no overlap)   98 (7, 0, 65, 11)
+R = 15: generic split  129   Prop.4 (no overlap)  129 (7, 0, 43)   known methods (no overlap)  129 (8, 1, 126, 0)
+R = 16: generic split  257   Prop.4 (no overlap)  173 (8, 28, 28)   known methods (no overlap)  194 (8, 1, 126, 21)
+R = 17: generic split  257   Prop.4 (no overlap)  258 (8, 0, 85)   known methods (no overlap)  257 (9, 65, 62, 0)
+methods A and B agree on every value

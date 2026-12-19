@@ -1,0 +1,7 @@
+XOODOO-St-78-masks.json: stored dim 78; dim V from the equations 78; n_T + n_X - rank = 125 + 124 - 171 = 78  -> ok
+  basis of ../cells/XOODOO-St-78.json: 78 vectors, rank 78, all in V: True  -> ok, it is a basis of V
+  backward side (chi output of round j-1): 104 columns carry one form, 24 constant; mask weights of the carrying columns {1: 103, 2: 1}
+  forward side (chi input of round j): 104 columns carry one form, 24 constant; mask weights of the carrying columns {1: 103, 2: 1}
+state-77.json: stored dim 77; dim V from the equations 77; n_T + n_X - rank = 124 + 125 - 172 = 77  -> ok
+state-75.json: stored dim 75; dim V from the equations 75; n_T + n_X - rank = 124 + 121 - 170 = 75  -> ok
+ALL OK
